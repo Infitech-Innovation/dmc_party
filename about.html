@@ -1,457 +1,1095 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8">
-    <title></title>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="" name="keywords">
-    <meta content="" name="description">
+  <head>
+    <meta charset="utf-8" />
+    <title>DMC Party</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
 
     <!-- Favicon -->
-    <link href="img/favicon.ico" rel="icon">
+    <link href="img/DMC%20LOGO.jpg" rel="icon" type="image/jpeg" />
 
     <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@700;800&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css">
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
+    />
 
     <!-- Libraries Stylesheet -->
-    <link href="lib/animate/animate.min.css" rel="stylesheet">
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
 
     <!-- Customized Bootstrap Stylesheet -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
 
     <!-- Template Stylesheet -->
-    <link href="css/style.css" rel="stylesheet">
-</head>
+    <link href="css/style.css" rel="stylesheet" />
 
-<body>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+
+    <script>
+      new WOW().init();
+    </script>
+  </head>
+
+  <body>
     <!-- Spinner Start -->
-    <div id="spinner"
-        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-        <div class="spinner-border " role="status" style="width: 3rem; height: 3rem; color:#033298 ;"></div>
+    <div
+      id="spinner"
+      class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+    >
+      <div
+        class="spinner-border"
+        role="status"
+        style="width: 3rem; height: 3rem; color: #033298"
+      ></div>
     </div>
     <!-- Spinner End -->
 
-
     <!-- Topbar Start -->
-    <div class="container-fluid d-none d-lg-flex wow fadeIn" data-wow-delay="0.1s"
-        style="background-color: #033298; color: #fff;">
-        <div class="container py-3">
-            <div class="d-flex align-items-center">
-                <a href="index.html" class="navbar-brand me-4"
-                    style="display: flex; align-items: center; height: 50%; padding: 0;">
-                    <img src="img/DMC LOGO.jpg" alt="WELDORK Logo"
-                        style="height: 120px; object-fit: contain; display: block;">
-                </a>
+    <div
+      class="container-fluid d-none d-lg-flex wow fadeIn"
+      data-wow-delay="0.1s"
+      style="background-color: #033298; color: #fff"
+    >
+      <div class="container py-3">
+        <div class="d-flex align-items-center">
+          <!--<a href="index.html" class="navbar-brand me-4"-->
+          <!--    style="display: flex; align-items: center; height: 50%; padding: 0;">-->
+          <!--    <img src="img/DMC LOGO.jpg" alt="WELDORK Logo"-->
+          <!--        style="height: 120px; object-fit: contain; display: block;">-->
+          <!--</a>-->
 
-                <div class="ms-auto d-flex align-items-center">
-                    <small class="ms-4"><i class="fa fa-map-marker-alt me-3"></i>Oleander Road, Nyali, Mombasa,
-                        Kenya</small>
-                    <small class="ms-4"><i class="fa fa-envelope me-3"></i>dmcparty@gmail.com</small>
-                    <small class="ms-4"><i class="fa fa-phone-alt me-3"></i>+254 712 345 678</small>
-                    <div class="ms-3 d-flex">
-                        <a class="btn btn-sm-square btn-light  ms-2" style="color:#633534 ;" href="#"><i
-                                class="fab fa-facebook-f"></i></a>
-                        <a class="btn btn-sm-square btn-light ms-2" style="color:#633534 ; " href="#"><i
-                                class="fab fa-twitter"></i></a>
-                        <a class="btn btn-sm-square btn-light  ms-2" style="color:#633534 ;" href="#"><i
-                                class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
+          <div class="ms-auto d-flex align-items-center">
+            <small class="ms-4"
+              ><i class="fa fa-map-marker-alt me-3"></i>Oleander Road, Nyali,
+              Mombasa, Kenya</small
+            >
+            <small class="ms-4"
+              ><i class="fa fa-envelope me-3"></i>dmcparty@gmail.com</small
+            >
+            <small class="ms-4"
+              ><i class="fa fa-phone-alt me-3"></i>+254 712 345 678</small
+            >
+            <div class="ms-3 d-flex">
+              <a
+                class="btn btn-sm-square btn-light ms-2"
+                style="color: #633534"
+                href="#"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                class="btn btn-sm-square btn-light ms-2"
+                style="color: #633534"
+                href="#"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                class="btn btn-sm-square btn-light ms-2"
+                style="color: #633534"
+                href="#"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
             </div>
+          </div>
         </div>
+      </div>
     </div>
     <!-- Topbar End -->
 
-
     <!-- Navbar Start -->
-    <div class="container-fluid bg-white sticky-top wow fadeIn" data-wow-delay="0.1s">
-        <div class="container">
-            <nav class="navbar navbar-expand-lg bg-white navbar-light p-lg-0">
-                <a href="index.html" class="navbar-brand d-lg-none">
-                    <h1 class="fw-bold m-0">DMC</h1>
-                </a>
-                <button type="button" class="navbar-toggler me-0" data-bs-toggle="collapse"
-                    data-bs-target="#navbarCollapse">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarCollapse">
-                    <div class="navbar-nav">
-                        <a href="index.html" class="nav-item nav-link">Home</a>
-                        <a href="about.html" class="nav-item nav-link active">About</a>
-                        <a href="service.html" class="nav-item nav-link">Membership</a>
-                         <a href="contact.php" class="nav-item nav-link">Contact</a>
-                        <!-- <div class="nav-item dropdown">
-                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
-                            <div class="dropdown-menu bg-light rounded-0 rounded-bottom m-0">
-                                <a href="feature.html" class="dropdown-item">Features</a>
-                                <a href="team.html" class="dropdown-item">Our Team</a>
-                                <a href="testimonial.html" class="dropdown-item">Testimonial</a>
-                                <a href="appoinment.html" class="dropdown-item">Appoinment</a>
-                                <a href="404.html" class="dropdown-item">404 Page</a>
-                            </div> -->
-                        </div>
-                       
-                    </div>
-                  <div class="ms-auto d-none d-lg-block">
-                    <a href="#" class="btn py-2 px-3"
-                        style="background-color: #033298; color: #fff; border: none; transition: all 0.3s ease; display: inline-block;">
-                        Donate
-                    </a>
-                </div>
-
-                </div>
-            </nav>
-        </div>
+    <div
+      class="container-fluid bg-white sticky-top wow fadeIn"
+      data-wow-delay="0.1s"
+    >
+      <div class="container">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light p-lg-0">
+          <a
+            href="index.html"
+            class="navbar-brand me-4"
+            style="display: flex; align-items: center; height: 50%; padding: 0"
+          >
+            <img
+              src="img/DMC LOGO.jpg"
+              alt="DMC Logo"
+              style="height: 120px; object-fit: contain; display: block"
+            />
+          </a>
+          <a href="index.html" class="navbar-brand d-lg-none">
+            <h1 class="fw-bold m-0"></h1>
+          </a>
+          <button
+            type="button"
+            class="navbar-toggler me-0"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav">
+              <a href="index.html" class="nav-item nav-link">Home</a>
+              <a href="about.html" class="nav-item nav-link active">About</a>
+              <a href="service.html" class="nav-item nav-link">Membership</a>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+          </div>
+          <div class="ms-auto d-none d-lg-block">
+            <a
+              href="#"
+              class="btn py-2 px-3"
+              style="
+                background-color: #033298;
+                color: #fff;
+                border: none;
+                transition: all 0.3s ease;
+                display: inline-block;
+              "
+            >
+              Donate
+            </a>
+          </div>
+        </nav>
+      </div>
     </div>
     <!-- Navbar End -->
 
-
-  <!-- Page Header Start -->
-<div class="container-fluid page-header py-6 mb-6" style="
-    position: relative; 
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('img/herro\ 2.jpeg') center center / cover no-repeat;
-    background-attachment: fixed;
-    overflow: hidden;
-">
-
-    <div class="container text-center text-white py-5">
+    <!-- Page Header Start -->
+    <div
+      class="container-fluid page-header py-6 mb-6"
+      style="
+        position: relative;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url(&quot;img/herro\ 2.jpeg&quot;) center center / cover no-repeat;
+        background-attachment: fixed;
+        overflow: hidden;
+      "
+    >
+      <div class="container text-center text-white py-5">
         <div class="row justify-content-center">
-            <div class="col-lg-8">
+          <div class="col-lg-8">
+            <!-- Glass effect box -->
+            <div
+              class="p-5 rounded-4 shadow-lg"
+              style="
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(8px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+              "
+            >
+              <!-- Title -->
+              <h1
+                class="display-4 text-uppercase mb-3 animated fadeInDown"
+                style="color: #fff"
+              >
+                About The DMC
+              </h1>
 
-                <!-- Glass effect box -->
-                <div class="p-5 rounded-4 shadow-lg" style="
-                    background: rgba(255, 255, 255, 0.15);
-                    backdrop-filter: blur(8px);
-                    border: 1px solid rgba(255, 255, 255, 0.2);
-                ">
-                    <!-- Title -->
-                    <h1 class="display-4 text-uppercase mb-3 animated fadeInDown" style="color: #fff;">About The DMC</h1>
+              <!-- Subtitle -->
+              <p class="lead animated fadeInUp" data-wow-delay="0.3s">
+                Learn more about our mission to build a just, inclusive and
+                prosperous Kenya.
+              </p>
 
-                    <!-- Subtitle -->
-                    <p class="lead animated fadeInUp" data-wow-delay="0.3s">
-                        Learn more about our mission to build a just, inclusive and prosperous Kenya.
-                    </p>
-
-                    <!-- Breadcrumb -->
-                    <nav aria-label="breadcrumb" class="mt-4 animated fadeInUp" data-wow-delay="0.5s">
-                        <!-- <ol class="breadcrumb justify-content-center mb-0">
+              <!-- Breadcrumb -->
+              <nav
+                aria-label="breadcrumb"
+                class="mt-4 animated fadeInUp"
+                data-wow-delay="0.5s"
+              >
+                <!-- <ol class="breadcrumb justify-content-center mb-0">
                             <li class="breadcrumb-item"><a href="#" style="color: #fff;">Home</a></li>
                             <li class="breadcrumb-item"><a href="#" style="color: #fff;">Pages</a></li>
                             <li class="breadcrumb-item active text-white" aria-current="page">About</li>
                         </ol> -->
-                    </nav>
-                </div>
-
+              </nav>
             </div>
+          </div>
         </div>
+      </div>
     </div>
+    <!-- Page Header End -->
 
-</div>
-<!-- Page Header End -->
-
-
-
-
-   <!-- About Start -->
-<div class="container-fluid pt-6 pb-6">
-    <div class="container">
+    <!-- About Start -->
+    <div class="container-fluid pt-6 pb-6">
+      <div class="container">
         <div class="row g-5">
-            <!-- Image Column -->
-            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
-                <div class="about-img">
-                    <img class="img-fluid w-100 rounded" src="img/3d-waving-flag-vector-removebg-preview.png" alt="About DMC">
-                </div>
+          <!-- Image Column -->
+          <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+            <div class="about-img">
+              <img
+                class="img-fluid w-100 rounded"
+                src="img/bclwo0z2.jpg"
+                alt="About DMC"
+              />
+            </div>
+          </div>
+
+          <!-- Content Column -->
+          <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+            <h1 class="display-6 text-uppercase mb-4" style="color: #033298">
+              Democratic Movement for Change (DMC)
+            </h1>
+
+            <!-- Origin Story -->
+            <p class="mb-3" style="color: #000">
+              DMC was born out of a collective frustration with politics that
+              had become elitist, corrupt, and detached from the lived realities
+              of ordinary citizens. We are a people centered political movement
+              anchored in grassroots voices and driven by the urgent need for
+              genuine transformation.
+            </p>
+
+            <!-- What Makes DMC Different -->
+            <div
+              class="bg-light p-3 rounded border-start border-4 mb-4"
+              style="border-color: #033298"
+            >
+              <p class="mb-0 fw-semibold" style="color: #033298">
+                We are not another outfit chasing power we are a people's
+                movement. We don’t rely on tribal kingpins, tycoons, or recycled
+                elites. We believe in fresh leadership that listens, serves, and
+                delivers.
+              </p>
             </div>
 
-            <!-- Content Column -->
-            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
-                <h1 class="display-6 text-uppercase mb-4" style="color: #033298;">Democratic Movement for Change (DMC)</h1>
-
-                <!-- Origin Story -->
-                <p class="mb-3" style="color: #000;">
-                    DMC was born out of a collective frustration with politics that had become elitist, corrupt, and detached from the lived realities of ordinary citizens. We are a people centered political movement anchored in grassroots voices and driven by the urgent need for genuine transformation.
-                </p>
-
-                <!-- What Makes DMC Different -->
-                <div class="bg-light p-3 rounded border-start border-4 mb-4" style="border-color: #033298;">
-                    <p class="mb-0 fw-semibold" style="color: #033298;">
-                        We are not another outfit chasing power we are a people's movement. We don’t rely on tribal kingpins, tycoons, or recycled elites. We believe in fresh leadership that listens, serves, and delivers.
-                    </p>
+            <!-- Core Pillars -->
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6">
+                <div class="about-box d-flex align-items-center">
+                  <div class="about-icon me-3">
+                    <i class="fa fa-gavel fa-2x"></i>
+                  </div>
+                  <h6 class="lh-base text-uppercase mb-0">Accountability</h6>
                 </div>
-
-                <!-- Core Pillars -->
-                <div class="row g-3 mb-4">
-                    <div class="col-sm-6">
-                        <div class="about-box d-flex align-items-center">
-                            <div class="about-icon me-3">
-                                <i class="fa fa-gavel fa-2x"></i>
-                            </div>
-                            <h6 class="lh-base text-uppercase mb-0">Accountability</h6>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="about-box d-flex align-items-center">
-                            <div class="about-icon me-3">
-                                <i class="fa fa-users fa-2x"></i>
-                            </div>
-                            <h6 class="lh-base text-uppercase mb-0">People First Leadership</h6>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="about-box d-flex align-items-center">
-                            <div class="about-icon me-3">
-                                <i class="fa fa-balance-scale fa-2x"></i>
-                            </div>
-                            <h6 class="lh-base text-uppercase mb-0">Equity & Justice</h6>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="about-box d-flex align-items-center">
-                            <div class="about-icon me-3">
-                                <i class="fa fa-ban fa-2x"></i>
-                            </div>
-                            <h6 class="lh-base text-uppercase mb-0">Anti Corruption</h6>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="about-box d-flex align-items-center">
-                            <div class="about-icon me-3">
-                                <i class="fa fa-rocket fa-2x"></i>
-                            </div>
-                            <h6 class="lh-base text-uppercase mb-0">Youth & Women Empowerment</h6>
-                        </div>
-                    </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="about-box d-flex align-items-center">
+                  <div class="about-icon me-3">
+                    <i class="fa fa-users fa-2x"></i>
+                  </div>
+                  <h6 class="lh-base text-uppercase mb-0">
+                    People First Leadership
+                  </h6>
                 </div>
-
-                <!-- Slogan -->
-                <div class="about-highlight-box mb-4">
-                    <h4 class="lh-base text-uppercase mb-0" style="color: #033298;">
-                        Nguvu ya Kujenga Nchi The Power to Build the Nation
-                    </h4>
+              </div>
+              <div class="col-sm-6">
+                <div class="about-box d-flex align-items-center">
+                  <div class="about-icon me-3">
+                    <i class="fa fa-balance-scale fa-2x"></i>
+                  </div>
+                  <h6 class="lh-base text-uppercase mb-0">Equity & Justice</h6>
                 </div>
-
-                <!-- Call to Action -->
-                <p class="fw-bold" style="color: #000;">
-                    We invite every Kenyan from the hustler to the hopeful to be part of this new chapter. Your voice matters. Your vote counts. Your future is worth fighting for.
-                </p>
+              </div>
+              <div class="col-sm-6">
+                <div class="about-box d-flex align-items-center">
+                  <div class="about-icon me-3">
+                    <i class="fa fa-ban fa-2x"></i>
+                  </div>
+                  <h6 class="lh-base text-uppercase mb-0">Anti Corruption</h6>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="about-box d-flex align-items-center">
+                  <div class="about-icon me-3">
+                    <i class="fa fa-rocket fa-2x"></i>
+                  </div>
+                  <h6 class="lh-base text-uppercase mb-0">
+                    Youth & Women Empowerment
+                  </h6>
+                </div>
+              </div>
             </div>
+
+            <!-- Slogan -->
+            <div class="about-highlight-box mb-4">
+              <h4 class="lh-base text-uppercase mb-0" style="color: #033298">
+                Nguvu ya Kujenga Nchi The Power to Build the Nation
+              </h4>
+            </div>
+
+            <!-- Call to Action -->
+            <p class="fw-bold" style="color: #000">
+              We invite every Kenyan from the hustler to the hopeful to be part
+              of this new chapter. Your voice matters. Your vote counts. Your
+              future is worth fighting for.
+            </p>
+          </div>
         </div>
+      </div>
     </div>
-</div>
-<!-- About End -->
+    <!-- About End -->
 
-
-<!-- Vision & Mission Start -->
-<div class="container-fluid py-6" style="background-color: #f5f7fa;">
-    <div class="container">
+    <!-- Vision & Mission Start -->
+    <div
+      id="vision-mission"
+      class="container-fluid py-6"
+      style="background-color: #f5f7fa"
+    >
+      <div class="container">
         <div class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
-            <h1 class="display-6 text-uppercase" style="color: #033298;">Our Vision & Mission</h1>
+          <h1 class="display-6 text-uppercase" style="color: #033298">
+            Our Vision & Mission
+          </h1>
         </div>
 
         <div class="row g-5">
-
-            <!-- Vision Card -->
-            <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.3s">
-                <div class="p-5 bg-white shadow rounded text-center h-100 animated-card">
-                    <div class="mb-4">
-                        <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
-                             style="width: 80px; height: 80px; background-color: #033298;">
-                            <i class="bi bi-eye text-white fs-2"></i>
-                        </div>
-                        <h4 class="text-uppercase" style="color: #033298;">Our Vision</h4>
-                    </div>
-                    <p>
-                        To create a nation where all persons enjoy their fundamental political, social, economic, cultural, and religious rights and freedoms in an environment of dignity, integrity, and equal protection under the law.
-                    </p>
+          <!-- Vision Card -->
+          <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.3s">
+            <div
+              class="p-5 bg-white shadow rounded text-center h-100 animated-card"
+            >
+              <div class="mb-4">
+                <div
+                  class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                  style="width: 80px; height: 80px; background-color: #033298"
+                >
+                  <i class="bi bi-eye text-white fs-2"></i>
                 </div>
+                <h4 class="text-uppercase" style="color: #033298">
+                  Our Vision
+                </h4>
+              </div>
+              <p>
+                To create a nation where all persons enjoy their fundamental
+                political, social, economic, cultural, and religious rights and
+                freedoms in an environment of dignity, integrity, and equal
+                protection under the law.
+              </p>
             </div>
+          </div>
 
-            <!-- Mission Card -->
-            <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.5s">
-                <div class="p-5 bg-white shadow rounded text-center h-100 animated-card">
-                    <div class="mb-4">
-                        <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
-                             style="width: 80px; height: 80px; background-color: #033298;">
-                            <i class="bi bi-bullseye text-white fs-2"></i>
-                        </div>
-                        <h4 class="text-uppercase" style="color: #033298;">Our Mission</h4>
-                    </div>
-                    <p>
-                        To enhance a just, social, democratic state and society and ensure enjoyment of political, social, and economic rights and equal opportunities for all Kenyans based on liberty, social justice, and equality.
-                    </p>
+          <!-- Mission Card -->
+          <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.5s">
+            <div
+              class="p-5 bg-white shadow rounded text-center h-100 animated-card"
+            >
+              <div class="mb-4">
+                <div
+                  class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                  style="width: 80px; height: 80px; background-color: #033298"
+                >
+                  <i class="bi bi-bullseye text-white fs-2"></i>
                 </div>
+                <h4 class="text-uppercase" style="color: #033298">
+                  Our Mission
+                </h4>
+              </div>
+              <p>
+                To enhance a just, social, democratic state and society and
+                ensure enjoyment of political, social, and economic rights and
+                equal opportunities for all Kenyans based on liberty, social
+                justice, and equality.
+              </p>
             </div>
-
+          </div>
         </div>
+      </div>
     </div>
-</div>
-<!-- Vision & Mission End -->
+    <!-- Vision & Mission End -->
 
-
-   <!-- Features Start -->
-<div class="container-fluid pt-6 pb-6">
-    <div class="container pt-4">
+    <!-- Features Start -->
+    <div class="container-fluid pt-6 pb-6">
+      <div class="container pt-4">
         <div class="row g-0 feature-row wow fadeIn" data-wow-delay="0.1s">
-
-            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
-                <div class="feature-item border h-100">
-                    <div class="feature-icon" style="background-color: #ffffff; border: 2px solid #033298; color: #633534;">
-                        <i class="fa fa-balance-scale "></i>
-                    </div>
-                    <div class="p-5 pt-0">
-                        <h5 class="text-uppercase mb-3" style="color: #033298;">Constitutional Leadership</h5>
-                        <p>Upholding the rule of law, justice, and servant leadership guided by Kenya's Constitution.</p>
-                        
-                    </div>
-                </div>
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-balance-scale"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Constitutional Leadership
+                </h5>
+                <p>
+                  Upholding the rule of law, justice, and servant leadership
+                  guided by Kenya's Constitution.
+                </p>
+              </div>
             </div>
+          </div>
 
-            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
-                <div class="feature-item border h-100">
-                    <div class="feature-icon" style="background-color: #ffffff; border: 2px solid #033298; color: #633534;">
-                        <i class="fa fa-users "></i>
-                    </div>
-                    <div class="p-5 pt-0">
-                        <h5 class="text-uppercase mb-3" style="color: #033298;">Inclusive Governance</h5>
-                        <p>Empowering youth, women, and all communities to fully participate in nation building.</p>
-                        
-                    </div>
-                </div>
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-users"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Inclusive Governance
+                </h5>
+                <p>
+                  Empowering youth, women, and all communities to fully
+                  participate in nation building.
+                </p>
+              </div>
             </div>
+          </div>
 
-            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
-                <div class="feature-item border h-100">
-                    <div class="feature-icon" style="background-color: #ffffff; border: 2px solid #033298; color: #633534;">
-                        <i class="fa fa-handshake "></i>
-                    </div>
-                    <div class="p-5 pt-0">
-                        <h5 class="text-uppercase mb-3" style="color: #033298;">Unity in Diversity</h5>
-                        <p>Celebrating Kenya’s ethnic, cultural, and religious diversity as our national strength.</p>
-                        
-                    </div>
-                </div>
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-handshake"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Unity in Diversity
+                </h5>
+                <p>
+                  Celebrating Kenya’s ethnic, cultural, and religious diversity
+                  as our national strength.
+                </p>
+              </div>
             </div>
+          </div>
 
-            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.6s">
-                <div class="feature-item border h-100">
-                    <div class="feature-icon" style="background-color: #ffffff; border: 2px solid #033298; color: #633534;">
-                        <i class="fa fa-seedling "></i>
-                    </div>
-                    <div class="p-5 pt-0">
-                        <h5 class="text-uppercase mb-3" style="color: #033298;">Social Justice & Equity</h5>
-                        <p>Advancing equal opportunities, protection of rights, and fair resource distribution for all.</p>
-                        
-                    </div>
-                </div>
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.6s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-seedling"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Social Justice & Equity
+                </h5>
+                <p>
+                  Advancing equal opportunities, protection of rights, and fair
+                  resource distribution for all.
+                </p>
+              </div>
             </div>
-
+          </div>
         </div>
+      </div>
     </div>
-</div>
-<!-- Features End -->
+    <!-- Features End -->
 
+    <!-- Why Choose Us Section Start -->
+    <div class="container-fluid py-6">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <!-- Left side content -->
+          <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2s">
+            <h1
+              class="display-6 text-uppercase mb-4"
+              style="color: #033298; font-weight: 700"
+            >
+              Why You Should Support The Democratic Movement for Change
+            </h1>
+            <p
+              class="mb-4"
+              style="color: #333; font-size: 1.1rem; line-height: 1.8"
+            >
+              The Democratic Movement for Change offers fresh, bold, and
+              people-driven leadership. We are committed to restoring trust in
+              governance, defending constitutional values, and ensuring that
+              every Kenyan has a voice in building a just and prosperous nation.
+            </p>
 
+            <div class="mb-4">
+              <ul
+                style="
+                  color: #033298;
+                  font-weight: 600;
+                  font-size: 1rem;
+                  padding-left: 1.2rem;
+                "
+              >
+                <li class="mb-2">Rooted in Constitutional Values</li>
+                <li class="mb-2">Servant Leadership & Integrity</li>
+                <li class="mb-2">Inclusive Governance for All</li>
+                <li class="mb-2">Focus on Youth & Women Empowerment</li>
+                <li class="mb-2">Zero Tolerance for Corruption</li>
+              </ul>
+            </div>
 
+            <div
+              class="border border-3 p-4 rounded"
+              style="border-color: #033298"
+            >
+              <div class="mb-4">
+                <div class="d-flex justify-content-between mb-2">
+                  <span style="color: #033298; font-weight: 600"
+                    >Vision Implementation</span
+                  >
+                  <span style="color: #033298; font-weight: 600"
+                    >In Progress</span
+                  >
+                </div>
+                <div class="progress" style="height: 10px">
+                  <div
+                    class="progress-bar bg-primary"
+                    role="progressbar"
+                    style="width: 70%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between mb-2">
+                  <span style="color: #033298; font-weight: 600"
+                    >Policy Foundations</span
+                  >
+                  <span style="color: #033298; font-weight: 600"
+                    >Solidifying</span
+                  >
+                </div>
+                <div class="progress" style="height: 10px">
+                  <div
+                    class="progress-bar bg-primary"
+                    role="progressbar"
+                    style="width: 80%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-
- <!-- Footer Start -->
-<div class="container-fluid bg-dark footer py-5 wow fadeIn" data-wow-delay="0.1s">
-  <div class="container py-5">
-    <div class="row g-5">
-
-      <!-- Office Info -->
-      <div class="col-lg-3 col-md-6">
-        <h5 class="text-uppercase text-light mb-4">Party Headquarters</h5>
-        <p class="mb-2"><i class="fa fa-map-marker-alt me-3" style="color:#033298;"></i><span style="color:white;">Oleander Road, Nyali, Mombasa, Kenya</span></p>
-        <p class="mb-2"><i class="fa fa-phone-alt me-3" style="color:#033298;"></i><span style="color:white;">+254 712 345 678</span></p>
-        <p class="mb-2"><i class="fa fa-envelope me-3" style="color:#033298;"></i><span style="color:white;">dmcparty@gmail.com</span></p>
-        <div class="d-flex pt-3">
-          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
-            <i class="fab fa-twitter" style="color:#033298;"></i>
-          </a>
-          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
-            <i class="fab fa-facebook-f" style="color:#033298;"></i>
-          </a>
-          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
-            <i class="fab fa-youtube" style="color:#033298;"></i>
-          </a>
-          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
-            <i class="fab fa-linkedin-in" style="color:#033298;"></i>
-          </a>
+          <!-- Right side image -->
+          <div
+            class="col-lg-6 text-center wow fadeInRight"
+            data-wow-delay="0.4s"
+          >
+            <img
+              class="img-fluid rounded shadow"
+              src="img/DMC LOGO.jpg"
+              alt="Why Choose Us"
+              style="max-width: 80%"
+            />
+          </div>
         </div>
       </div>
-
-      <!-- Quick Links -->
-      <div class="col-lg-3 col-md-6">
-        <h5 class="text-uppercase text-light mb-4">Quick Links</h5>
-        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
-          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> About DMC
-        </a>
-        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
-          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Our Vision & Mission
-        </a>
-        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
-          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Party Agenda
-        </a>
-        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
-          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Membership
-        </a>
-        <a href="#" style="color:white; text-decoration:none; display:block;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
-          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Contact Us
-        </a>
-      </div>
-
-      <!-- Office Hours -->
-      <div class="col-lg-3 col-md-6">
-        <h5 class="text-uppercase text-light mb-4">Office Hours</h5>
-        <p style="color:white;" class="text-uppercase mb-0">Monday - Saturday</p>
-        <p style="color:white;">09:00 am - 05:00 pm</p>
-        <p style="color:white;" class="text-uppercase mb-0">Sunday</p>
-        <p style="color:white;">Closed</p>
-      </div>
-
-      <!-- Party Identity -->
-      <div class="col-lg-3 col-md-6">
-        <h5 class="text-uppercase text-light mb-4">Party Identity</h5>
-        <p class="mb-2" style="color:white;"><i class="fa fa-flag me-3" style="color:#033298;"></i>Democratic Movement for Change (DMC)</p>
-        <p class="mb-2" style="color:white;"><i class="fa fa-lightbulb me-3" style="color:#033298;"></i>Slogan: Nguvu ya Kujenga Nchi</p>
-        <p class="mb-2" style="color:white;"><i class="fa fa-lightbulb me-3" style="color:#033298;"></i>Symbol: Traditional Lantern</p>
-        <p class="mb-2" style="color:white;"><i class="fa fa-palette me-3" style="color:#033298;"></i>Colors: Blue & White</p>
-      </div>
-
     </div>
-  </div>
-</div>
-<!-- Footer End -->
+    <!-- Why Choose Us Section End -->
 
+    <!-- Service Start -->
+    <div id="party-agenda" class="container-fluid service pt-6 pb-6">
+      <div class="container">
+        <div
+          class="text-center mx-auto wow fadeInUp"
+          data-wow-delay="0.1s"
+          style="max-width: 600px"
+        >
+          <h1 class="display-6 text-uppercase mb-5" style="color: #033298">
+            Our Core Agenda
+          </h1>
+        </div>
+        <div class="row g-4">
+          <!-- 1. Transformative Leadership -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-users"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Transformative Leadership</h5>
+                  <p>
+                    We promote ethical, servant leadership committed to justice,
+                    equality and national unity.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
 
-<!-- Copyright Start -->
-<div class="container-fluid text-body copyright py-4">
-    <div class="container">
+          <!-- 2. Inclusive Governance -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-handshake"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Inclusive Governance</h5>
+                  <p>
+                    Empowering youth, women, persons with disabilities and
+                    marginalized communities.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Rule of Law -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-balance-scale"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Rule of Law</h5>
+                  <p>
+                    We uphold constitutionalism, separation of powers, and
+                    protect fundamental rights and freedoms.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Devolution & Equity -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-globe"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Devolution & Equity</h5>
+                  <p>
+                    We strengthen county governments and ensure equitable
+                    resource distribution for all regions.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Economic Empowerment -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-briefcase"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Economic Empowerment</h5>
+                  <p>
+                    We promote industrialization, agriculture, innovation, and
+                    service sector growth to uplift livelihoods.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Basic Rights & Services -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-heartbeat"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Basic Rights & Services</h5>
+                  <p>
+                    We prioritize healthcare, education, housing, food security,
+                    and social protection for all Kenyans.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Good Governance -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-check-circle"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Good Governance</h5>
+                  <p>
+                    We fight corruption, impunity, wastefulness, and work for
+                    transparency and accountability at all levels.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Sustainability & Global Partnerships -->
+          <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+            <div class="service-item">
+              <div class="service-inner pb-5">
+                <div class="service-icon mx-auto mb-4">
+                  <i class="fa fa-leaf"></i>
+                </div>
+                <div class="service-text px-4 pt-4 text-center">
+                  <h5 class="text-uppercase">Sustainability & Partnerships</h5>
+                  <p>
+                    We advance climate action, foreign investment, international
+                    cooperation, and environmental protection.
+                  </p>
+                </div>
+                <a class="service-btn" style="color: #000" href="about.html"
+                  >Read More<i class="bi bi-chevron-double-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Service End -->
+
+    <div class="d-flex gap-3 justify-content-center my-4">
+      <a
+        href="https://www.parliament.go.ke/sites/default/files/2017-05/The_Constitution_of_Kenya_2010.pdf"
+        target="_blank"
+        style="
+          background-color: #033298;
+          color: #fff;
+          padding: 12px 30px;
+          border-radius: 30px;
+          font-weight: 600;
+          text-decoration: none;
+          display: inline-block;
+          transition: background-color 0.3s ease;
+        "
+      >
+        The Constitution of Kenya 2010
+      </a>
+      <a
+        href="https://orpp.or.ke/wp-content/uploads/2023/06/Political_Parties_Act_11_of_2011_2022_Edition.pdf"
+        target="_blank"
+        style="
+          background-color: #033298;
+          color: #fff;
+          padding: 12px 30px;
+          border-radius: 30px;
+          font-weight: 600;
+          text-decoration: none;
+          display: inline-block;
+          transition: background-color 0.3s ease;
+        "
+      >
+        Political Parties Act No. 11 of 2011_2022
+      </a>
+    </div>
+
+    <!-- Membership Start -->
+    <div
+      class="container-fluid appoinment mt-6 mb-6 py-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+      style="
+        background:
+          linear-gradient(rgba(3, 50, 152, 0.72), rgba(3, 50, 152, 0.72)),
+          url('img/nairobi-kenya-skyline.webp') center center / cover no-repeat;
+      "
+    >
+      <div class="container pt-5">
+        <div class="row gy-5 gx-0">
+          <!-- Left Side -->
+          <div class="col-lg-6 pe-lg-5 wow fadeInLeft" data-wow-delay="0.3s">
+            <h1 class="display-6 text-uppercase text-white mb-4">
+              Become a Member of DMC
+            </h1>
+            <p class="text-white mb-5">
+              Join the Democratic Movement for Change and be part of building a
+              just, inclusive, and prosperous Kenya. Membership is open to all
+              Kenyan citizens who embrace our values, mission, and vision.
+            </p>
+
+            <div class="d-flex align-items-start mb-4">
+              <div
+                class="btn-lg-square bg-white d-flex align-items-center justify-content-center"
+                style="width: 60px; height: 60px"
+              >
+                <i class="bi bi-geo-alt fs-3" style="color: #033298"></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="text-white text-uppercase">Office Address</h6>
+                <span class="text-white"
+                  >Oleander Road, Nyali, Mombasa, Kenya</span
+                >
+              </div>
+            </div>
+
+            <hr class="bg-white" />
+
+            <div class="d-flex align-items-start mb-4">
+              <div
+                class="btn-lg-square bg-white d-flex align-items-center justify-content-center"
+                style="width: 60px; height: 60px"
+              >
+                <i class="bi bi-clock fs-3" style="color: #033298"></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="text-white text-uppercase">Office Time</h6>
+                <span class="text-white">Mon-Sat 09am-5pm, Sun Closed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side Button CTA -->
+          <div class="col-lg-6 mb-n5 wow fadeInRight" data-wow-delay="0.5s">
+            <div
+              class="bg-white p-5 rounded shadow d-flex flex-column justify-content-center align-items-center h-100"
+            >
+              <h2 class="text-uppercase mb-4" style="color: #033298">
+                Membership Application
+              </h2>
+              <p class="mb-4 text-center">
+                Ready to become part of the change? Click below to start your
+                journey.
+              </p>
+              <a
+                href="index.html#membership-form"
+                class="btn btn-primary px-4 py-3 text-uppercase"
+                >Join Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Membership End -->
+
+    <!-- Footer Start -->
+    <div
+      class="container-fluid bg-dark footer py-5 wow fadeIn"
+      data-wow-delay="0.1s"
+    >
+      <div class="container py-5">
+        <div class="row g-5">
+          <!-- Office Info -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="text-uppercase text-light mb-4">Party Headquarters</h5>
+            <p class="mb-2">
+              <i class="fa fa-map-marker-alt me-3" style="color: #033298"></i
+              ><span style="color: white"
+                >Oleander Road, Nyali, Mombasa, Kenya</span
+              >
+            </p>
+            <p class="mb-2">
+              <i class="fa fa-phone-alt me-3" style="color: #033298"></i
+              ><span style="color: white">+254 712 345 678</span>
+            </p>
+            <p class="mb-2">
+              <i class="fa fa-envelope me-3" style="color: #033298"></i
+              ><span style="color: white">dmcparty@gmail.com</span>
+            </p>
+            <div class="d-flex pt-3">
+              <a
+                class="btn btn-square me-2"
+                href="#"
+                style="background-color: #fff; border: none"
+              >
+                <i class="fab fa-twitter" style="color: #033298"></i>
+              </a>
+              <a
+                class="btn btn-square me-2"
+                href="#"
+                style="background-color: #fff; border: none"
+              >
+                <i class="fab fa-facebook-f" style="color: #033298"></i>
+              </a>
+              <a
+                class="btn btn-square me-2"
+                href="#"
+                style="background-color: #fff; border: none"
+              >
+                <i class="fab fa-youtube" style="color: #033298"></i>
+              </a>
+              <a
+                class="btn btn-square me-2"
+                href="#"
+                style="background-color: #fff; border: none"
+              >
+                <i class="fab fa-linkedin-in" style="color: #033298"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="text-uppercase text-light mb-4">Quick Links</h5>
+            <a
+              href="about.html"
+              style="
+                color: white;
+                text-decoration: none;
+                display: block;
+                margin-bottom: 8px;
+              "
+              onmouseover="this.style.color = '#40a9ff'"
+              onmouseout="this.style.color = 'white'"
+            >
+              <i class="fa fa-angle-right me-2" style="color: #033298"></i>
+              About DMC
+            </a>
+            <a
+              href="about.html#vision-mission"
+              style="
+                color: white;
+                text-decoration: none;
+                display: block;
+                margin-bottom: 8px;
+              "
+              onmouseover="this.style.color = '#40a9ff'"
+              onmouseout="this.style.color = 'white'"
+            >
+              <i class="fa fa-angle-right me-2" style="color: #033298"></i> Our
+              Vision & Mission
+            </a>
+            <a
+              href="about.html#party-agenda"
+              style="
+                color: white;
+                text-decoration: none;
+                display: block;
+                margin-bottom: 8px;
+              "
+              onmouseover="this.style.color = '#40a9ff'"
+              onmouseout="this.style.color = 'white'"
+            >
+              <i class="fa fa-angle-right me-2" style="color: #033298"></i>
+              Party Agenda
+            </a>
+            <a
+              href="service.html#membership"
+              style="
+                color: white;
+                text-decoration: none;
+                display: block;
+                margin-bottom: 8px;
+              "
+              onmouseover="this.style.color = '#40a9ff'"
+              onmouseout="this.style.color = 'white'"
+            >
+              <i class="fa fa-angle-right me-2" style="color: #033298"></i>
+              Membership
+            </a>
+            <a
+              href="contact.html"
+              style="color: white; text-decoration: none; display: block"
+              onmouseover="this.style.color = '#40a9ff'"
+              onmouseout="this.style.color = 'white'"
+            >
+              <i class="fa fa-angle-right me-2" style="color: #033298"></i>
+              Contact Us
+            </a>
+          </div>
+
+          <!-- Office Hours -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="text-uppercase text-light mb-4">Office Hours</h5>
+            <p style="color: white" class="text-uppercase mb-0">
+              Monday - Saturday
+            </p>
+            <p style="color: white">09:00 am - 05:00 pm</p>
+            <p style="color: white" class="text-uppercase mb-0">Sunday</p>
+            <p style="color: white">Closed</p>
+          </div>
+
+          <!-- Party Identity -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="text-uppercase text-light mb-4">Party Identity</h5>
+            <p class="mb-2" style="color: white">
+              <i class="fa fa-flag me-3" style="color: #033298"></i>Democratic
+              Movement for Change (DMC)
+            </p>
+            <p class="mb-2" style="color: white">
+              <i class="fa fa-lightbulb me-3" style="color: #033298"></i>Slogan:
+              Nguvu ya Kujenga Nchi
+            </p>
+            <p class="mb-2" style="color: white">
+              <i class="fa fa-lightbulb me-3" style="color: #033298"></i>Symbol:
+              Traditional Lantern
+            </p>
+            <p class="mb-2" style="color: white">
+              <i class="fa fa-palette me-3" style="color: #033298"></i>Colors:
+              Blue & White
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Copyright Start -->
+    <div class="container-fluid text-body copyright py-4">
+      <div class="container">
         <div class="row">
-            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                &copy; <a class="fw-semi-bold" href="#">DMC Party</a>, All Right Reserved.
-            </div>
-            <div class="col-md-6 text-center text-md-end">
-                By <a class="fw-semi-bold" href="https://infitech-innovation.com">Infitech Innovation</a>
-            </div>
+          <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+            &copy; <a class="fw-semi-bold" href="index.html">DMC Party</a>, All Right
+            Reserved.
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            By
+            <a class="fw-semi-bold" href="https://infitech-innovation.com"
+              >Infitech Innovation</a
+            >
+          </div>
         </div>
+      </div>
     </div>
-</div>
-<!-- Copyright End -->
+    <!-- Copyright End -->
 
-<!-- Back to Top -->
-<a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+      ><i class="bi bi-arrow-up"></i
+    ></a>
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
@@ -464,6 +1102,5 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
-</body>
-
+  </body>
 </html>
