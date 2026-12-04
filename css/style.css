@@ -874,3 +874,346 @@ a.btn:hover {
 .copyright a:hover {
     color: var(--bs-primary);
 }
+
+.membership-hero {
+    color: #fff;
+    background:
+        linear-gradient(110deg, rgba(0, 19, 57, .92), rgba(3, 50, 152, .78)),
+        url("../img/herro1.jpg") center 42% / cover;
+}
+
+.membership-hero h1 {
+    color: #fff;
+    max-width: 13ch;
+}
+
+.membership-title-accent {
+    color: #f58220;
+}
+
+.membership-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: .65rem 1rem;
+    border-radius: .5rem;
+    background: rgba(255, 255, 255, .16);
+    font-weight: 600;
+}
+
+.membership-cta,
+.membership-cta:hover {
+    color: #fff;
+    background: #f58220;
+    border: 1px solid #f58220;
+    border-radius: .5rem;
+    text-transform: none;
+}
+
+.membership-status-modal .modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: 1.25rem;
+}
+
+.membership-status-modal .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.65rem;
+    border-bottom: 1px solid #edf0ec;
+}
+
+.membership-status-icon {
+    display: inline-flex;
+    flex: 0 0 3.25rem;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: .75rem;
+    color: #557333;
+    background: #f1f5ed;
+    font-size: 1.5rem;
+}
+
+.membership-status-heading {
+    flex: 1;
+}
+
+.membership-status-heading .modal-title {
+    margin-bottom: .2rem;
+    color: #252a23;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.membership-status-heading p,
+.membership-status-ussd {
+    color: #858894;
+}
+
+.membership-status-modal .modal-body {
+    padding: 1.5rem 1.65rem 1.25rem;
+}
+
+.membership-status-modal .form-label {
+    margin-bottom: .5rem;
+    color: #30332f;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.membership-status-input {
+    min-height: 3.5rem;
+    border-color: #d3d5da;
+    border-radius: .75rem;
+    font-size: 1.1rem;
+}
+
+.membership-status-input::placeholder {
+    color: #a0a6b3;
+}
+
+.membership-status-submit,
+.membership-status-submit:hover {
+    width: 100%;
+    min-height: 3.4rem;
+    border: 0;
+    border-radius: .7rem;
+    color: #fff;
+    background: #557333;
+    font-size: 1.05rem;
+    text-transform: none;
+}
+
+.membership-status-result {
+    padding: .75rem 1rem;
+    border-radius: .5rem;
+    color: #4a5e32;
+    background: #f1f5ed;
+}
+
+.membership-status-ussd {
+    margin-top: 1.25rem;
+    text-align: center;
+}
+
+.membership-status-ussd strong {
+    color: #557333;
+}
+
+.membership-guidance {
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, .24);
+    border-radius: .75rem;
+    background: rgba(0, 19, 57, .4);
+}
+
+.membership-guidance hr {
+    border-color: rgba(255, 255, 255, .35);
+}
+
+.membership-guidance a {
+    color: #ffad52;
+    font-weight: 600;
+}
+
+.membership-guidance-note {
+    color: rgba(255, 255, 255, .85);
+}
+
+.membership-guidance-highlight {
+    color: #f58220;
+}
+
+.membership-application {
+    background: #f4f6fb;
+}
+
+.membership-form-wrap {
+    max-width: 900px;
+    padding: 2.5rem;
+    border-radius: .75rem;
+    background: #fff;
+    box-shadow: 0 .5rem 2rem rgba(0, 19, 57, .08);
+}
+
+.membership-preview-notice {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #f58220;
+    border-radius: .25rem;
+    background: #fff6ec;
+    color: #43301c;
+}
+
+.membership-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.membership-steps li {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: #6c757d;
+    font-size: .9rem;
+}
+
+.membership-step-number {
+    display: inline-flex;
+    flex: 0 0 2rem;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #ced4da;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.membership-steps li[aria-current="step"],
+.membership-steps li.is-complete {
+    color: #033298;
+    font-weight: 600;
+}
+
+.membership-steps li[aria-current="step"] .membership-step-number,
+.membership-steps li.is-complete .membership-step-number {
+    border-color: #033298;
+    color: #fff;
+    background: #033298;
+}
+
+.membership-form .form-control,
+.membership-form .form-select {
+    min-height: 48px;
+}
+
+.membership-form .btn-primary {
+    border-color: #f58220;
+    background: #f58220;
+}
+
+.membership-form .btn-outline-primary {
+    border-color: #f58220;
+    color: #f58220;
+}
+
+.membership-form .btn-outline-primary:hover {
+    border-color: #f58220;
+    color: #fff;
+    background: #f58220;
+}
+
+.membership-form .btn-secondary {
+    border-color: #6c757d;
+    background: #6c757d;
+}
+
+.membership-radio-panel {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-radius: .75rem;
+    background: #f8f9fa;
+}
+
+.membership-radio-panel legend {
+    float: none;
+    width: auto;
+    margin-bottom: .5rem;
+    font-size: 1rem;
+}
+
+.membership-review-groups {
+    display: grid;
+    gap: 1rem;
+}
+
+.membership-review-card {
+    padding: 1rem 1.25rem;
+    border-radius: .75rem;
+    background: #f8f9fa;
+}
+
+.membership-review-card h4 {
+    margin-bottom: .75rem;
+}
+
+.membership-review-list {
+    display: grid;
+    grid-template-columns: minmax(140px, .7fr) 1.3fr;
+    gap: .75rem 1.25rem;
+}
+
+.membership-review-list dt {
+    color: #495057;
+    font-weight: 600;
+}
+
+.membership-review-list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.membership-phone-verification {
+    padding: 1rem;
+    border: 1px solid #cfe0c0;
+    border-radius: .75rem;
+}
+
+.membership-phone-verification h4 {
+    color: #425d2c;
+}
+
+.membership-code-input {
+    flex: 0 1 11rem;
+}
+
+.membership-code-verify,
+.membership-code-verify:disabled {
+    color: #fff;
+    background: #7d9561;
+    opacity: .7;
+}
+
+.membership-submit-preview,
+.membership-submit-preview:hover,
+.membership-confirm-button,
+.membership-confirm-button:hover {
+    border: 1px solid #f58220;
+    color: #fff;
+    background: #f58220;
+    text-transform: none;
+}
+
+.membership-confirm-modal .modal-content {
+    border: 0;
+    border-radius: .75rem;
+}
+
+.membership-confirm-modal .modal-body {
+    padding: 1.5rem;
+}
+
+@media (max-width: 767.98px) {
+    .membership-form-wrap {
+        padding: 1.25rem;
+    }
+
+    .membership-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .membership-review-list {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+    }
+
+    .membership-review-list dd {
+        margin-bottom: .65rem;
+    }
+}
