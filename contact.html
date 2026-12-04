@@ -62,16 +62,10 @@
     <div
       class="container-fluid d-none d-lg-flex wow fadeIn"
       data-wow-delay="0.1s"
-      style="background-color: #033298; color: #fff"
+      style="background-color: var(--dmc-blue); color: var(--dmc-white)"
     >
-      <div class="container py-3">
+      <div class="container py-2">
         <div class="d-flex align-items-center">
-          <!--<a href="index.html" class="navbar-brand me-4"-->
-          <!--    style="display: flex; align-items: center; height: 50%; padding: 0;">-->
-          <!--    <img src="img/DMC LOGO.jpg" alt="WELDORK Logo"-->
-          <!--        style="height: 120px; object-fit: contain; display: block;">-->
-          <!--</a>-->
-
           <div class="ms-auto d-flex align-items-center">
             <small class="ms-4"
               ><i class="fa fa-map-marker-alt me-3"></i>Oleander Road, Nyali,
@@ -86,19 +80,19 @@
             <div class="ms-3 d-flex">
               <a
                 class="btn btn-sm-square btn-light ms-2"
-                style="color: #633534"
+                style="color: var(--dmc-maroon)"
                 href="#"
                 ><i class="fab fa-facebook-f"></i
               ></a>
               <a
                 class="btn btn-sm-square btn-light ms-2"
-                style="color: #633534"
+                style="color: var(--dmc-maroon)"
                 href="#"
                 ><i class="fab fa-twitter"></i
               ></a>
               <a
                 class="btn btn-sm-square btn-light ms-2"
-                style="color: #633534"
+                style="color: var(--dmc-maroon)"
                 href="#"
                 ><i class="fab fa-linkedin-in"></i
               ></a>
@@ -124,12 +118,14 @@
             <img
               src="img/DMC LOGO.jpg"
               alt="DMC Logo"
-              style="height: 120px; object-fit: contain; display: block"
+              style="height: 85px; object-fit: contain; display: block"
             />
           </a>
+
           <a href="index.html" class="navbar-brand d-lg-none">
             <h1 class="fw-bold m-0"></h1>
           </a>
+
           <button
             type="button"
             class="navbar-toggler me-0"
@@ -138,14 +134,16 @@
           >
             <span class="navbar-toggler-icon"></span>
           </button>
+
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav">
-              <a href="index.html" class="nav-item nav-link">Home</a>
+              <a href="index.html" class="nav-item nav-link active">Home</a>
               <a href="about.html" class="nav-item nav-link">About</a>
               <a href="service.html" class="nav-item nav-link">Membership</a>
-              <a href="contact.html" class="nav-item nav-link active">Contact</a>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
           </div>
+
           <div class="ms-auto d-none d-lg-block">
             <a
               href="#"
@@ -156,6 +154,7 @@
                 border: none;
                 transition: all 0.3s ease;
                 display: inline-block;
+                font-size: 12px;
               "
             >
               Donate
@@ -170,7 +169,13 @@
     <div
       class="container-fluid"
       style="
-        background: linear-gradient(to right, #033298, #001f4d);
+        background:
+          linear-gradient(
+            to right,
+            rgba(3, 50, 152, 0.85),
+            rgba(0, 31, 77, 0.8)
+          ),
+          url(&quot;img/dmc-unity.webp&quot;) center / cover no-repeat;
         padding: 80px 0;
       "
     >
@@ -182,13 +187,10 @@
             data-wow-delay="0.2s"
             style="animation-delay: 0.2s; animation-duration: 1.2s"
           >
-            <h1
-              class="display-4 fw-bold mb-3 text-white"
-              style="text-transform: uppercase"
-            >
+            <h2 class="mb-3 text-white" style="text-transform: uppercase">
               Get in Touch
-            </h1>
-            <p class="lead mb-0" style="font-size: 1.2rem">
+            </h2>
+            <p class="intro-text mb-0" style="font-size: 1.2rem">
               We believe in conversations that spark change. Reach out to DMC to
               share your ideas, ask questions, or collaborate to shape a better
               Kenya.
@@ -225,7 +227,7 @@
     <!-- Contact Page Header End -->
 
     <!-- Contact Start -->
-    <div class="pt-6 pb-6">
+    <div>
       <!-- Google Map Embed -->
       <div class="container-fluid px-0 wow fadeInUp" data-wow-delay="0.5s">
         <iframe
@@ -245,16 +247,16 @@
         style="
           background:
             linear-gradient(rgba(3, 50, 152, 0.72), rgba(3, 50, 152, 0.72)),
-            url('img/nairobi.webp') center center / cover no-repeat;
+            url(&quot;img/nairobi.webp&quot;) center center / cover no-repeat;
         "
       >
-        <div class="container pt-5">
-          <div class="row gy-5 gx-0">
+        <div class="container">
+          <div class="row gy-5 gx-0 align-items-center justify-content-center">
             <!-- Contact Info -->
             <div class="col-lg-6 pe-lg-5 wow fadeIn" data-wow-delay="0.3s">
-              <h1 class="display-6 text-uppercase text-white mb-4">
+              <h3 class="text-uppercase text-white mb-4">
                 Get in Touch with the Democratic Movement for Change (DMC)
-              </h1>
+              </h3>
               <p class="text-white mb-5 wow fadeIn" data-wow-delay="0.4s">
                 Whether you have questions, suggestions, or want to get involved
                 — we’d love to hear from you. Your voice matters. Let’s build a
@@ -265,7 +267,10 @@
                 data-wow-delay="0.5s"
               >
                 <div class="btn-lg-square bg-white">
-                  <i class="bi bi-envelope-at text-dark fs-3"></i>
+                  <i
+                    class="bi bi-envelope-at"
+                    style="color: #033298; font-size: 2em"
+                  ></i>
                 </div>
                 <div class="ms-3">
                   <h6 class="text-white text-uppercase">Mail Us</h6>
@@ -278,7 +283,10 @@
                 data-wow-delay="0.6s"
               >
                 <div class="btn-lg-square bg-white">
-                  <i class="bi bi-telephone text-dark fs-3"></i>
+                  <i
+                    class="bi bi-telephone"
+                    style="color: #033298; font-size: 2em"
+                  ></i>
                 </div>
                 <div class="ms-3">
                   <h6 class="text-white text-uppercase">Call Us</h6>
@@ -291,7 +299,10 @@
                 data-wow-delay="0.7s"
               >
                 <div class="btn-lg-square bg-white">
-                  <i class="bi bi-geo-alt text-dark fs-3"></i>
+                  <i
+                    class="bi bi-geo-alt"
+                    style="color: #033298; font-size: 2em"
+                  ></i>
                 </div>
                 <div class="ms-3">
                   <h6 class="text-white text-uppercase">Visit Us</h6>
@@ -303,11 +314,11 @@
             </div>
 
             <!-- Contact Form -->
-            <div class="col-lg-6 mb-n5 wow fadeIn" data-wow-delay="0.8s">
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.8s">
               <div class="bg-white p-5 rounded shadow">
-                <h2 class="text-uppercase mb-4" style="color: #033298">
+                <h3 class="text-uppercase mb-4" style="color: #033298">
                   Send Us a Message
-                </h2>
+                </h3>
                 <form method="POST" action="contact.php" class="row g-3">
                   <div class="col-sm-6">
                     <div class="form-floating">
@@ -558,8 +569,8 @@
       <div class="container">
         <div class="row">
           <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-            &copy; <a class="fw-semi-bold" href="index.html">DMC Party</a>, All Right
-            Reserved.
+            &copy; <a class="fw-semi-bold" href="index.html">DMC Party</a>, All
+            Right Reserved.
           </div>
           <div class="col-md-6 text-center text-md-end">
             By

@@ -42,149 +42,9 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
     />
-    <style>
-      :root {
-        --dmc-blue: #003297;
-        --dmc-white: #FEFEFE;
-        --dmc-maroon: #653432;
-      }
-
-      body {
-        background-color: var(--dmc-white);
-      }
-
-      .text-white {
-        color: var(--dmc-white) !important;
-      }
-
-      .bg-white {
-        background-color: var(--dmc-white) !important;
-      }
-
-      .text-primary {
-        color: var(--dmc-blue) !important;
-      }
-
-      .bg-primary,
-      .btn-primary {
-        background-color: var(--dmc-blue) !important;
-      }
-
-      .btn-primary {
-        border-color: var(--dmc-blue);
-      }
-
-      .btn-primary:hover {
-        background-color: var(--dmc-maroon) !important;
-        border-color: var(--dmc-maroon);
-      }
-
-      .membership-hero {
-        color: var(--dmc-white);
-        background:
-          linear-gradient(
-            110deg,
-            rgba(0, 50, 151, 0.92),
-            rgba(0, 50, 151, 0.78)
-          ),
-          url("img/herro1.jpg") center 42% / cover;
-      }
-
-      .membership-hero h1 {
-        color: var(--dmc-white);
-      }
-
-      .membership-title-accent {
-        color: var(--dmc-maroon);
-      }
-
-      .membership-cta,
-      .membership-cta:hover,
-      .membership-status-submit,
-      .membership-status-submit:hover,
-      .membership-submit-preview,
-      .membership-submit-preview:hover,
-      .membership-confirm-button,
-      .membership-confirm-button:hover {
-        border-color: var(--dmc-maroon);
-        color: var(--dmc-white);
-        background: var(--dmc-maroon);
-      }
-
-      .membership-status-icon {
-        color: var(--dmc-maroon);
-        background: rgba(101, 52, 50, 0.1);
-      }
-
-      .membership-status-result {
-        color: var(--dmc-maroon);
-        background: rgba(101, 52, 50, 0.08);
-      }
-
-      .membership-status-ussd strong,
-      .membership-phone-verification h4 {
-        color: var(--dmc-maroon);
-      }
-
-      .membership-guidance-highlight {
-        color: var(--dmc-maroon);
-      }
-
-      .membership-guidance a {
-        color: var(--dmc-maroon);
-      }
-
-      .membership-application,
-      .membership-form-wrap {
-        background: var(--dmc-white);
-      }
-
-      .membership-preview-notice {
-        border-left-color: var(--dmc-maroon);
-        background: rgba(101, 52, 50, 0.08);
-      }
-
-      .membership-steps li[aria-current="step"],
-      .membership-steps li.is-complete {
-        color: var(--dmc-blue);
-      }
-
-      .membership-steps li[aria-current="step"] .membership-step-number,
-      .membership-steps li.is-complete .membership-step-number {
-        border-color: var(--dmc-blue);
-        color: var(--dmc-white);
-        background: var(--dmc-blue);
-      }
-
-      .membership-form .btn-primary {
-        border-color: var(--dmc-maroon);
-        background: var(--dmc-maroon);
-      }
-
-      .membership-form .btn-outline-primary {
-        border-color: var(--dmc-maroon);
-        color: var(--dmc-maroon);
-      }
-
-      .membership-form .btn-outline-primary:hover {
-        border-color: var(--dmc-maroon);
-        color: var(--dmc-white);
-        background: var(--dmc-maroon);
-      }
-
-      .membership-phone-verification {
-        border-color: rgba(101, 52, 50, 0.25);
-      }
-
-      .membership-code-verify,
-      .membership-code-verify:disabled {
-        color: var(--dmc-white);
-        background: var(--dmc-maroon);
-      }
-    </style>
   </head>
 
-  <body>
+  <body class="membership-page">
     <!-- Spinner Start -->
     <div
       id="spinner"
@@ -204,14 +64,8 @@
       data-wow-delay="0.1s"
       style="background-color: var(--dmc-blue); color: var(--dmc-white)"
     >
-      <div class="container py-3">
+      <div class="container py-2">
         <div class="d-flex align-items-center">
-          <!--<a href="index.html" class="navbar-brand me-4"-->
-          <!--    style="display: flex; align-items: center; height: 50%; padding: 0;">-->
-          <!--    <img src="img/DMC LOGO.jpg" alt="WELDORK Logo"-->
-          <!--        style="height: 120px; object-fit: contain; display: block;">-->
-          <!--</a>-->
-
           <div class="ms-auto d-flex align-items-center">
             <small class="ms-4"
               ><i class="fa fa-map-marker-alt me-3"></i>Oleander Road, Nyali,
@@ -264,12 +118,14 @@
             <img
               src="img/DMC LOGO.jpg"
               alt="DMC Logo"
-              style="height: 120px; object-fit: contain; display: block"
+              style="height: 85px; object-fit: contain; display: block"
             />
           </a>
+
           <a href="index.html" class="navbar-brand d-lg-none">
             <h1 class="fw-bold m-0"></h1>
           </a>
+
           <button
             type="button"
             class="navbar-toggler me-0"
@@ -278,6 +134,7 @@
           >
             <span class="navbar-toggler-icon"></span>
           </button>
+
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <div class="navbar-nav">
               <a href="index.html" class="nav-item nav-link active">Home</a>
@@ -286,6 +143,7 @@
               <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
           </div>
+
           <div class="ms-auto d-none d-lg-block">
             <a
               href="#"
@@ -296,6 +154,7 @@
                 border: none;
                 transition: all 0.3s ease;
                 display: inline-block;
+                font-size: 12px;
               "
             >
               Donate
@@ -308,21 +167,21 @@
 
     <main>
       <section class="membership-hero" aria-labelledby="membership-title">
-        <div class="container py-5">
+        <div class="container py-3">
           <div class="row align-items-center g-5">
             <div class="col-lg-6">
               <span class="membership-badge">
                 <i class="bi bi-people-fill me-2" aria-hidden="true"></i>
                 Become a DMC Member
               </span>
-              <h1 id="membership-title" class="display-4 fw-bold mt-4">
+              <h2 id="membership-title" class="fw-bold mt-4">
                 Join the
                 <span class="membership-title-accent">DMC Movement</span>
-              </h1>
-              <p class="lead mt-3 mb-4">
+              </h2>
+              <h5 class="mt-3 mb-4 text-white">
                 Add your voice to the work of building a fairer, stronger future
                 for Kenya.
-              </p>
+              </h5>
               <button
                 class="btn membership-cta px-4 py-3"
                 type="button"
@@ -335,9 +194,9 @@
             </div>
             <div class="col-lg-6">
               <div class="membership-guidance">
-                <h2 class="h5 fw-bold membership-guidance-highlight">
+                <h4 class="h5 fw-bold membership-guidance-highlight">
                   Registered with another party?
-                </h2>
+                </h4>
                 <p>
                   Before applying to DMC, resign your current party membership.
                   Dial <span class="membership-guidance-highlight">*509#</span>,
@@ -365,9 +224,9 @@
                   (Membership Resignation)</span
                 >
                 <hr />
-                <h2 class="h5 fw-bold membership-guidance-highlight">
+                <h4 class="h5 fw-bold membership-guidance-highlight">
                   Already a DMC member?
-                </h2>
+                </h4>
                 <p class="mb-0">
                   For membership status, renewal, or withdrawal information,
                   contact DMC:
@@ -398,9 +257,9 @@
                 <i class="bi bi-shield-check"></i>
               </span>
               <div class="membership-status-heading">
-                <h2 class="modal-title" id="membershipStatusTitle">
+                <h3 class="modal-title" id="membershipStatusTitle">
                   Check Membership Status
-                </h2>
+                </h3>
                 <p class="mb-0" id="membershipStatusDescription">
                   See if you're registered with a political party
                 </p>
@@ -453,19 +312,7 @@
               <span class="text-primary fw-bold text-uppercase"
                 >Membership application</span
               >
-              <h2 class="display-6 fw-bold mt-2">Your details</h2>
-              <p class="text-muted mb-0">
-                Complete each section to review your information.
-              </p>
             </div>
-
-            <div class="membership-preview-notice mb-4" role="note">
-              <i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>
-              This is a preview only. Information entered here is not sent or
-              saved. Please do not enter real ID details until DMC provides a
-              secure registration service.
-            </div>
-
             <ol class="membership-steps mb-4" aria-label="Application steps">
               <li aria-current="step">
                 <span class="membership-step-number">1</span>
@@ -999,7 +846,10 @@
           <div class="col-lg-3 col-md-6">
             <h5 class="text-uppercase text-light mb-4">Party Headquarters</h5>
             <p class="mb-2">
-              <i class="fa fa-map-marker-alt me-3" style="color: var(--dmc-blue)"></i
+              <i
+                class="fa fa-map-marker-alt me-3"
+                style="color: var(--dmc-blue)"
+              ></i
               ><span style="color: white"
                 >Oleander Road, Nyali, Mombasa, Kenya</span
               >
@@ -1039,7 +889,10 @@
                 href="#"
                 style="background-color: var(--dmc-white); border: none"
               >
-                <i class="fab fa-linkedin-in" style="color: var(--dmc-blue)"></i>
+                <i
+                  class="fab fa-linkedin-in"
+                  style="color: var(--dmc-blue)"
+                ></i>
               </a>
             </div>
           </div>
@@ -1058,7 +911,10 @@
               onmouseover="this.style.color = '#40a9ff'"
               onmouseout="this.style.color = 'white'"
             >
-              <i class="fa fa-angle-right me-2" style="color: var(--dmc-blue)"></i>
+              <i
+                class="fa fa-angle-right me-2"
+                style="color: var(--dmc-blue)"
+              ></i>
               About DMC
             </a>
             <a
@@ -1072,8 +928,11 @@
               onmouseover="this.style.color = '#40a9ff'"
               onmouseout="this.style.color = 'white'"
             >
-              <i class="fa fa-angle-right me-2" style="color: var(--dmc-blue)"></i> Our
-              Vision & Mission
+              <i
+                class="fa fa-angle-right me-2"
+                style="color: var(--dmc-blue)"
+              ></i>
+              Our Vision & Mission
             </a>
             <a
               href="about.html#party-agenda"
@@ -1086,7 +945,10 @@
               onmouseover="this.style.color = '#40a9ff'"
               onmouseout="this.style.color = 'white'"
             >
-              <i class="fa fa-angle-right me-2" style="color: var(--dmc-blue)"></i>
+              <i
+                class="fa fa-angle-right me-2"
+                style="color: var(--dmc-blue)"
+              ></i>
               Party Agenda
             </a>
             <a
@@ -1100,7 +962,10 @@
               onmouseover="this.style.color = '#40a9ff'"
               onmouseout="this.style.color = 'white'"
             >
-              <i class="fa fa-angle-right me-2" style="color: var(--dmc-blue)"></i>
+              <i
+                class="fa fa-angle-right me-2"
+                style="color: var(--dmc-blue)"
+              ></i>
               Membership
             </a>
             <a
@@ -1109,7 +974,10 @@
               onmouseover="this.style.color = '#40a9ff'"
               onmouseout="this.style.color = 'white'"
             >
-              <i class="fa fa-angle-right me-2" style="color: var(--dmc-blue)"></i>
+              <i
+                class="fa fa-angle-right me-2"
+                style="color: var(--dmc-blue)"
+              ></i>
               Contact Us
             </a>
           </div>
@@ -1129,20 +997,20 @@
           <div class="col-lg-3 col-md-6">
             <h5 class="text-uppercase text-light mb-4">Party Identity</h5>
             <p class="mb-2" style="color: white">
-              <i class="fa fa-flag me-3" style="color: var(--dmc-blue)"></i>Democratic
-              Movement for Change (DMC)
+              <i class="fa fa-flag me-3" style="color: var(--dmc-blue)"></i
+              >Democratic Movement for Change (DMC)
             </p>
             <p class="mb-2" style="color: white">
-              <i class="fa fa-lightbulb me-3" style="color: var(--dmc-blue)"></i>Slogan:
-              Nguvu ya Kujenga Nchi
+              <i class="fa fa-lightbulb me-3" style="color: var(--dmc-blue)"></i
+              >Slogan: Nguvu ya Kujenga Nchi
             </p>
             <p class="mb-2" style="color: white">
-              <i class="fa fa-lightbulb me-3" style="color: var(--dmc-blue)"></i>Symbol:
-              Traditional Lantern
+              <i class="fa fa-lightbulb me-3" style="color: var(--dmc-blue)"></i
+              >Symbol: Traditional Lantern
             </p>
             <p class="mb-2" style="color: white">
-              <i class="fa fa-palette me-3" style="color: var(--dmc-blue)"></i>Colors:
-              Blue & White
+              <i class="fa fa-palette me-3" style="color: var(--dmc-blue)"></i
+              >Colors: Blue & White
             </p>
           </div>
         </div>
@@ -1155,8 +1023,8 @@
       <div class="container">
         <div class="row">
           <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-            &copy; <a class="fw-semi-bold" href="index.html">DMC Party</a>, All Right
-            Reserved.
+            &copy; <a class="fw-semi-bold" href="index.html">DMC Party</a>, All
+            Right Reserved.
           </div>
           <div class="col-md-6 text-center text-md-end">
             By
