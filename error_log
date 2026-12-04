@@ -1,0 +1,44 @@
+[12-Jul-2025 03:56:54 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mail() in /home/smollipl/public_html/contact.php:31
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 31
+[12-Jul-2025 04:02:01 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:02:01 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:02:04 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:02:04 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:02:28 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:02:28 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:03:43 UTC] PHP Warning:  require(vendor/autoload.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 8
+[12-Jul-2025 04:03:43 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:8
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 8
+[12-Jul-2025 04:04:56 UTC] PHP Warning:  require(phpmailer/src/Exception.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:04:56 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'phpmailer/src/Exception.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:5
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 5
+[12-Jul-2025 04:05:42 UTC] PHP Warning:  require(phpmailer/src/Exception.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 6
+[12-Jul-2025 04:05:42 UTC] PHP Fatal error:  Uncaught Error: Failed opening required 'phpmailer/src/Exception.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 6
+[12-Jul-2025 04:07:21 UTC] PHP Warning:  require_once(/home/smollipl/public_html/phpmailer/src/Exception.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 6
+[12-Jul-2025 04:07:21 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/smollipl/public_html/phpmailer/src/Exception.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 6
+[12-Jul-2025 04:09:00 UTC] PHP Warning:  require_once(/home/smollipl/public_html/phpmailer/src/Exception.php): Failed to open stream: No such file or directory in /home/smollipl/public_html/contact.php on line 6
+[12-Jul-2025 04:09:00 UTC] PHP Fatal error:  Uncaught Error: Failed opening required '/home/smollipl/public_html/phpmailer/src/Exception.php' (include_path='.:/opt/cpanel/ea-php83/root/usr/share/pear') in /home/smollipl/public_html/contact.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/smollipl/public_html/contact.php on line 6
