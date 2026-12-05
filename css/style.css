@@ -143,7 +143,7 @@ textarea {
 .membership-hero {
   color: var(--dmc-white);
   background:
-    linear-gradient(110deg, rgba(0, 50, 151, 0.92), rgba(0, 50, 151, 0.78)),
+    linear-gradient(110deg, rgba(101, 52, 50, 0.92), rgba(101, 52, 50, 0.78)),
     url("img/herro1.jpg") center 42% / cover;
 }
 
@@ -152,7 +152,7 @@ textarea {
 }
 
 .membership-title-accent {
-  color: var(--dmc-maroon);
+  color: #80cfff;
 }
 
 .membership-cta,
@@ -184,11 +184,11 @@ textarea {
 }
 
 .membership-guidance-highlight {
-  color: var(--dmc-maroon);
+  color: #80cfff;
 }
 
 .membership-guidance a {
-  color: var(--dmc-maroon);
+  color: #80cfff;
 }
 
 .membership-application,
@@ -1230,7 +1230,7 @@ h1 {
 .membership-hero {
   color: #fff;
   background:
-    linear-gradient(110deg, rgba(0, 19, 57, 0.92), rgba(3, 50, 152, 0.78)),
+    linear-gradient(110deg, rgba(101, 52, 50, 0.92), rgba(101, 52, 50, 0.78)),
     url("../img/herro1.jpg") center 42% / cover;
 }
 
@@ -1248,7 +1248,7 @@ h1 {
 }
 
 .membership-title-accent {
-  color: var(--dmc-maroon);
+  color: #80cfff;
 }
 
 .membership-badge {
@@ -1364,10 +1364,6 @@ h1 {
 
 .membership-guidance {
   margin-left: auto;
-  padding: clamp(1.1rem, 2vw, 1.5rem);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 0.75rem;
-  background: rgba(0, 19, 57, 0.4);
   font-size: 0.9375rem;
   line-height: 1.5;
 }
@@ -1387,7 +1383,7 @@ h1 {
 }
 
 .membership-guidance a {
-  color: var(--dmc-maroon);
+  color: #80cfff;
   font-weight: 600;
 }
 
@@ -1396,7 +1392,7 @@ h1 {
 }
 
 .membership-guidance-highlight {
-  color: var(--dmc-maroon);
+  color: #80cfff;
 }
 
 .membership-application {
