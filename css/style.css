@@ -1263,8 +1263,8 @@ h1 {
 .membership-cta,
 .membership-cta:hover {
   color: #fff;
-  background: var(--dmc-maroon);
-  border: 1px solid var(--dmc-maroon);
+  background: var(--dmc-blue);
+  border: 1px solid var(--dmc-blue);
   border-radius: 0.5rem;
   text-transform: none;
 }
