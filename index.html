@@ -261,7 +261,8 @@
                   Check Membership Status
                 </h3>
                 <p class="mb-0" id="membershipStatusDescription">
-                  See if you're registered with a political party
+                  Confirm your DMC membership status and see the current state
+                  of your application.
                 </p>
               </div>
               <button
@@ -285,6 +286,22 @@
                   placeholder="e.g. 12345678"
                   required
                 />
+
+                <label class="form-label mt-3" for="membershipStatusDob">
+                  Date of birth
+                </label>
+                <input
+                  class="form-control membership-status-input"
+                  id="membershipStatusDob"
+                  name="birthDate"
+                  type="date"
+                  autocomplete="bday"
+                  required
+                />
+                <small class="form-text text-muted">
+                  We ask for both so nobody else can look up your membership.
+                </small>
+
                 <button class="btn membership-status-submit mt-3" type="submit">
                   <i class="bi bi-search me-2" aria-hidden="true"></i>
                   Check Status
@@ -703,22 +720,23 @@
                   Review &amp; submit
                 </h3>
                 <p class="text-muted mb-4">
-                  Review your information. Phone verification and password setup
-                  require a secure registration service, which is not connected
-                  in this preview.
+                  Review your information carefully. Once submitted, your
+                  application will be saved and reviewed by DMC staff.
                 </p>
                 <div
                   id="membershipReview"
                   class="membership-review-groups mb-4"
                 ></div>
+
                 <div class="membership-phone-verification mb-4">
                   <h4 class="h6 fw-bold">
                     <i class="bi bi-telephone me-2" aria-hidden="true"></i>
                     Phone verification
                   </h4>
                   <p class="mb-2">
-                    SMS verification is not connected in this preview. No code
-                    has been sent.
+                    Phone verification will be enabled once our SMS service is
+                    live. You can submit your application now — a DMC officer
+                    will confirm your phone number during review.
                   </p>
                   <div class="d-flex flex-wrap align-items-center gap-2">
                     <input
@@ -737,26 +755,21 @@
                       Verify
                     </button>
                   </div>
-                  <small class="text-muted">
-                    Code expiry and resend options will appear when SMS
-                    verification is available.
-                  </small>
                 </div>
-                <p
-                  class="membership-preview-notice mb-4"
+
+                <div
                   id="registrationPreviewResult"
+                  class="mb-4"
                   role="status"
                   aria-live="polite"
                   hidden
-                >
-                  Registration submission is not connected. No application was
-                  sent or saved.
-                </p>
-                <div class="membership-preview-notice" role="status">
-                  Registration submission is not connected yet. No application
-                  has been sent. Contact
-                  <a href="mailto:dmcparty@gmail.com">DMC</a> for membership
-                  guidance.
+                ></div>
+
+                <div class="membership-preview-notice" role="note">
+                  <strong>Before submitting:</strong> confirm that all the
+                  information above matches your identification document. Your
+                  application will be reviewed by DMC and you will be contacted
+                  using the phone number or email you provided.
                 </div>
               </section>
 
@@ -810,7 +823,8 @@
                 Please confirm that your details are correct before submitting.
               </p>
               <p class="small text-muted">
-                This preview cannot submit or save your application.
+                Once submitted, your application will be saved and reviewed by
+                DMC staff.
               </p>
               <div class="d-flex gap-2">
                 <button
@@ -1052,6 +1066,9 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
     <script>
+      /* ============================================================
+         Membership wizard — navigation, review builder, submit
+         ============================================================ */
       (function () {
         const form = document.getElementById("membershipWizard");
         const stages = Array.from(form.querySelectorAll(".membership-stage"));
@@ -1062,7 +1079,21 @@
         const nextButton = document.getElementById("membershipNext");
         const finishButton = document.getElementById("membershipFinish");
         const review = document.getElementById("membershipReview");
+        const submitNotice = document.getElementById("registrationPreviewResult");
         let currentStage = 0;
+        let submitted = false;
+
+        function escapeHtml(value) {
+          return String(value).replace(/[&<>"']/g, function (ch) {
+            return {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[ch];
+          });
+        }
 
         function showStage(index) {
           currentStage = index;
@@ -1075,10 +1106,7 @@
             } else {
               indicator.removeAttribute("aria-current");
             }
-            indicator.classList.toggle(
-              "is-complete",
-              stageIndex < currentStage,
-            );
+            indicator.classList.toggle("is-complete", stageIndex < currentStage);
           });
           previousButton.hidden = currentStage === 0;
           nextButton.hidden = currentStage === stages.length - 1;
@@ -1102,9 +1130,7 @@
         }
 
         function radioValue(name) {
-          const field = form.querySelector(
-            'input[name="' + name + '"]:checked',
-          );
+          const field = form.querySelector('input[name="' + name + '"]:checked');
           return field ? field.value : "Not provided";
         }
 
@@ -1189,6 +1215,9 @@
         });
 
         previousButton.addEventListener("click", function () {
+          if (submitted) {
+            return;
+          }
           showStage(currentStage - 1);
         });
 
@@ -1196,25 +1225,117 @@
           event.preventDefault();
         });
 
+        function collectMembershipPayload() {
+          const val = function (id) {
+            const el = document.getElementById(id);
+            return el ? el.value.trim() : "";
+          };
+          return {
+            surname:         val("memberSurname"),
+            otherNames:      val("memberOtherNames"),
+            email:           val("memberEmail"),
+            phone:           val("memberPhone"),
+            idNumber:        val("memberId"),
+            birthDate:       val("memberBirthDate"),
+            sex:             val("memberSex"),
+            religion:        val("memberReligion"),
+            registeredVoter: radioValue("registeredVoter"),
+            postalAddress:   val("memberPostalAddress"),
+            county:          val("memberCounty"),
+            constituency:    val("memberConstituency"),
+            ward:            val("memberWard"),
+            disability:      radioValue("disability"),
+            interestGroup:   val("memberInterestGroup"),
+            ethnicity:       val("memberEthnicity"),
+          };
+        }
+
         document
           .getElementById("confirmRegistrationButton")
-          .addEventListener("click", function () {
-            document.getElementById("registrationPreviewResult").hidden = false;
+          .addEventListener("click", async function () {
+            if (submitted) {
+              return;
+            }
+
+            const btn = this;
+            btn.disabled = true;
+
+            submitNotice.hidden = false;
+            submitNotice.className = "alert alert-info mb-4";
+            submitNotice.textContent = "Submitting your application…";
+
+            try {
+              const res = await fetch("register.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(collectMembershipPayload()),
+              });
+              const data = await res.json();
+
+              if (data.ok) {
+                submitted = true;
+                finishButton.disabled = true;
+                finishButton.textContent = "Application submitted";
+                previousButton.disabled = true;
+                nextButton.disabled = true;
+                submitNotice.className = "alert alert-success mb-4";
+                submitNotice.innerHTML =
+                  "<strong>Application received.</strong><br>" +
+                  "Your membership number: <code>" +
+                  escapeHtml(data.membershipNumber) +
+                  "</code><br>" +
+                  "Status: <strong>" +
+                  escapeHtml(data.status || "pending") +
+                  "</strong>. DMC will contact you after review. " +
+                  'If you need to correct anything, email <a href="mailto:dmcparty@gmail.com">dmcparty@gmail.com</a>.';
+                submitNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+              } else if (data.errors) {
+                const list = Object.values(data.errors)
+                  .map(function (msg) {
+                    return "<li>" + escapeHtml(msg) + "</li>";
+                  })
+                  .join("");
+                submitNotice.className = "alert alert-danger mb-4";
+                submitNotice.innerHTML =
+                  '<strong>Please correct the following:</strong><ul class="mb-0 mt-2">' +
+                  list +
+                  "</ul>";
+              } else {
+                submitNotice.className = "alert alert-danger mb-4";
+                submitNotice.textContent =
+                  data.error || "Submission failed. Please try again.";
+              }
+            } catch (err) {
+              submitNotice.className = "alert alert-danger mb-4";
+              submitNotice.textContent =
+                "Network error — please check your connection and try again.";
+            } finally {
+              if (!submitted) {
+                btn.disabled = false;
+              }
+            }
           });
       })();
 
+      /* ============================================================
+         Membership status lookup — posts to status.php
+         ============================================================ */
       (function () {
         const form = document.getElementById("membershipStatusForm");
         const idInput = document.getElementById("membershipStatusId");
+        const dobInput = document.getElementById("membershipStatusDob");
         const result = document.getElementById("membershipStatusResult");
 
-        idInput.addEventListener("input", function () {
-          idInput.setCustomValidity("");
-          result.hidden = true;
+        [idInput, dobInput].forEach(function (el) {
+          el.addEventListener("input", function () {
+            el.setCustomValidity("");
+            result.hidden = true;
+          });
         });
 
-        form.addEventListener("submit", function (event) {
+        form.addEventListener("submit", async function (event) {
           event.preventDefault();
+
           if (!idInput.value.trim()) {
             idInput.setCustomValidity(
               "Enter your National ID or passport number.",
@@ -1223,9 +1344,56 @@
             return;
           }
           idInput.setCustomValidity("");
-          result.textContent =
-            "Online status lookup is not connected yet. Dial *509# or contact DMC for help.";
+
+          if (!dobInput.value) {
+            dobInput.setCustomValidity("Enter your date of birth.");
+            dobInput.reportValidity();
+            return;
+          }
+          dobInput.setCustomValidity("");
+
           result.hidden = false;
+          result.className = "membership-status-result mt-3 mb-0";
+          result.style.color = "#033298";
+          result.textContent = "Checking…";
+
+          try {
+            const res = await fetch("status.php", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                nationalId: idInput.value.trim(),
+                birthDate: dobInput.value,
+              }),
+            });
+            const data = await res.json();
+
+            const messages = {
+              active:
+                "You are an active DMC member. Thank you for standing with DMC.",
+              pending:
+                "Your application is pending review. DMC will contact you.",
+              rejected:
+                "Your application was not approved. Contact DMC for details.",
+              withdrawn:
+                "Your membership was withdrawn. Contact DMC for details.",
+              not_found:
+                "No matching DMC membership found. You may apply below, or dial *509#.",
+            };
+
+            const status = data.status || "not_found";
+            result.textContent = messages[status] || messages.not_found;
+            result.style.color =
+              status === "active"
+                ? "#0f6b2a"
+                : status === "not_found"
+                  ? "#8a5a00"
+                  : "#033298";
+          } catch (err) {
+            result.style.color = "#b00020";
+            result.textContent =
+              "Lookup failed — please try again or dial *509#.";
+          }
         });
       })();
     </script>

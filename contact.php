@@ -2,6 +2,10 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 
+// Load our environment and database configuration
+require_once __DIR__ . '/config.php';
+
+// Include PHPMailer
 require_once __DIR__ . '/PHPMailer/src/Exception.php';
 require_once __DIR__ . '/PHPMailer/src/PHPMailer.php';
 require_once __DIR__ . '/PHPMailer/src/SMTP.php';
@@ -25,24 +29,14 @@ if ($name === '' || $email === '' || $subject === '' || $message === '' || !filt
     exit;
 }
 
-$dbDsn = getenv('DMC_DB_DSN');
-$dbUser = getenv('DMC_DB_USER');
-$dbPassword = getenv('DMC_DB_PASSWORD');
-$smtpHost = getenv('DMC_SMTP_HOST');
-$smtpUsername = getenv('DMC_SMTP_USERNAME');
-$smtpPassword = getenv('DMC_SMTP_PASSWORD');
-$smtpPort = filter_var(getenv('DMC_SMTP_PORT'), FILTER_VALIDATE_INT);
+// Pull SMTP variables from .env
+$smtpHost = env('SMTP_HOST');
+$smtpUsername = env('SMTP_USER');
+$smtpPassword = env('SMTP_PASS');
+$smtpPort = (int) env('SMTP_PORT', '465');
 
-if (
-    $dbDsn === false || $dbDsn === '' ||
-    $dbUser === false || $dbUser === '' ||
-    $dbPassword === false || $dbPassword === '' ||
-    $smtpHost === false || $smtpHost === '' ||
-    $smtpUsername === false || $smtpUsername === '' ||
-    $smtpPassword === false || $smtpPassword === '' ||
-    $smtpPort === false || $smtpPort < 1 || $smtpPort > 65535
-) {
-    error_log('Contact form is missing required database or SMTP environment variables.');
+if (!$smtpHost || !$smtpUsername || !$smtpPassword) {
+    error_log('Contact form is missing SMTP environment variables.');
     header('Location: contact.html?status=error');
     exit;
 }
@@ -50,13 +44,14 @@ if (
 $error = '';
 
 try {
-    $pdo = new PDO($dbDsn, $dbUser, $dbPassword);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    // Use the db() function from config.php instead of creating a new PDO
+    $pdo = db(); 
     $stmt = $pdo->prepare(
         'INSERT INTO messages (name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?)'
     );
     $stmt->execute([$name, $email, $phone, $subject, $message]);
 } catch (PDOException $e) {
+    error_log('Database error in contact form: ' . $e->getMessage());
     $error = 'Database error';
 }
 
@@ -68,7 +63,9 @@ if ($error === '') {
         $mail->SMTPAuth = true;
         $mail->Username = $smtpUsername;
         $mail->Password = $smtpPassword;
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        
+        // Use SMTPS (SSL) for port 465, or STARTTLS (TLS) for port 587
+        $mail->SMTPSecure = ($smtpPort == 587) ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
         $mail->Port = $smtpPort;
 
         $mail->setFrom('info@dmcparty.co.ke', 'DMC Website');
@@ -78,8 +75,10 @@ if ($error === '') {
         $mail->isHTML(false);
         $mail->Subject = htmlspecialchars_decode($subject);
         $mail->Body = "Name: $name\nEmail: $email\nPhone: $phone\n\nMessage:\n$message";
+        
         $mail->send();
     } catch (PHPMailerException $e) {
+        error_log('PHPMailer Error: ' . $mail->ErrorInfo);
         $error = 'Mailer error';
     }
 }
