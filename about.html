@@ -47,6 +47,58 @@
     <script>
       new WOW().init();
     </script>
+    <style>
+      .dmc-faq {
+        background: #f7f9fc;
+      }
+
+      .dmc-faq .faq-heading {
+        color: #033298;
+      }
+
+      .dmc-faq .faq-intro {
+        max-width: 520px;
+      }
+
+      .dmc-faq .accordion-item {
+        margin-bottom: 12px;
+        overflow: hidden;
+        border: 1px solid #e3e8f1 !important;
+        border-radius: 10px !important;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(3, 50, 152, 0.04);
+      }
+
+      .dmc-faq .accordion-button {
+        color: #23304a;
+        font-weight: 600;
+        background: #fff;
+        box-shadow: none;
+        padding: 18px 20px;
+      }
+
+      .dmc-faq .accordion-button:not(.collapsed) {
+        color: #033298;
+        background: #f2f6ff;
+        box-shadow: none;
+      }
+
+      .dmc-faq .accordion-button::after {
+        background-size: 14px;
+      }
+
+      .dmc-faq .accordion-body {
+        color: #5f6b7a;
+        line-height: 1.75;
+        padding: 16px 20px 20px;
+      }
+
+      .dmc-faq .faq-contact-card {
+        border: 1px solid rgba(3, 50, 152, 0.12);
+        border-radius: 12px;
+        background: #fff;
+      }
+    </style>
   </head>
 
   <body>
@@ -82,7 +134,7 @@
             <small class="ms-4"
               ><i class="fa fa-phone-alt me-3"></i>+254 712 345 678</small
             >
-            <div class="ms-3 d-flex">
+            <!-- <div class="ms-3 d-flex">
               <a
                 class="btn btn-sm-square btn-light ms-2"
                 style="color: var(--dmc-maroon)"
@@ -101,7 +153,7 @@
                 href="#"
                 ><i class="fab fa-linkedin-in"></i
               ></a>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -149,7 +201,7 @@
             </div>
           </div>
 
-          <div class="ms-auto d-none d-lg-block">
+          <!-- <div class="ms-auto d-none d-lg-block">
             <a
               href="#"
               class="btn py-2 px-3"
@@ -164,7 +216,7 @@
             >
               Donate
             </a>
-          </div>
+          </div> -->
         </nav>
       </div>
     </div>
@@ -808,6 +860,236 @@
       </a>
     </div>
 
+    <!-- Frequently Asked Questions Start -->
+    <section class="container-fluid dmc-faq py-5">
+      <div class="container py-4">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-4 wow fadeInLeft" data-wow-delay="0.1s">
+            <h6 class="text-uppercase fw-bold mb-3" style="color: #653432">
+              Need to know
+            </h6>
+            <h2 class="faq-heading mb-4">Frequently Asked Questions</h2>
+            <p class="faq-intro text-muted mb-4">
+              Find answers to common questions about DMC membership,
+              volunteering, events, leadership invitations and donations.
+            </p>
+            <div class="faq-contact-card p-4">
+              <h5 class="text-uppercase mb-3" style="color: #033298">
+                Party Secretariat
+              </h5>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-2" style="color: #653432"></i>
+                DMC House, Links Road, Nyali, Mombasa
+              </p>
+              <p class="mb-3">
+                P. O. Box 69111-00610 Mombasa
+              </p>
+              <a href="contact.html" class="btn btn-primary px-4 py-2">
+                Contact the Secretariat
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-8 wow fadeInRight" data-wow-delay="0.2s">
+            <div class="accordion" id="dmcFaqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-one">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-one"
+                    aria-expanded="true"
+                    aria-controls="faq-one"
+                  >
+                    How can I join the Democratic Movement for Change?
+                  </button>
+                </h2>
+                <div
+                  id="faq-one"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="faq-heading-one"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Follow the membership link on this website or dial
+                    <strong>*509#</strong> and follow the prompts. You can also
+                    check an existing registration status in the membership
+                    portal using an ID or passport number.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-two">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-two"
+                    aria-expanded="false"
+                    aria-controls="faq-two"
+                  >
+                    Who is eligible to become a DMC member?
+                  </button>
+                </h2>
+                <div
+                  id="faq-two"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-two"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Members must be Kenyan citizens, agree to the party
+                    principles, and follow the DMC constitution. Registration
+                    requires details such as name, email address, phone number,
+                    ID or passport number, and county.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-three">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-three"
+                    aria-expanded="false"
+                    aria-controls="faq-three"
+                  >
+                    Are there membership fees?
+                  </button>
+                </h2>
+                <div
+                  id="faq-three"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-three"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    The official membership fee schedule will be updated on this
+                    website as soon as it is confirmed. Please contact the Party
+                    Secretariat for the most current information.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-four">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-four"
+                    aria-expanded="false"
+                    aria-controls="faq-four"
+                  >
+                    How can I volunteer for DMC?
+                  </button>
+                </h2>
+                <div
+                  id="faq-four"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-four"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Registered members can visit the nearest DMC branch office
+                    or contact the Party Secretariat for information on current
+                    volunteer opportunities and areas of participation.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-five">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-five"
+                    aria-expanded="false"
+                    aria-controls="faq-five"
+                  >
+                    Where can I find upcoming DMC events?
+                  </button>
+                </h2>
+                <div
+                  id="faq-five"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-five"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    All party events and activities will be posted on this
+                    website and may also be advertised through local and national
+                    media, including print publications.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-six">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-six"
+                    aria-expanded="false"
+                    aria-controls="faq-six"
+                  >
+                    How do I request a DMC party leader for an event?
+                  </button>
+                </h2>
+                <div
+                  id="faq-six"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-six"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Contact the Party Secretariat for an invitation request and
+                    for guidance on the required event details and approval
+                    process.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-seven">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-seven"
+                    aria-expanded="false"
+                    aria-controls="faq-seven"
+                  >
+                    How can I make a donation to DMC?
+                  </button>
+                </h2>
+                <div
+                  id="faq-seven"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-seven"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Donations can be made through the donate link on the website.
+                    The prompts provide details such as the bank account and
+                    branch information. Contact the Party Secretariat if you need
+                    assistance completing a donation.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Frequently Asked Questions End -->
+
     <!-- Membership Start -->
     <div
       class="container-fluid appoinment mt-6 mb-6 py-5 wow fadeInUp"
@@ -917,7 +1199,7 @@
               <i class="fa fa-envelope me-3" style="color: #033298"></i
               ><span style="color: white">dmcparty@gmail.com</span>
             </p>
-            <div class="d-flex pt-3">
+            <!-- <div class="d-flex pt-3">
               <a
                 class="btn btn-square me-2"
                 href="#"
@@ -946,7 +1228,7 @@
               >
                 <i class="fab fa-linkedin-in" style="color: #033298"></i>
               </a>
-            </div>
+            </div> -->
           </div>
 
           <!-- Quick Links -->
