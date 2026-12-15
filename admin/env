@@ -1,0 +1,25 @@
+# ============================================================
+# DMC Party — environment configuration
+# Permissions on this file: 600 (or 640). Never commit to git.
+# ============================================================
+
+APP_ENV=production
+APP_DEBUG=false
+
+# ---- Database ----
+# cPanel:   DB_NAME and DB_USER are prefixed with your cPanel account,
+#           e.g. myaccount_dmc_party / myaccount_dmcapp
+# XAMPP:    use the plain names below
+DB_HOST=localhost
+DB_NAME=smollipl_test
+DB_USER=smollipl_admin
+DB_PASS=7CFeG!r4^]F2bOOQ
+
+# ---- Admin (admin.php) ----
+# Generate the hash at /make-hash.php, paste it here, then delete make-hash.php
+ADMIN_USER=admin
+ADMIN_PASSWORD_HASH=CHANGE-ME-PASTE-HASH-HERE
+
+# ---- Optional ----
+# Absolute path to .env if auto-detection fails (rarely needed)
+# DMC_ENV_PATH=/public/test.dmcparty.co.ke/env.php

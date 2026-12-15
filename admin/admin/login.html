@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Login | DMC Party</title>
+    <link rel="icon" type="image/jpeg" href="../img/DMC%20LOGO.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --dmc-blue: #003297;
+        --dmc-blue-dark: #00236e;
+        --dmc-maroon: #653432;
+        --dmc-gold: #d9a441;
+        --ink: #172033;
+        --muted: #667085;
+        --line: #e7eaf0;
+        --surface: #ffffff;
+        --page: #f4f6fb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", sans-serif;
+        color: var(--ink);
+        background: var(--page);
+      }
+      .login-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(360px, 43%) 1fr;
+      }
+      .login-brand-panel {
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        padding: clamp(32px, 6vw, 76px);
+        color: #fff;
+        background:
+          linear-gradient(145deg, rgba(0, 35, 110, 0.82), rgba(0, 51, 151, 0.94)),
+          url("../img/nairobi-kenya-skyline.webp") center / cover;
+      }
+      .login-brand-panel::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        right: -240px;
+        bottom: -250px;
+        border: 80px solid rgba(255, 255, 255, 0.07);
+        border-radius: 50%;
+      }
+      .brand-content { position: relative; z-index: 1; max-width: 470px; }
+      .brand-mark {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: clamp(70px, 14vh, 130px);
+      }
+      .brand-mark img {
+        width: 68px;
+        height: 68px;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        background: #fff;
+      }
+      .brand-mark strong {
+        display: block;
+        font-family: "Roboto", sans-serif;
+        font-size: 21px;
+        letter-spacing: 0.02em;
+      }
+      .brand-mark span {
+        display: block;
+        margin-top: 2px;
+        font-size: 12px;
+        opacity: 0.75;
+      }
+      .brand-content h1 {
+        max-width: 430px;
+        margin: 0 0 20px;
+        font-family: "Roboto", sans-serif;
+        font-size: clamp(38px, 4vw, 58px);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+      }
+      .brand-content p {
+        max-width: 420px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .login-form-panel { display: grid; place-items: center; padding: 48px 24px; }
+      .login-card { width: min(100%, 420px); }
+      .login-card h2 {
+        margin: 0 0 8px;
+        font-family: "Roboto", sans-serif;
+        font-size: 34px;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+      .login-card > p { margin: 0 0 34px; color: var(--muted); font-size: 14px; }
+      .field { margin-bottom: 20px; }
+      .field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+      .input-wrap { position: relative; }
+      .input-wrap > i {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        color: #98a2b3;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+      .input-wrap input {
+        width: 100%;
+        height: 52px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        outline: none;
+        background: var(--surface);
+        color: var(--ink);
+        padding: 0 48px 0 44px;
+        font: inherit;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+      .input-wrap input:focus {
+        border-color: var(--dmc-blue);
+        box-shadow: 0 0 0 4px rgba(0, 51, 151, 0.09);
+      }
+      .toggle-password {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #98a2b3;
+        cursor: pointer;
+        transform: translateY(-50%);
+      }
+      .login-button {
+        width: 100%;
+        height: 54px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--dmc-blue);
+        color: #fff;
+        font: 800 14px "Manrope", sans-serif;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(0, 51, 151, 0.18);
+        transition: background 160ms ease, transform 160ms ease;
+      }
+      .login-button:hover { background: var(--dmc-blue-dark); }
+      .login-button:active { transform: translateY(1px); }
+      .login-button:disabled { opacity: 0.7; cursor: not-allowed; }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 24px;
+        color: #667085;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .back-link:hover { color: var(--dmc-blue); }
+      .error-message {
+        display: none;
+        margin: 0 0 18px;
+        border: 1px solid #f7c8c8;
+        border-radius: 9px;
+        background: #fff3f3;
+        color: #a33a3a;
+        padding: 11px 13px;
+        font-size: 13px;
+      }
+      .error-message.show { display: block; }
+      @media (max-width: 820px) {
+        .login-shell { grid-template-columns: 1fr; }
+        .login-brand-panel { min-height: 220px; padding: 28px 24px; }
+        .brand-mark { margin-bottom: 28px; }
+        .brand-mark img { width: 52px; height: 52px; }
+        .brand-content h1 { max-width: 350px; font-size: 34px; }
+        .brand-content p { display: none; }
+        .login-form-panel { align-items: start; min-height: calc(100vh - 220px); padding-top: 48px; }
+      }
+      @media (max-width: 420px) {
+        .brand-mark strong { font-size: 17px; }
+        .login-card h2 { font-size: 29px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-shell">
+      <section class="login-brand-panel" aria-label="DMC Party administration">
+        <div class="brand-content">
+          <div class="brand-mark">
+            <img src="../img/DMC%20LOGO.jpg" alt="DMC Party logo" />
+            <div>
+              <strong>DMC PARTY</strong>
+              <span>Administration Portal</span>
+            </div>
+          </div>
+          <h1>Welcome back.</h1>
+          <p>Manage memberships, review applications and keep the party community moving forward.</p>
+        </div>
+      </section>
+
+      <section class="login-form-panel">
+        <div class="login-card">
+          <h2>Sign in to DMC</h2>
+          <p>Enter your credentials to access the admin dashboard.</p>
+
+          <div class="error-message" id="login-error" role="alert"></div>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="username">Username</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="Enter your username" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                <button class="toggle-password" type="button" aria-label="Show password" aria-controls="password">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <button class="login-button" id="login-submit" type="submit">Sign in</button>
+          </form>
+
+          <a class="back-link" href="../index.html">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            Back to website
+          </a>
+        </div>
+      </section>
+    </main>
+
+<script>
+  const loginForm = document.querySelector("#login-form");
+  const loginError = document.querySelector("#login-error");
+  const passwordInput = document.querySelector("#password");
+  const togglePassword = document.querySelector(".toggle-password");
+  const submitButton = loginForm.querySelector('button[type="submit"]');
+
+  function showError(message) {
+    loginError.textContent = message;
+    loginError.classList.add("show");
+  }
+
+  function hideError() {
+    loginError.classList.remove("show");
+  }
+
+  if (new URLSearchParams(window.location.search).get("error") === "invalid") {
+    showError("Invalid username or password.");
+  }
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    togglePassword.innerHTML = isPassword
+      ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+  });
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    hideError();
+
+    const username = document.querySelector("#username").value.trim();
+    const password = passwordInput.value;
+
+    if (!username || !password) {
+      showError("Please enter both your username and password.");
+      return;
+    }
+
+    submitButton.disabled = true;
+    const originalLabel = submitButton.textContent;
+    submitButton.textContent = "Signing in…";
+
+    try {
+      const res = await fetch("api/login.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        window.location.href = "./dashboard.html";
+        return;
+      }
+      showError(data.error || "Invalid username or password.");
+    } catch (err) {
+      showError("Network error — please check your connection and try again.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalLabel;
+    }
+  });
+</script>
+  </body>
+</html>
