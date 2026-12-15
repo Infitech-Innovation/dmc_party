@@ -975,6 +975,12 @@ a.btn-primary[href="index.html#membership-form"]:hover {
     transform: translateY(0);
   }
 }
+@keyframes fadeSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .wow {
   animation: fadeInUp 1s ease forwards;
   opacity: 0;
@@ -1694,4 +1700,18 @@ h1 {
 .membership-page .footer h5 {
   margin-bottom: 1rem !important;
   font-size: var(--font-size-small-heading);
+}
+
+.index1-page #header-carousel,
+.index1-page #header-carousel .carousel-inner,
+.index1-page #header-carousel .carousel-item {
+  height: 500px;
+  min-height: 500px;
+}
+
+.index1-page #header-carousel .carousel-item img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }

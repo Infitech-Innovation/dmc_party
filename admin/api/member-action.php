@@ -20,7 +20,7 @@ if ($id <= 0 || !in_array($status, $allowed, true)) {
     exit;
 }
 
-$pdo = db();
+$pdo  = db();
 $stmt = $pdo->prepare('SELECT status FROM members WHERE id = ?');
 $stmt->execute([$id]);
 $oldStatus = $stmt->fetchColumn();
@@ -33,14 +33,11 @@ if ($oldStatus === false) {
 
 $pdo->prepare('UPDATE members SET status = ? WHERE id = ?')->execute([$status, $id]);
 
+$changedBy = $_SESSION['dmc_admin_user'] ?? 'system';
+
 $pdo->prepare(
     'INSERT INTO membership_audit_log (member_id, changed_by, old_status, new_status)
      VALUES (?, ?, ?, ?)'
-)->execute([
-    $id,
-    $_SESSION['dmc_admin_user'] ?? ADMIN_USER,
-    $oldStatus,
-    $status,
-]);
+)->execute([$id, $changedBy, $oldStatus, $status]);
 
 echo json_encode(['ok' => true, 'id' => $id, 'status' => $status]);

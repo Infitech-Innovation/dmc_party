@@ -12,13 +12,13 @@ APP_DEBUG=false
 # XAMPP:    use the plain names below
 DB_HOST=localhost
 DB_NAME=smollipl_test
-DB_USER=smollipl_admin
-DB_PASS=7CFeG!r4^]F2bOOQ
+DB_USER=root
+DB_PASS=
 
 # ---- Admin (admin.php) ----
 # Generate the hash at /make-hash.php, paste it here, then delete make-hash.php
 ADMIN_USER=admin
-ADMIN_PASSWORD_HASH=CHANGE-ME-PASTE-HASH-HERE
+ADMIN_PASSWORD_HASH=
 
 # ---- Optional ----
 # Absolute path to .env if auto-detection fails (rarely needed)

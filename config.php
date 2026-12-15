@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/env.php';
+// require __DIR__ . '/env.php';
+require_once __DIR__ . '/env.php';
 dmc_load_env();
 
 // Fail loudly if any required variable is missing

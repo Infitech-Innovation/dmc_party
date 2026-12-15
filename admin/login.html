@@ -258,66 +258,72 @@
       </section>
     </main>
 
-    <script>
-      const loginForm = document.querySelector("#login-form");
-      const loginError = document.querySelector("#login-error");
-      const passwordInput = document.querySelector("#password");
-      const togglePassword = document.querySelector(".toggle-password");
-      const submitBtn = document.querySelector("#login-submit");
+<script>
+  const loginForm = document.querySelector("#login-form");
+  const loginError = document.querySelector("#login-error");
+  const passwordInput = document.querySelector("#password");
+  const togglePassword = document.querySelector(".toggle-password");
+  const submitButton = loginForm.querySelector('button[type="submit"]');
 
-      function showError(msg) {
-        loginError.textContent = msg;
-        loginError.classList.add("show");
-      }
+  function showError(message) {
+    loginError.textContent = message;
+    loginError.classList.add("show");
+  }
 
-      function hideError() {
-        loginError.classList.remove("show");
-      }
+  function hideError() {
+    loginError.classList.remove("show");
+  }
 
-      togglePassword.addEventListener("click", () => {
-        const isPassword = passwordInput.type === "password";
-        passwordInput.type = isPassword ? "text" : "password";
-        togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
-        togglePassword.innerHTML = isPassword
-          ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>'
-          : '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+  if (new URLSearchParams(window.location.search).get("error") === "invalid") {
+    showError("Invalid username or password.");
+  }
+
+  togglePassword.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    togglePassword.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+    togglePassword.innerHTML = isPassword
+      ? '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
+  });
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    hideError();
+
+    const username = document.querySelector("#username").value.trim();
+    const password = passwordInput.value;
+
+    if (!username || !password) {
+      showError("Please enter both your username and password.");
+      return;
+    }
+
+    submitButton.disabled = true;
+    const originalLabel = submitButton.textContent;
+    submitButton.textContent = "Signing in…";
+
+    try {
+      const res = await fetch("api/login.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ username, password }),
       });
+      const data = await res.json();
 
-      loginForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        hideError();
-
-        const username = document.querySelector("#username").value.trim();
-        const password = passwordInput.value;
-
-        if (!username || !password) {
-          showError("Please enter both your username and password.");
-          return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Signing in…";
-
-        try {
-          const res = await fetch("api/login.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, password }),
-          });
-          const data = await res.json();
-
-          if (data.ok) {
-            window.location.href = "./dashboard.html";
-            return;
-          }
-          showError(data.error || "Invalid username or password.");
-        } catch (err) {
-          showError("Network error — please check your connection and try again.");
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Sign in";
-        }
-      });
-    </script>
+      if (data.ok) {
+        window.location.href = "./dashboard.html";
+        return;
+      }
+      showError(data.error || "Invalid username or password.");
+    } catch (err) {
+      showError("Network error — please check your connection and try again.");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalLabel;
+    }
+  });
+</script>
   </body>
 </html>

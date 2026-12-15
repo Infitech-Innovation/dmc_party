@@ -44,7 +44,7 @@
     />
   </head>
 
-  <body class="membership-page">
+  <body class="membership-page index1-page">
     <!-- Spinner Start -->
     <div
       id="spinner"
@@ -165,898 +165,783 @@
     </div>
     <!-- Navbar End -->
 
-    <main>
-      <section class="membership-hero" aria-labelledby="membership-title">
-        <div class="container py-3">
-          <div class="row align-items-center g-5">
-            <div class="col-lg-6">
-              <span class="membership-badge">
-                <i class="bi bi-people-fill me-2" aria-hidden="true"></i>
-                Become a DMC Member
-              </span>
-              <h2 id="membership-title" class="fw-bold mt-4">
-                Join the
-                <span class="membership-title-accent">DMC Movement</span>
-              </h2>
-              <h5 class="mt-3 mb-4 text-white">
-                Add your voice to the work of building a fairer, stronger future
-                for Kenya.
-              </h5>
-              <button
-                class="btn membership-cta px-4 py-3"
-                type="button"
-                data-bs-toggle="modal"
-                data-bs-target="#membershipStatusModal"
-              >
-                <i class="bi bi-search me-2" aria-hidden="true"></i>
-                Check Membership Status
-              </button>
+
+    <!-- Carousel Start -->
+    <div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+        <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1">
+                    <img class="img-fluid" src="img/dmc-unity.webp" alt="Image">
+                </button>
+                <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="1" aria-label="Slide 2">
+                    <img class="img-fluid" src="img/nairobi.webp" alt="Image">
+                </button>
+                <button type="button" data-bs-target="#header-carousel" data-bs-slide-to="2" aria-label="Slide 3">
+                    <img class="img-fluid" src="img/download (3).jpeg" alt="Image">
+                </button>
             </div>
-            <div class="col-lg-6">
-              <div class="membership-guidance">
-                <h4 class="h5 fw-bold membership-guidance-highlight">
-                  Registered with another party?
-                </h4>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="w-100" src="img/dmc-unity.webp" alt="Image">
+                    <div class="carousel-caption">
+                        <h1 class="text-uppercase text-white mb-4 animated zoomIn">Nguvu ya Kujenga Nchi
+                        </h1>
+                        <a href="service.html" class="btn btn-primary py-3 px-4">Join DMC</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="w-100" src="img/nairobi.webp" alt="Image">
+                    <div class="carousel-caption">
+                        <h1 class="text-uppercase text-white mb-4 animated zoomIn">Building A Just Kenya
+                        </h1>
+                        <a href="about.html" class="btn btn-primary py-3 px-4">Our Vision</a>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <img class="w-100" src="img/download (3).jpeg" alt="Image">
+                    <div class="carousel-caption">
+                        <h1 class="text-uppercase text-white mb-4 animated zoomIn">Leadership That Serves
+                        </h1>
+                        <a href="contact.html" class="btn btn-primary py-3 px-4">Get Involved</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Carousel End -->
+
+
+    <!-- About Start -->
+    <div class="container-fluid pt-6 pb-6">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                    <div class="about-img">
+                        <img class="img-fluid w-100" src="img/bclwo0z2.jpg" alt="About DMC">
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                    <h3 class="text-uppercase mb-4" style="color: #033298">
+              Democratic Movement for Change (DMC)
+            </h3>
+                    <p class="mb-3" style="color: #000;">
+                        The Democratic Movement for Change (DMC) is a people-centered political party built on the
+                        foundation of constitutional integrity, unity, and transformative leadership. We exist to build
+                        a just, inclusive, and prosperous Kenya where every citizen enjoys full rights, equal
+                        opportunities, and dignity under the law.
+                    </p>
+
+                    <div class="row g-5 mb-4">
+                        <div class="col-sm-6">
+                            <div class="about-box d-flex align-items-center">
+                                <div class="about-icon me-3">
+                                    <i class="fa fa-balance-scale fa-2x"></i>
+                                </div>
+                                <h5 class="lh-base text-uppercase mb-0">Justice & Integrity</h5>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="about-box d-flex align-items-center">
+                                <div class="about-icon me-3">
+                                    <i class="fa fa-users fa-2x"></i>
+                                </div>
+                                <h5 class="lh-base text-uppercase mb-0">Inclusive Leadership</h5>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><i class="fa fa-check-square about-check me-3"></i>Rooted in constitutional values</p>
+                    <p><i class="fa fa-check-square about-check me-3"></i>Empowering youth, women, and marginalized
+                        groups</p>
+                    <p><i class="fa fa-check-square about-check me-3"></i>Championing unity in diversity</p>
+
+                    <div class="about-highlight-box">
+                        <h4 class="lh-base text-uppercase mb-0" style="color: #033298;">
+                            Nguvu ya Kujenga Nchi <br/> The Power to Build the Nation
+                        </h4>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+    <!-- Features Start -->
+    <div class="container-fluid pt-6 pb-6">
+      <div class="container pt-4">
+        <div
+          class="row g-4 feature-row about-feature-row wow fadeIn"
+          data-wow-delay="0.1s"
+        >
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-balance-scale"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Constitutional Leadership
+                </h5>
                 <p>
-                  Before applying to DMC, resign your current party membership.
-                  Dial <span class="membership-guidance-highlight">*509#</span>,
-                  select
-                  <strong class="membership-guidance-highlight"
-                    >Resign Membership</strong
-                  >, then <strong>Resign</strong>, and wait for the confirmation
-                  SMS.
-                </p>
-                <p class="mb-2">
-                  You can also complete the resignation online through:
-                </p>
-                <a
-                  href="https://ippms.orpp.or.ke/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  ORPP IPPMS
-                  <i
-                    class="bi bi-box-arrow-up-right ms-1"
-                    aria-hidden="true"
-                  ></i>
-                </a>
-                <span class="membership-guidance-note">
-                  (Membership Resignation)</span
-                >
-                <hr />
-                <h4 class="h5 fw-bold membership-guidance-highlight">
-                  Already a DMC member?
-                </h4>
-                <p class="mb-0">
-                  For membership status, renewal, or withdrawal information,
-                  contact DMC:
-                  <a
-                    href="mailto:dmcparty@gmail.com?subject=Membership%20support"
-                  >
-                    email our team
-                  </a>
+                  Upholding the rule of law, justice, and servant leadership
+                  guided by Kenya's Constitution.
                 </p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      <div
-        class="modal fade membership-status-modal"
-        id="membershipStatusModal"
-        tabindex="-1"
-        aria-labelledby="membershipStatusTitle"
-        aria-describedby="membershipStatusDescription"
-        aria-hidden="true"
-      >
-        <div class="modal-dialog modal-dialog-centered">
-          <div class="modal-content">
-            <div class="modal-header">
-              <span class="membership-status-icon" aria-hidden="true">
-                <i class="bi bi-shield-check"></i>
-              </span>
-              <div class="membership-status-heading">
-                <h3 class="modal-title" id="membershipStatusTitle">
-                  Check Membership Status
-                </h3>
-                <p class="mb-0" id="membershipStatusDescription">
-                  Confirm your DMC membership status and see the current state
-                  of your application.
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-users"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Inclusive Governance
+                </h5>
+                <p>
+                  Empowering youth, women, and all communities to fully
+                  participate in nation building.
                 </p>
               </div>
-              <button
-                type="button"
-                class="btn-close"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              ></button>
-            </div>
-            <div class="modal-body">
-              <form id="membershipStatusForm" novalidate>
-                <label class="form-label" for="membershipStatusId">
-                  National ID or Passport Number
-                </label>
-                <input
-                  class="form-control membership-status-input"
-                  id="membershipStatusId"
-                  name="nationalId"
-                  type="text"
-                  autocomplete="off"
-                  placeholder="e.g. 12345678"
-                  required
-                />
-
-                <label class="form-label mt-3" for="membershipStatusDob">
-                  Date of birth
-                </label>
-                <input
-                  class="form-control membership-status-input"
-                  id="membershipStatusDob"
-                  name="birthDate"
-                  type="date"
-                  autocomplete="bday"
-                  required
-                />
-                <small class="form-text text-muted">
-                  We ask for both so nobody else can look up your membership.
-                </small>
-
-                <button class="btn membership-status-submit mt-3" type="submit">
-                  <i class="bi bi-search me-2" aria-hidden="true"></i>
-                  Check Status
-                </button>
-                <p
-                  class="membership-status-result mt-3 mb-0"
-                  id="membershipStatusResult"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                ></p>
-              </form>
-              <p class="membership-status-ussd mb-0">
-                Prefer USSD? Dial <strong>*509#</strong> on any phone.
-              </p>
             </div>
           </div>
-        </div>
-      </div>
 
-      <section id="membership-form" class="membership-application py-5">
-        <div class="container py-lg-3">
-          <div class="mx-auto membership-form-wrap">
-            <div class="text-center mb-4">
-              <span class="text-primary fw-bold text-uppercase"
-                >Membership application</span
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
               >
-            </div>
-            <ol class="membership-steps mb-4" aria-label="Application steps">
-              <li aria-current="step">
-                <span class="membership-step-number">1</span>
-                <span>Personal Info</span>
-              </li>
-              <li>
-                <span class="membership-step-number">2</span>
-                <span>Contact &amp; Location</span>
-              </li>
-              <li>
-                <span class="membership-step-number">3</span>
-                <span>Demographics</span>
-              </li>
-              <li>
-                <span class="membership-step-number">4</span>
-                <span>Review &amp; Submit</span>
-              </li>
-            </ol>
-
-            <form id="membershipWizard" class="membership-form" novalidate>
-              <section
-                class="membership-stage"
-                data-stage="0"
-                aria-labelledby="personal-info-title"
-              >
-                <h3 id="personal-info-title" class="h4 fw-bold mb-1">
-                  Personal information
-                </h3>
-                <p class="text-muted mb-4">
-                  Enter your details as they appear on your identification
-                  document.
-                </p>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberSurname"
-                      >Surname <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberSurname"
-                      name="surname"
-                      autocomplete="family-name"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberOtherNames"
-                      >Other names <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberOtherNames"
-                      name="otherNames"
-                      autocomplete="given-name"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberEmail">
-                      Email address <span class="text-muted">(optional)</span>
-                    </label>
-                    <input
-                      class="form-control"
-                      id="memberEmail"
-                      name="email"
-                      type="email"
-                      autocomplete="email"
-                      placeholder="name@example.com"
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberPhone">
-                      Phone number <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      class="form-control"
-                      id="memberPhone"
-                      name="phone"
-                      type="tel"
-                      autocomplete="tel"
-                      placeholder="0712345678 or +254712345678"
-                      pattern="(?:07|01)[0-9]{8}|\+254(?:7|1)[0-9]{8}"
-                      title="Use 07..., 01..., or +254... format."
-                      required
-                    />
-                    <small class="form-text text-muted">
-                      Format: 07..., 01..., or +254...
-                    </small>
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberId"
-                      >ID / Passport Number
-                      <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberId"
-                      name="idNumber"
-                      autocomplete="off"
-                      placeholder="ID (8–9 digits) or Passport"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberBirthDate"
-                      >Date of birth <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberBirthDate"
-                      name="birthDate"
-                      type="date"
-                      lang="en-GB"
-                      autocomplete="bday"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberSex">
-                      Sex <span aria-hidden="true">*</span>
-                    </label>
-                    <select
-                      class="form-select"
-                      id="memberSex"
-                      name="sex"
-                      required
-                    >
-                      <option value="">Select sex</option>
-                      <option>Female</option>
-                      <option>Male</option>
-                      <option>Prefer not to say</option>
-                    </select>
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberReligion">
-                      Religion <span aria-hidden="true">*</span>
-                    </label>
-                    <select
-                      class="form-select"
-                      id="memberReligion"
-                      name="religion"
-                      required
-                    >
-                      <option value="">Select religion</option>
-                      <option>Christian</option>
-                      <option>Muslim</option>
-                      <option>Hindu</option>
-                      <option>Traditional</option>
-                      <option>Other</option>
-                    </select>
-                  </div>
-                  <fieldset class="col-12 membership-radio-panel">
-                    <legend class="form-label">
-                      Are you a registered voter?
-                      <span aria-hidden="true">*</span>
-                    </legend>
-                    <div class="d-flex gap-4">
-                      <div class="form-check">
-                        <input
-                          class="form-check-input"
-                          id="memberVoterYes"
-                          name="registeredVoter"
-                          type="radio"
-                          value="Yes"
-                          required
-                        />
-                        <label class="form-check-label" for="memberVoterYes"
-                          >Yes</label
-                        >
-                      </div>
-                      <div class="form-check">
-                        <input
-                          class="form-check-input"
-                          id="memberVoterNo"
-                          name="registeredVoter"
-                          type="radio"
-                          value="No"
-                          required
-                        />
-                        <label class="form-check-label" for="memberVoterNo"
-                          >No</label
-                        >
-                      </div>
-                    </div>
-                  </fieldset>
-                </div>
-              </section>
-
-              <section
-                class="membership-stage"
-                data-stage="1"
-                aria-labelledby="contact-info-title"
-                hidden
-              >
-                <h3 id="contact-info-title" class="h4 fw-bold mb-1">
-                  Contact &amp; location
-                </h3>
-                <p class="text-muted mb-4">
-                  Add your postal address and the area where you live.
-                </p>
-                <div class="row g-3">
-                  <div class="col-12">
-                    <label class="form-label" for="memberPostalAddress">
-                      Postal address
-                    </label>
-                    <input
-                      class="form-control"
-                      id="memberPostalAddress"
-                      name="postalAddress"
-                      autocomplete="street-address"
-                      placeholder="P.O. Box 12345, Nairobi"
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberCounty"
-                      >County <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberCounty"
-                      name="county"
-                      list="kenyanCounties"
-                      autocomplete="address-level1"
-                      placeholder="Type to search county..."
-                      aria-describedby="memberCountyHelp"
-                      required
-                    />
-                    <datalist id="kenyanCounties">
-                      <option value="Mombasa"></option>
-                      <option value="Kwale"></option>
-                      <option value="Kilifi"></option>
-                      <option value="Tana River"></option>
-                      <option value="Lamu"></option>
-                      <option value="Taita Taveta"></option>
-                      <option value="Garissa"></option>
-                      <option value="Wajir"></option>
-                      <option value="Mandera"></option>
-                      <option value="Marsabit"></option>
-                      <option value="Isiolo"></option>
-                      <option value="Meru"></option>
-                      <option value="Tharaka-Nithi"></option>
-                      <option value="Embu"></option>
-                      <option value="Kitui"></option>
-                      <option value="Machakos"></option>
-                      <option value="Makueni"></option>
-                      <option value="Nyandarua"></option>
-                      <option value="Nyeri"></option>
-                      <option value="Kirinyaga"></option>
-                      <option value="Murang'a"></option>
-                      <option value="Kiambu"></option>
-                      <option value="Turkana"></option>
-                      <option value="West Pokot"></option>
-                      <option value="Samburu"></option>
-                      <option value="Trans Nzoia"></option>
-                      <option value="Uasin Gishu"></option>
-                      <option value="Elgeyo-Marakwet"></option>
-                      <option value="Nandi"></option>
-                      <option value="Baringo"></option>
-                      <option value="Laikipia"></option>
-                      <option value="Nakuru"></option>
-                      <option value="Narok"></option>
-                      <option value="Kajiado"></option>
-                      <option value="Kericho"></option>
-                      <option value="Bomet"></option>
-                      <option value="Kakamega"></option>
-                      <option value="Vihiga"></option>
-                      <option value="Bungoma"></option>
-                      <option value="Busia"></option>
-                      <option value="Siaya"></option>
-                      <option value="Kisumu"></option>
-                      <option value="Homa Bay"></option>
-                      <option value="Migori"></option>
-                      <option value="Kisii"></option>
-                      <option value="Nyamira"></option>
-                      <option value="Nairobi City"></option>
-                      <option value="Diaspora"></option>
-                    </datalist>
-                    <small class="form-text text-warning" id="memberCountyHelp">
-                      If you live outside Kenya, select "Diaspora".
-                    </small>
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberConstituency"
-                      >Constituency <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberConstituency"
-                      name="constituency"
-                      placeholder="Enter constituency"
-                      required
-                    />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberWard"
-                      >Ward <span aria-hidden="true">*</span></label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberWard"
-                      name="ward"
-                      placeholder="Enter ward"
-                      required
-                    />
-                  </div>
-                </div>
-              </section>
-
-              <section
-                class="membership-stage"
-                data-stage="2"
-                aria-labelledby="demographics-title"
-                hidden
-              >
-                <h3 id="demographics-title" class="h4 fw-bold mb-1">
-                  Demographics
-                </h3>
-                <p class="text-muted mb-4">
-                  These details help complete the membership profile.
-                </p>
-                <div class="row g-3">
-                  <fieldset class="col-md-6 membership-radio-panel">
-                    <legend class="form-label">Disability</legend>
-                    <div class="d-flex gap-4">
-                      <div class="form-check">
-                        <input
-                          class="form-check-input"
-                          id="memberDisabilityYes"
-                          name="disability"
-                          type="radio"
-                          value="Yes"
-                        />
-                        <label
-                          class="form-check-label"
-                          for="memberDisabilityYes"
-                          >Yes</label
-                        >
-                      </div>
-                      <div class="form-check">
-                        <input
-                          class="form-check-input"
-                          id="memberDisabilityNo"
-                          name="disability"
-                          type="radio"
-                          value="No"
-                        />
-                        <label class="form-check-label" for="memberDisabilityNo"
-                          >No</label
-                        >
-                      </div>
-                    </div>
-                  </fieldset>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberInterestGroup">
-                      Interest group
-                    </label>
-                    <input
-                      class="form-control"
-                      id="memberInterestGroup"
-                      name="interestGroup"
-                      placeholder="e.g. Youth, Minority Groups/Communities"
-                    />
-                    <small class="form-text text-muted">
-                      Separate multiple groups with commas.
-                    </small>
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="memberEthnicity"
-                      >Ethnicity</label
-                    >
-                    <input
-                      class="form-control"
-                      id="memberEthnicity"
-                      name="ethnicity"
-                      placeholder="Enter ethnicity"
-                    />
-                  </div>
-                </div>
-              </section>
-
-              <section
-                class="membership-stage"
-                data-stage="3"
-                aria-labelledby="review-title"
-                hidden
-              >
-                <h3 id="review-title" class="h4 fw-bold mb-1">
-                  Review &amp; submit
-                </h3>
-                <p class="text-muted mb-4">
-                  Review your information carefully. Once submitted, your
-                  application will be saved and reviewed by DMC staff.
-                </p>
-                <div
-                  id="membershipReview"
-                  class="membership-review-groups mb-4"
-                ></div>
-
-                <div class="membership-phone-verification mb-4">
-                  <h4 class="h6 fw-bold">
-                    <i class="bi bi-telephone me-2" aria-hidden="true"></i>
-                    Phone verification
-                  </h4>
-                  <p class="mb-2">
-                    Phone verification will be enabled once our SMS service is
-                    live. You can submit your application now — a DMC officer
-                    will confirm your phone number during review.
-                  </p>
-                  <div class="d-flex flex-wrap align-items-center gap-2">
-                    <input
-                      class="form-control membership-code-input"
-                      type="text"
-                      placeholder="Enter code"
-                      aria-label="Phone verification code"
-                      disabled
-                    />
-                    <button
-                      class="btn membership-code-verify"
-                      type="button"
-                      disabled
-                    >
-                      <i class="bi bi-shield me-1" aria-hidden="true"></i>
-                      Verify
-                    </button>
-                  </div>
-                </div>
-
-                <div
-                  id="registrationPreviewResult"
-                  class="mb-4"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                ></div>
-
-                <div class="membership-preview-notice" role="note">
-                  <strong>Before submitting:</strong> confirm that all the
-                  information above matches your identification document. Your
-                  application will be reviewed by DMC and you will be contacted
-                  using the phone number or email you provided.
-                </div>
-              </section>
-
-              <div class="d-flex justify-content-between gap-3 mt-4">
-                <button
-                  class="btn btn-outline-primary px-4"
-                  id="membershipPrevious"
-                  type="button"
-                  hidden
-                >
-                  Back
-                </button>
-                <button
-                  class="btn btn-primary px-4 ms-auto"
-                  id="membershipNext"
-                  type="button"
-                >
-                  Next
-                </button>
-                <button
-                  class="btn membership-submit-preview px-4 ms-auto"
-                  id="membershipFinish"
-                  type="button"
-                  data-bs-toggle="modal"
-                  data-bs-target="#confirmRegistrationModal"
-                  hidden
-                >
-                  Review &amp; Submit
-                </button>
+                <i class="fa fa-handshake"></i>
               </div>
-            </form>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Unity in Diversity
+                </h5>
+                <p>
+                  Celebrating Kenya’s ethnic, cultural, and religious diversity
+                  as our national strength.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <div
-        class="modal fade membership-confirm-modal"
-        id="confirmRegistrationModal"
-        tabindex="-1"
-        aria-labelledby="confirmRegistrationTitle"
-        aria-describedby="confirmRegistrationDescription"
-        aria-hidden="true"
-      >
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-          <div class="modal-content">
-            <div class="modal-body">
-              <h2 class="h5 fw-bold" id="confirmRegistrationTitle">
-                Confirm your registration
-              </h2>
-              <p id="confirmRegistrationDescription">
-                Please confirm that your details are correct before submitting.
-              </p>
-              <p class="small text-muted">
-                Once submitted, your application will be saved and reviewed by
-                DMC staff.
-              </p>
-              <div class="d-flex gap-2">
-                <button
-                  class="btn btn-outline-secondary flex-fill"
-                  type="button"
-                  data-bs-dismiss="modal"
-                >
-                  Cancel
-                </button>
-                <button
-                  class="btn membership-confirm-button flex-fill"
-                  id="confirmRegistrationButton"
-                  type="button"
-                  data-bs-dismiss="modal"
-                >
-                  Confirm
-                </button>
+          <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.6s">
+            <div class="feature-item border h-100">
+              <div
+                class="feature-icon"
+                style="
+                  background-color: #ffffff;
+                  border: 2px solid #033298;
+                  color: #633534;
+                "
+              >
+                <i class="fa fa-seedling"></i>
+              </div>
+              <div class="p-5 pt-0">
+                <h5 class="text-uppercase mb-3" style="color: #033298">
+                  Social Justice & Equity
+                </h5>
+                <p>
+                  Advancing equal opportunities, protection of rights, and fair
+                  resource distribution for all.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </main>
+    </div>
+    <!-- Features End -->
 
-    <!-- Footer Start -->
-    <div
-      class="container-fluid bg-dark footer py-5 wow fadeIn"
-      data-wow-delay="0.1s"
-    >
-      <div class="container py-5">
-        <div class="row g-5">
-          <!-- Office Info -->
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase text-light mb-4">Party Headquarters</h5>
-            <p class="mb-2">
-              <i
-                class="fa fa-map-marker-alt me-3"
-                style="color: var(--dmc-blue)"
-              ></i
-              ><span style="color: white"
-                >Oleander Road, Nyali, Mombasa, Kenya</span
-              >
+ 
+    <!-- Section 3: Your Role. Your Voice. Your Future. -->
+    <div style="padding: 60px 0; background-color: #f5f7fa">
+      <div style="max-width: 1140px; margin: auto; padding: 0 15px">
+        <div style="text-align: center; margin-bottom: 50px">
+          <h3
+            class="text-uppercase"
+            style="color: #033298"
+          >
+            Your Role. Your Voice. Your Future.
+          </h3>
+        </div>
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+          "
+        >
+          <!-- Card 1 -->
+          <div
+            style="
+              flex: 1 1 300px;
+              background-color: #fff;
+              padding: 24px;
+              border-radius: 12px;
+              border-top: 5px solid #033298;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+              transform: translateY(30px);
+              opacity: 0;
+              animation: fadeSlideUp 1s ease-out 0.1s forwards;
+            "
+          >
+            <h5
+              style="
+                color: #033298;
+                text-transform: uppercase;
+                margin-bottom: 12px;
+              "
+            >
+              Lead and Shape Change
+            </h5>
+            <p style="color: #444">
+              Once you register, you unlock the power to vote in internal
+              elections, contribute to policy development, and access leadership
+              training. Your voice isn’t just heard it drives the movement
+              forward.
             </p>
-            <p class="mb-2">
-              <i class="fa fa-phone-alt me-3" style="color: var(--dmc-blue)"></i
-              ><span style="color: white">+254 712 345 678</span>
-            </p>
-            <p class="mb-2">
-              <i class="fa fa-envelope me-3" style="color: var(--dmc-blue)"></i
-              ><span style="color: white">dmcparty@gmail.com</span>
-            </p>
-            <!-- <div class="d-flex pt-3">
-              <a
-                class="btn btn-square me-2"
-                href="#"
-                style="background-color: var(--dmc-white); border: none"
-              >
-                <i class="fab fa-twitter" style="color: var(--dmc-blue)"></i>
-              </a>
-              <a
-                class="btn btn-square me-2"
-                href="#"
-                style="background-color: var(--dmc-white); border: none"
-              >
-                <i class="fab fa-facebook-f" style="color: var(--dmc-blue)"></i>
-              </a>
-              <a
-                class="btn btn-square me-2"
-                href="#"
-                style="background-color: var(--dmc-white); border: none"
-              >
-                <i class="fab fa-youtube" style="color: var(--dmc-blue)"></i>
-              </a>
-              <a
-                class="btn btn-square me-2"
-                href="#"
-                style="background-color: var(--dmc-white); border: none"
-              >
-                <i
-                  class="fab fa-linkedin-in"
-                  style="color: var(--dmc-blue)"
-                ></i>
-              </a>
-            </div> -->
           </div>
 
-          <!-- Quick Links -->
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase text-light mb-4">Quick Links</h5>
-            <a
-              href="about.html"
+          <!-- Card 2 -->
+          <div
+            style="
+              flex: 1 1 300px;
+              background-color: #fff;
+              padding: 24px;
+              border-radius: 12px;
+              border-top: 5px solid #033298;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+              transform: translateY(30px);
+              opacity: 0;
+              animation: fadeSlideUp 1s ease-out 0.3s forwards;
+            "
+          >
+            <h5
               style="
-                color: white;
-                text-decoration: none;
-                display: block;
-                margin-bottom: 8px;
+                color: #033298;
+                text-transform: uppercase;
+                margin-bottom: 12px;
               "
-              onmouseover="this.style.color = '#40a9ff'"
-              onmouseout="this.style.color = 'white'"
             >
-              <i
-                class="fa fa-angle-right me-2"
-                style="color: var(--dmc-blue)"
-              ></i>
-              About DMC
-            </a>
-            <a
-              href="about.html#vision-mission"
-              style="
-                color: white;
-                text-decoration: none;
-                display: block;
-                margin-bottom: 8px;
-              "
-              onmouseover="this.style.color = '#40a9ff'"
-              onmouseout="this.style.color = 'white'"
-            >
-              <i
-                class="fa fa-angle-right me-2"
-                style="color: var(--dmc-blue)"
-              ></i>
-              Our Vision & Mission
-            </a>
-            <a
-              href="about.html#party-agenda"
-              style="
-                color: white;
-                text-decoration: none;
-                display: block;
-                margin-bottom: 8px;
-              "
-              onmouseover="this.style.color = '#40a9ff'"
-              onmouseout="this.style.color = 'white'"
-            >
-              <i
-                class="fa fa-angle-right me-2"
-                style="color: var(--dmc-blue)"
-              ></i>
-              Party Agenda
-            </a>
-            <a
-              href="service.html#membership"
-              style="
-                color: white;
-                text-decoration: none;
-                display: block;
-                margin-bottom: 8px;
-              "
-              onmouseover="this.style.color = '#40a9ff'"
-              onmouseout="this.style.color = 'white'"
-            >
-              <i
-                class="fa fa-angle-right me-2"
-                style="color: var(--dmc-blue)"
-              ></i>
-              Membership
-            </a>
-            <a
-              href="contact.html"
-              style="color: white; text-decoration: none; display: block"
-              onmouseover="this.style.color = '#40a9ff'"
-              onmouseout="this.style.color = 'white'"
-            >
-              <i
-                class="fa fa-angle-right me-2"
-                style="color: var(--dmc-blue)"
-              ></i>
-              Contact Us
-            </a>
+              Live the Values
+            </h5>
+            <p style="color: #444">
+              Membership at DMC is rooted in accountability, equity, integrity,
+              and unity. We stand against tribalism, corruption, and exclusion
+              and together, we work to build a more just Kenya.
+            </p>
           </div>
 
-          <!-- Office Hours -->
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase text-light mb-4">Office Hours</h5>
-            <p style="color: white" class="text-uppercase mb-0">
-              Monday - Saturday
-            </p>
-            <p style="color: white">09:00 am - 05:00 pm</p>
-            <p style="color: white" class="text-uppercase mb-0">Sunday</p>
-            <p style="color: white">Closed</p>
-          </div>
-
-          <!-- Party Identity -->
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase text-light mb-4">Party Identity</h5>
-            <p class="mb-2" style="color: white">
-              <i class="fa fa-flag me-3" style="color: var(--dmc-blue)"></i
-              >Democratic Movement for Change (DMC)
-            </p>
-            <p class="mb-2" style="color: white">
-              <i class="fa fa-lightbulb me-3" style="color: var(--dmc-blue)"></i
-              >Slogan: Nguvu ya Kujenga Nchi
-            </p>
-            <p class="mb-2" style="color: white">
-              <i class="fa fa-lightbulb me-3" style="color: var(--dmc-blue)"></i
-              >Symbol: Traditional Lantern
-            </p>
-            <p class="mb-2" style="color: white">
-              <i class="fa fa-palette me-3" style="color: var(--dmc-blue)"></i
-              >Colors: Blue & White
+          <!-- Card 3 -->
+          <div
+            style="
+              flex: 1 1 300px;
+              background-color: #fff;
+              padding: 24px;
+              border-radius: 12px;
+              border-top: 5px solid #033298;
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+              transform: translateY(30px);
+              opacity: 0;
+              animation: fadeSlideUp 1s ease-out 0.5s forwards;
+            "
+          >
+            <h5
+              style="
+                color: #033298;
+                text-transform: uppercase;
+                margin-bottom: 12px;
+              "
+            >
+              Take Action Today
+            </h5>
+            <p style="color: #444">
+              This is your moment. Visit your local DMC office or apply online.
+              Organize, mobilize, and become part of the movement shaping a
+              better tomorrow for yourself, your community, and your country.
             </p>
           </div>
         </div>
       </div>
     </div>
-    <!-- Footer End -->
+
+    <div class="d-flex flex-column flex-md-row align-items-center gap-3 justify-content-center my-4">
+      <a
+        href="https://www.parliament.go.ke/sites/default/files/2017-05/The_Constitution_of_Kenya_2010.pdf"
+        target="_blank"
+        style="
+          background-color: #033298;
+          color: #fff;
+          padding: 12px 30px;
+          border-radius: 30px;
+          font-weight: 600;
+          text-decoration: none;
+          display: inline-block;
+          transition: background-color 0.3s ease;
+        "
+      >
+        The Constitution of Kenya 2010
+      </a>
+      <a
+        href="https://orpp.or.ke/wp-content/uploads/2023/06/Political_Parties_Act_11_of_2011_2022_Edition.pdf"
+        target="_blank"
+        style="
+          background-color: #033298;
+          color: #fff;
+          padding: 12px 30px;
+          border-radius: 30px;
+          font-weight: 600;
+          text-decoration: none;
+          display: inline-block;
+          transition: background-color 0.3s ease;
+        "
+      >
+        Political Parties Act No. 11 of 2011_2022
+      </a>
+    </div>
+
+    <!-- Frequently Asked Questions Start -->
+    <section class="container-fluid dmc-faq py-5">
+      <div class="container py-4">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-4 wow fadeInLeft" data-wow-delay="0.1s">
+            <h6 class="text-uppercase fw-bold mb-3" style="color: #653432">
+              Need to know
+            </h6>
+            <h2 class="faq-heading mb-4">Frequently Asked Questions</h2>
+            <p class="faq-intro text-muted mb-4">
+              Find answers to common questions about DMC membership,
+              volunteering, events, leadership invitations and donations.
+            </p>
+            <div class="faq-contact-card p-4">
+              <h5 class="text-uppercase mb-3" style="color: #033298">
+                Party Secretariat
+              </h5>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-2" style="color: #653432"></i>
+                DMC House, Links Road, Nyali, Mombasa
+              </p>
+              <p class="mb-3">
+                P. O. Box 69111-00610 Mombasa
+              </p>
+              <a href="contact.html" class="btn btn-primary px-4 py-2">
+                Contact the Secretariat
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-8 wow fadeInRight" data-wow-delay="0.2s">
+            <div class="accordion" id="dmcFaqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-one">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-one"
+                    aria-expanded="true"
+                    aria-controls="faq-one"
+                  >
+                    How can I join the Democratic Movement for Change?
+                  </button>
+                </h2>
+                <div
+                  id="faq-one"
+                  class="accordion-collapse collapse show"
+                  aria-labelledby="faq-heading-one"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Follow the membership link on this website or dial
+                    <strong>*509#</strong> and follow the prompts. You can also
+                    check an existing registration status in the membership
+                    portal using an ID or passport number.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-two">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-two"
+                    aria-expanded="false"
+                    aria-controls="faq-two"
+                  >
+                    Who is eligible to become a DMC member?
+                  </button>
+                </h2>
+                <div
+                  id="faq-two"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-two"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Members must be Kenyan citizens, agree to the party
+                    principles, and follow the DMC constitution. Registration
+                    requires details such as name, email address, phone number,
+                    ID or passport number, and county.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-three">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-three"
+                    aria-expanded="false"
+                    aria-controls="faq-three"
+                  >
+                    Are there membership fees?
+                  </button>
+                </h2>
+                <div
+                  id="faq-three"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-three"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    The official membership fee schedule will be updated on this
+                    website as soon as it is confirmed. Please contact the Party
+                    Secretariat for the most current information.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-four">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-four"
+                    aria-expanded="false"
+                    aria-controls="faq-four"
+                  >
+                    How can I volunteer for DMC?
+                  </button>
+                </h2>
+                <div
+                  id="faq-four"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-four"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Registered members can visit the nearest DMC branch office
+                    or contact the Party Secretariat for information on current
+                    volunteer opportunities and areas of participation.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-five">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-five"
+                    aria-expanded="false"
+                    aria-controls="faq-five"
+                  >
+                    Where can I find upcoming DMC events?
+                  </button>
+                </h2>
+                <div
+                  id="faq-five"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-five"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    All party events and activities will be posted on this
+                    website and may also be advertised through local and national
+                    media, including print publications.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-six">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-six"
+                    aria-expanded="false"
+                    aria-controls="faq-six"
+                  >
+                    How do I request a DMC party leader for an event?
+                  </button>
+                </h2>
+                <div
+                  id="faq-six"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-six"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Contact the Party Secretariat for an invitation request and
+                    for guidance on the required event details and approval
+                    process.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faq-heading-seven">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq-seven"
+                    aria-expanded="false"
+                    aria-controls="faq-seven"
+                  >
+                    How can I make a donation to DMC?
+                  </button>
+                </h2>
+                <div
+                  id="faq-seven"
+                  class="accordion-collapse collapse"
+                  aria-labelledby="faq-heading-seven"
+                  data-bs-parent="#dmcFaqAccordion"
+                >
+                  <div class="accordion-body">
+                    Donations can be made through the donate link on the website.
+                    The prompts provide details such as the bank account and
+                    branch information. Contact the Party Secretariat if you need
+                    assistance completing a donation.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Frequently Asked Questions End -->
+
+    
+    <!-- Membership Start -->
+    <div
+      class="container-fluid appoinment mt-6 mb-6 py-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+      style="
+        background:
+          linear-gradient(rgba(3, 50, 152, 0.72), rgba(3, 50, 152, 0.72)),
+          url(&quot;img/nairobi-kenya-skyline.webp&quot;) center center / cover
+            no-repeat;
+      "
+    >
+      <div class="container">
+        <div class="row gy-5 gx-0 align-items-center">
+          <!-- Left Side -->
+          <div class="col-lg-6 pe-lg-5 wow fadeInLeft" data-wow-delay="0.3s">
+            <h3 class="text-uppercase text-white mb-4">
+              Become a Member of DMC
+            </h3>
+            <p class="text-white mb-5">
+              Join the Democratic Movement for Change and be part of building a
+              just, inclusive, and prosperous Kenya. Membership is open to all
+              Kenyan citizens who embrace our values, mission, and vision.
+            </p>
+
+            <div class="d-flex align-items-start mb-4">
+              <div
+                class="btn-lg-square bg-white d-flex align-items-center justify-content-center"
+                style="width: 60px; height: 60px"
+              >
+                <i
+                  class="bi bi-geo-alt"
+                  style="color: #033298; font-size: 2em"
+                ></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="text-white text-uppercase">Office Address</h6>
+                <span class="text-white"
+                  >Oleander Road, Nyali, Mombasa, Kenya</span
+                >
+              </div>
+            </div>
+
+            <hr class="bg-white" />
+
+            <div class="d-flex align-items-start mb-4">
+              <div
+                class="btn-lg-square bg-white d-flex align-items-center justify-content-center"
+                style="width: 60px; height: 60px"
+              >
+                <i
+                  class="bi bi-clock"
+                  style="color: #033298; font-size: 2em"
+                ></i>
+              </div>
+              <div class="ms-3">
+                <h6 class="text-white text-uppercase">Office Time</h6>
+                <span class="text-white">Mon-Sat 09am-5pm, Sun Closed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side Button CTA -->
+          <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.5s">
+            <div
+              class="bg-white p-5 rounded shadow d-flex flex-column justify-content-center align-items-center h-100"
+            >
+              <h3 class="text-uppercase mb-4" style="color: #033298">
+                Membership Application
+              </h3>
+              <p class="mb-4 text-center">
+                Ready to become part of the change? Click below to start your
+                journey.
+              </p>
+              <a
+                href="service.html#membership-form"
+                class="btn btn-primary px-4 py-3 text-uppercase"
+                >Join Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Membership End -->
+
+  <!-- Footer Start -->
+<div class="container-fluid bg-dark footer py-5 wow fadeIn" data-wow-delay="0.1s">
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <!-- Office Info -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="text-uppercase text-light mb-4">Party Headquarters</h5>
+        <p class="mb-2"><i class="fa fa-map-marker-alt me-3" style="color:#033298;"></i><span style="color:white;">Oleander Road, Nyali, Mombasa, Kenya</span></p>
+        <p class="mb-2"><i class="fa fa-phone-alt me-3" style="color:#033298;"></i><span style="color:white;">+254 712 345 678</span></p>
+        <p class="mb-2"><i class="fa fa-envelope me-3" style="color:#033298;"></i><span style="color:white;">dmcparty@gmail.com</span></p>
+        <!-- <div class="d-flex pt-3">
+          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
+            <i class="fab fa-twitter" style="color:#033298;"></i>
+          </a>
+          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
+            <i class="fab fa-facebook-f" style="color:#033298;"></i>
+          </a>
+          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
+            <i class="fab fa-youtube" style="color:#033298;"></i>
+          </a>
+          <a class="btn btn-square me-2" href="#" style="background-color:#fff; border:none;">
+            <i class="fab fa-linkedin-in" style="color:#033298;"></i>
+          </a>
+        </div> -->
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="text-uppercase text-light mb-4">Quick Links</h5>
+        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> About DMC
+        </a>
+        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Our Vision & Mission
+        </a>
+        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Party Agenda
+        </a>
+        <a href="#" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Membership
+        </a>
+        <a href="#" style="color:white; text-decoration:none; display:block;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Contact Us
+        </a>
+      </div>
+
+      <!-- Office Hours -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="text-uppercase text-light mb-4">Office Hours</h5>
+        <p style="color:white;" class="text-uppercase mb-0">Monday - Saturday</p>
+        <p style="color:white;">09:00 am - 05:00 pm</p>
+        <p style="color:white;" class="text-uppercase mb-0">Sunday</p>
+        <p style="color:white;">Closed</p>
+      </div>
+
+      <!-- Party Identity -->
+      <div class="col-lg-3 col-md-6">
+        <h5 class="text-uppercase text-light mb-4">Resources</h5>
+        <a href="terms.html" style="color:white; text-decoration:none; display:block; margin-bottom:8px;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Terms & Conditions
+        </a>
+        <a href="policy.html" style="color:white; text-decoration:none; display:block;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Privacy Statement
+        </a>
+         <a href="dataprotection.html" style="color:white; text-decoration:none; display:block;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Data Protection Policy
+        </a>
+        <a href="admin/login.html" style="color:white; text-decoration:none; display:block;" onmouseover="this.style.color='#40a9ff'" onmouseout="this.style.color='white'">
+          <i class="fa fa-angle-right me-2" style="color:#033298;"></i> Staff Portal
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- Footer End -->
+
+
+
 
     <!-- Copyright Start -->
     <div class="container-fluid text-body copyright py-4">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-            &copy; <a class="fw-semi-bold" href="index.html">DMC Party</a>, All
-            Right Reserved.
-          </div>
-          <div class="col-md-6 text-center text-md-end">
-            By
-            <a class="fw-semi-bold" href="https://infitech-innovation.com"
-              >Infitech Innovation</a
-            >
-          </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    &copy; <a class="fw-semi-bold" href="#">DMC Party</a>, All Right Reserved.
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+        
+                     By <a class="fw-semi-bold" href="https://infitech-innovation.com">Infitech Innovation</a>
+            </div>
         </div>
-      </div>
     </div>
     <!-- Copyright End -->
 
-    <!-- Back to Top -->
-    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
-      ><i class="bi bi-arrow-up"></i
-    ></a>
 
-    <!-- Template Javascript -->
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
@@ -1064,338 +949,9 @@
     <script src="lib/waypoints/waypoints.min.js"></script>
     <script src="lib/counterup/counterup.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
     <script src="js/main.js"></script>
-    <script>
-      /* ============================================================
-         Membership wizard — navigation, review builder, submit
-         ============================================================ */
-      (function () {
-        const form = document.getElementById("membershipWizard");
-        const stages = Array.from(form.querySelectorAll(".membership-stage"));
-        const indicators = Array.from(
-          document.querySelectorAll(".membership-steps li"),
-        );
-        const previousButton = document.getElementById("membershipPrevious");
-        const nextButton = document.getElementById("membershipNext");
-        const finishButton = document.getElementById("membershipFinish");
-        const review = document.getElementById("membershipReview");
-        const submitNotice = document.getElementById("registrationPreviewResult");
-        let currentStage = 0;
-        let submitted = false;
+</body>
 
-        function escapeHtml(value) {
-          return String(value).replace(/[&<>"']/g, function (ch) {
-            return {
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#39;",
-            }[ch];
-          });
-        }
-
-        function showStage(index) {
-          currentStage = index;
-          stages.forEach(function (stage, stageIndex) {
-            stage.hidden = stageIndex !== currentStage;
-          });
-          indicators.forEach(function (indicator, stageIndex) {
-            if (stageIndex === currentStage) {
-              indicator.setAttribute("aria-current", "step");
-            } else {
-              indicator.removeAttribute("aria-current");
-            }
-            indicator.classList.toggle("is-complete", stageIndex < currentStage);
-          });
-          previousButton.hidden = currentStage === 0;
-          nextButton.hidden = currentStage === stages.length - 1;
-          finishButton.hidden = currentStage !== stages.length - 1;
-        }
-
-        function validateCurrentStage() {
-          const fields = stages[currentStage].querySelectorAll("input, select");
-          for (const field of fields) {
-            if (!field.checkValidity()) {
-              field.reportValidity();
-              return false;
-            }
-          }
-          return true;
-        }
-
-        function fieldValue(id) {
-          const field = document.getElementById(id);
-          return field.value.trim() || "Not provided";
-        }
-
-        function radioValue(name) {
-          const field = form.querySelector('input[name="' + name + '"]:checked');
-          return field ? field.value : "Not provided";
-        }
-
-        function maskedValue(id) {
-          const value = fieldValue(id);
-          if (value === "Not provided") {
-            return value;
-          }
-          return "*".repeat(Math.max(4, value.length - 4)) + value.slice(-4);
-        }
-
-        function buildReview() {
-          const groups = [
-            {
-              title: "Personal Information",
-              entries: [
-                [
-                  "Name",
-                  fieldValue("memberSurname") +
-                    ", " +
-                    fieldValue("memberOtherNames"),
-                ],
-                ["Email", fieldValue("memberEmail")],
-                ["ID Number", maskedValue("memberId")],
-                ["DOB", fieldValue("memberBirthDate")],
-                ["Gender", fieldValue("memberSex")],
-                ["Religion", fieldValue("memberReligion")],
-              ],
-            },
-            {
-              title: "Contact & Location",
-              entries: [
-                ["Phone", maskedValue("memberPhone")],
-                ["County", fieldValue("memberCounty")],
-                ["Constituency", fieldValue("memberConstituency")],
-                ["Ward", fieldValue("memberWard")],
-                ["Registered Voter", radioValue("registeredVoter")],
-                ["Postal Address", fieldValue("memberPostalAddress")],
-              ],
-            },
-            {
-              title: "Demographics",
-              entries: [
-                ["Disability", radioValue("disability")],
-                ["Interest Group", fieldValue("memberInterestGroup")],
-                ["Ethnicity", fieldValue("memberEthnicity")],
-              ],
-            },
-          ];
-
-          review.replaceChildren();
-          groups.forEach(function (group) {
-            const card = document.createElement("section");
-            const heading = document.createElement("h4");
-            const details = document.createElement("dl");
-            card.className = "membership-review-card";
-            heading.className = "h6 fw-bold";
-            heading.textContent = group.title;
-            details.className = "membership-review-list mb-0";
-
-            group.entries.forEach(function (entry) {
-              const term = document.createElement("dt");
-              const description = document.createElement("dd");
-              term.textContent = entry[0];
-              description.textContent = entry[1];
-              details.append(term, description);
-            });
-
-            card.append(heading, details);
-            review.append(card);
-          });
-        }
-
-        nextButton.addEventListener("click", function () {
-          if (!validateCurrentStage()) {
-            return;
-          }
-          if (currentStage === stages.length - 2) {
-            buildReview();
-          }
-          showStage(currentStage + 1);
-        });
-
-        previousButton.addEventListener("click", function () {
-          if (submitted) {
-            return;
-          }
-          showStage(currentStage - 1);
-        });
-
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-        });
-
-        function collectMembershipPayload() {
-          const val = function (id) {
-            const el = document.getElementById(id);
-            return el ? el.value.trim() : "";
-          };
-          return {
-            surname:         val("memberSurname"),
-            otherNames:      val("memberOtherNames"),
-            email:           val("memberEmail"),
-            phone:           val("memberPhone"),
-            idNumber:        val("memberId"),
-            birthDate:       val("memberBirthDate"),
-            sex:             val("memberSex"),
-            religion:        val("memberReligion"),
-            registeredVoter: radioValue("registeredVoter"),
-            postalAddress:   val("memberPostalAddress"),
-            county:          val("memberCounty"),
-            constituency:    val("memberConstituency"),
-            ward:            val("memberWard"),
-            disability:      radioValue("disability"),
-            interestGroup:   val("memberInterestGroup"),
-            ethnicity:       val("memberEthnicity"),
-          };
-        }
-
-        document
-          .getElementById("confirmRegistrationButton")
-          .addEventListener("click", async function () {
-            if (submitted) {
-              return;
-            }
-
-            const btn = this;
-            btn.disabled = true;
-
-            submitNotice.hidden = false;
-            submitNotice.className = "alert alert-info mb-4";
-            submitNotice.textContent = "Submitting your application…";
-
-            try {
-              const res = await fetch("register.php", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(collectMembershipPayload()),
-              });
-              const data = await res.json();
-
-              if (data.ok) {
-                submitted = true;
-                finishButton.disabled = true;
-                finishButton.textContent = "Application submitted";
-                previousButton.disabled = true;
-                nextButton.disabled = true;
-                submitNotice.className = "alert alert-success mb-4";
-                submitNotice.innerHTML =
-                  "<strong>Application received.</strong><br>" +
-                  "Your membership number: <code>" +
-                  escapeHtml(data.membershipNumber) +
-                  "</code><br>" +
-                  "Status: <strong>" +
-                  escapeHtml(data.status || "pending") +
-                  "</strong>. DMC will contact you after review. " +
-                  'If you need to correct anything, email <a href="mailto:dmcparty@gmail.com">dmcparty@gmail.com</a>.';
-                submitNotice.scrollIntoView({ behavior: "smooth", block: "center" });
-              } else if (data.errors) {
-                const list = Object.values(data.errors)
-                  .map(function (msg) {
-                    return "<li>" + escapeHtml(msg) + "</li>";
-                  })
-                  .join("");
-                submitNotice.className = "alert alert-danger mb-4";
-                submitNotice.innerHTML =
-                  '<strong>Please correct the following:</strong><ul class="mb-0 mt-2">' +
-                  list +
-                  "</ul>";
-              } else {
-                submitNotice.className = "alert alert-danger mb-4";
-                submitNotice.textContent =
-                  data.error || "Submission failed. Please try again.";
-              }
-            } catch (err) {
-              submitNotice.className = "alert alert-danger mb-4";
-              submitNotice.textContent =
-                "Network error — please check your connection and try again.";
-            } finally {
-              if (!submitted) {
-                btn.disabled = false;
-              }
-            }
-          });
-      })();
-
-      /* ============================================================
-         Membership status lookup — posts to status.php
-         ============================================================ */
-      (function () {
-        const form = document.getElementById("membershipStatusForm");
-        const idInput = document.getElementById("membershipStatusId");
-        const dobInput = document.getElementById("membershipStatusDob");
-        const result = document.getElementById("membershipStatusResult");
-
-        [idInput, dobInput].forEach(function (el) {
-          el.addEventListener("input", function () {
-            el.setCustomValidity("");
-            result.hidden = true;
-          });
-        });
-
-        form.addEventListener("submit", async function (event) {
-          event.preventDefault();
-
-          if (!idInput.value.trim()) {
-            idInput.setCustomValidity(
-              "Enter your National ID or passport number.",
-            );
-            idInput.reportValidity();
-            return;
-          }
-          idInput.setCustomValidity("");
-
-          if (!dobInput.value) {
-            dobInput.setCustomValidity("Enter your date of birth.");
-            dobInput.reportValidity();
-            return;
-          }
-          dobInput.setCustomValidity("");
-
-          result.hidden = false;
-          result.className = "membership-status-result mt-3 mb-0";
-          result.style.color = "#033298";
-          result.textContent = "Checking…";
-
-          try {
-            const res = await fetch("status.php", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                nationalId: idInput.value.trim(),
-                birthDate: dobInput.value,
-              }),
-            });
-            const data = await res.json();
-
-            const messages = {
-              active:
-                "You are an active DMC member. Thank you for standing with DMC.",
-              pending:
-                "Your application is pending review. DMC will contact you.",
-              rejected:
-                "Your application was not approved. Contact DMC for details.",
-              withdrawn:
-                "Your membership was withdrawn. Contact DMC for details.",
-              not_found:
-                "No matching DMC membership found. You may apply below, or dial *509#.",
-            };
-
-            const status = data.status || "not_found";
-            result.textContent = messages[status] || messages.not_found;
-            result.style.color =
-              status === "active"
-                ? "#0f6b2a"
-                : status === "not_found"
-                  ? "#8a5a00"
-                  : "#033298";
-          } catch (err) {
-            result.style.color = "#b00020";
-            result.textContent =
-              "Lookup failed — please try again or dial *509#.";
-          }
-        });
-      })();
-    </script>
-  </body>
 </html>
