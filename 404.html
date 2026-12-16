@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/dmc/" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page Not Found | DMC Party</title>
-    <meta
-      name="description"
-      content="The page you requested could not be found."
-    />
+    <meta name="description" content="The requested page could not be found. Return to the Democratic Movement for Change website." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Democratic Movement for Change" />
+    <meta property="og:title" content="Page Not Found | DMC Party" />
+    <meta property="og:description" content="The requested page could not be found. Return to the Democratic Movement for Change website." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="robots" content="noindex, follow" />
 
     <link href="img/DMC%20LOGO.jpg" rel="icon" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -244,6 +248,7 @@
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div
       class="container-fluid d-none d-lg-flex"
       style="background-color: var(--dmc-blue); color: var(--dmc-white)"
@@ -304,7 +309,7 @@
       </div>
     </header>
 
-    <main class="not-found-main">
+    <main id="main-content" tabindex="-1" class="not-found-main">
       <div class="container px-3">
         <section class="not-found-card" aria-labelledby="not-found-title">
           <div class="not-found-copy">

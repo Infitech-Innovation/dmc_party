@@ -1,3 +1,26 @@
+/* Keyboard navigation and motion preferences */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 1rem;
+  z-index: 11000;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: #003297;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: translateY(0); color: #fff; }
+:focus-visible { outline: 3px solid #e6a400; outline-offset: 3px; }
+#main-content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Index.html */
 :root {
   --dmc-blue: #003297;
