@@ -90,28 +90,31 @@ function dmc_load_env(): void
 /**
  * Read a value from the loaded environment.
  */
-function env(string $key, ?string $default = null): ?string
-{
-    $value = getenv($key);
-
-    if ($value !== false) {
-        return $value;
-    }
-
-    if (array_key_exists($key, $_ENV)) {
-        return (string) $_ENV[$key];
-    }
-
-    return $default;
-}
+// dev less strict
 // function env(string $key, ?string $default = null): ?string
 // {
 //     $value = getenv($key);
-//     if ($value !== false && $value !== '') {
+
+//     if ($value !== false) {
 //         return $value;
 //     }
-//     if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+
+//     if (array_key_exists($key, $_ENV)) {
 //         return (string) $_ENV[$key];
 //     }
+
 //     return $default;
 // }
+
+// prod strict
+function env(string $key, ?string $default = null): ?string
+{
+    $value = getenv($key);
+    if ($value !== false && $value !== '') {
+        return $value;
+    }
+    if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+        return (string) $_ENV[$key];
+    }
+    return $default;
+}
