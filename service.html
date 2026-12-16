@@ -134,6 +134,7 @@
             <div class="navbar-nav">
               <a href="index.html" class="nav-item nav-link active">Home</a>
               <a href="about.html" class="nav-item nav-link">About</a>
+              <a href="team.html" class="nav-item nav-link">Leadership</a>
               <a href="service.html" class="nav-item nav-link">Membership</a>
               <a href="contact.html" class="nav-item nav-link">Contact</a>
             </div>
@@ -236,6 +237,20 @@
           </div>
         </div>
       </section>
+    <div class="modal fade membership-status-modal" id="membershipStatusModal" tabindex="-1" aria-labelledby="membershipStatusTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3 class="modal-title h5" id="membershipStatusTitle">Check Membership Status</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>For an update on your membership or application, contact the DMC team.</p>
+            <a class="btn membership-status-submit" href="mailto:dmcparty@gmail.com?subject=Membership%20status%20enquiry">Email DMC</a>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- <div
       class="container-fluid page-header py-5 mb-6 wow fadeIn"
       data-wow-delay="0.1s"
@@ -849,6 +864,26 @@
                 class="membership-review-groups mb-4"
               ></div>
 
+              <fieldset class="mb-4">
+                <legend class="h6 fw-bold">Required acknowledgements</legend>
+                <div id="acknowledgementWarning" class="alert alert-warning" role="alert" hidden>
+                  Please check all three acknowledgements before submitting your application.
+                </div>
+                <div></div>
+                <div class="form-check mb-2 mt-3">
+                  <input class="form-check-input" type="checkbox" id="acceptTerms" required />
+                  <label class="form-check-label" for="acceptTerms">I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="acceptPrivacy" required />
+                  <label class="form-check-label" for="acceptPrivacy">I acknowledge the <a href="policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="acceptDataProtection" required />
+                  <label class="form-check-label" for="acceptDataProtection">I acknowledge the <a href="dataprotection.html" target="_blank" rel="noopener noreferrer">Data Protection Policy</a>.</label>
+                </div>
+              </fieldset>
+
               <div class="membership-phone-verification mb-4">
                 <h4 class="h6 fw-bold">
                   <i class="bi bi-telephone me-2" aria-hidden="true"></i>
@@ -914,8 +949,6 @@
                 class="btn membership-submit-preview px-4 ms-auto"
                 id="membershipFinish"
                 type="button"
-                data-bs-toggle="modal"
-                data-bs-target="#confirmRegistrationModal"
                 hidden
               >
                 Review &amp; Submit
@@ -1299,6 +1332,37 @@
           showStage(currentStage - 1);
         });
 
+        const acknowledgements = ["acceptTerms", "acceptPrivacy", "acceptDataProtection"]
+          .map(function (id) { return document.getElementById(id); });
+        const acknowledgementWarning = document.getElementById("acknowledgementWarning");
+
+        acknowledgements.forEach(function (field) {
+          field.addEventListener("change", function () {
+            if (acknowledgements.every(function (item) { return item.checked; })) {
+              acknowledgementWarning.hidden = true;
+            }
+          });
+        });
+
+        function validateAcknowledgements() {
+          const missing = acknowledgements.find(function (field) { return !field.checked; });
+          if (missing) {
+            acknowledgementWarning.hidden = false;
+            missing.focus();
+            return false;
+          }
+          acknowledgementWarning.hidden = true;
+          return true;
+        }
+
+        finishButton.addEventListener("click", function () {
+          if (validateAcknowledgements()) {
+            const modalElement = document.getElementById("confirmRegistrationModal");
+            const modal = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
+            modal.show();
+          }
+        });
+
         form.addEventListener("submit", function (event) {
           event.preventDefault();
         });
@@ -1330,13 +1394,16 @@
                 : "",
             interestGroup: selectedInterestGroups(),
             ethnicity: val("memberEthnicity"),
+            acceptTerms: acknowledgements[0].checked,
+            acceptPrivacy: acknowledgements[1].checked,
+            acceptDataProtection: acknowledgements[2].checked,
           };
         }
 
         document
           .getElementById("confirmRegistrationButton")
           .addEventListener("click", async function () {
-            if (submitted) {
+            if (submitted || !validateAcknowledgements()) {
               return;
             }
 
@@ -1411,6 +1478,8 @@
         const idInput = document.getElementById("membershipStatusId");
         const dobInput = document.getElementById("membershipStatusDob");
         const result = document.getElementById("membershipStatusResult");
+
+        if (!form || !idInput || !dobInput || !result) return;
 
         [idInput, dobInput].forEach(function (el) {
           el.addEventListener("input", function () {

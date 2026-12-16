@@ -102,6 +102,12 @@ if (preg_match('/^0(7|1)\d{8}$/', $digits)) {
 // -------- Validate --------
 $errors = [];
 
+foreach (['acceptTerms', 'acceptPrivacy', 'acceptDataProtection'] as $acknowledgement) {
+    if (($in[$acknowledgement] ?? null) !== true) {
+        $errors[$acknowledgement] = 'This acknowledgement is required.';
+    }
+}
+
 if ($surname === '' || mb_strlen($surname) > 100) {
     $errors['surname'] = 'Surname is required (max 100 characters).';
 }
