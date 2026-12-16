@@ -594,6 +594,7 @@
               <div class="detail-item"><span>County</span><strong id="detail-county">--</strong></div>
               <div class="detail-item"><span>Constituency</span><strong id="detail-constituency">--</strong></div>
               <div class="detail-item"><span>Ward</span><strong id="detail-ward">--</strong></div>
+              <div class="detail-item"><span>Polling station</span><strong id="detail-polling-station">--</strong></div>
               <div class="detail-item"><span>Registered voter</span><strong id="detail-voter">--</strong></div>
             </div>
           </div>
@@ -602,6 +603,7 @@
             <h5>Additional information</h5>
             <div class="detail-grid">
               <div class="detail-item"><span>Disability</span><strong id="detail-disability">--</strong></div>
+              <div class="detail-item"><span>NCPWD number</span><strong id="detail-ncpwd">--</strong></div>
               <div class="detail-item"><span>Interest group</span><strong id="detail-interest">--</strong></div>
             </div>
           </div>
@@ -704,8 +706,10 @@
         setText("#detail-county", member.county || "--");
         setText("#detail-constituency", member.constituency || "--");
         setText("#detail-ward", member.ward || "--");
+        setText("#detail-polling-station", member.polling_station || "Not provided");
         setText("#detail-voter", member.registered_voter ? "Yes" : "No");
         setText("#detail-disability", member.disability === null || member.disability === undefined ? "Not provided" : (member.disability ? "Yes" : "No"));
+        setText("#detail-ncpwd", member.ncpwd_number || "Not applicable");
         setText("#detail-interest", member.interest_group || "Not provided");
 
         const mapped = mapStatus(member.status);

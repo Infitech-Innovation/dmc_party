@@ -77,13 +77,16 @@ $birthDate    = str_field($in, 'birthDate');
 $sex          = str_field($in, 'sex');
 $religion     = str_field($in, 'religion');
 $voter        = str_field($in, 'registeredVoter');
-$postal       = nullable_field($in, 'postalAddress');
-$county       = str_field($in, 'county');
-$constituency = str_field($in, 'constituency');
-$ward         = str_field($in, 'ward');
-$disability   = nullable_field($in, 'disability');
-$interest     = nullable_field($in, 'interestGroup');
-$ethnicity    = nullable_field($in, 'ethnicity');
+$postal         = nullable_field($in, 'postalAddress');
+$pollingStation = nullable_field($in, 'pollingStation');
+$county         = str_field($in, 'county');
+$constituency   = str_field($in, 'constituency');
+$ward           = str_field($in, 'ward');
+$isDiaspora     = strcasecmp($county, 'Diaspora') === 0;
+$disability     = nullable_field($in, 'disability');
+$ncpwdNumber    = nullable_field($in, 'ncpwdNumber');
+$interest       = nullable_field($in, 'interestGroup');
+$ethnicity      = nullable_field($in, 'ethnicity');
 
 // -------- Normalise phone to E.164 (+254…) --------
 $phone = '';
@@ -98,6 +101,12 @@ if (preg_match('/^0(7|1)\d{8}$/', $digits)) {
 
 // -------- Validate --------
 $errors = [];
+
+foreach (['acceptTerms', 'acceptPrivacy', 'acceptDataProtection'] as $acknowledgement) {
+    if (($in[$acknowledgement] ?? null) !== true) {
+        $errors[$acknowledgement] = 'This acknowledgement is required.';
+    }
+}
 
 if ($surname === '' || mb_strlen($surname) > 100) {
     $errors['surname'] = 'Surname is required (max 100 characters).';
@@ -130,24 +139,67 @@ if (!in_array($voter, ['Yes', 'No'], true)) {
 if ($disability !== null && !in_array($disability, ['Yes', 'No'], true)) {
     $errors['disability'] = 'Invalid disability value.';
 }
+if ($disability === 'Yes' && ($ncpwdNumber === null || mb_strlen($ncpwdNumber) > 50)) {
+    $errors['ncpwdNumber'] = 'NCPWD number is required (max 50 characters).';
+}
+if ($disability !== 'Yes') {
+    $ncpwdNumber = null;
+}
 
-$counties = [
-    'Mombasa','Kwale','Kilifi','Tana River','Lamu','Taita Taveta','Garissa',
-    'Wajir','Mandera','Marsabit','Isiolo','Meru','Tharaka-Nithi','Embu','Kitui',
-    'Machakos','Makueni','Nyandarua','Nyeri','Kirinyaga',"Murang'a",'Kiambu',
-    'Turkana','West Pokot','Samburu','Trans Nzoia','Uasin Gishu','Elgeyo-Marakwet',
-    'Nandi','Baringo','Laikipia','Nakuru','Narok','Kajiado','Kericho','Bomet',
-    'Kakamega','Vihiga','Bungoma','Busia','Siaya','Kisumu','Homa Bay','Migori',
-    'Kisii','Nyamira','Nairobi City','Diaspora',
-];
-if (!in_array($county, $counties, true)) {
+if ($county === '' || mb_strlen($county) > 100) {
     $errors['county'] = 'Select a valid county.';
 }
-if ($constituency === '' || mb_strlen($constituency) > 100) {
+if (!$isDiaspora && ($constituency === '' || mb_strlen($constituency) > 100)) {
     $errors['constituency'] = 'Constituency is required (max 100 characters).';
 }
-if ($ward === '' || mb_strlen($ward) > 100) {
+if (!$isDiaspora && ($ward === '' || mb_strlen($ward) > 100)) {
     $errors['ward'] = 'Ward is required (max 100 characters).';
+}
+if ($pollingStation !== null && mb_strlen($pollingStation) > 150) {
+    $errors['pollingStation'] = 'Polling station must be 150 characters or fewer.';
+}
+$constituency = $isDiaspora ? null : $constituency;
+$ward = $isDiaspora ? null : $ward;
+if (
+    $isDiaspora &&
+    !isset($errors['county'])
+) {
+    try {
+        $diasporaStmt = db()->prepare(
+            'SELECT 1 FROM location_counties WHERE county_code = 0 AND name = ? LIMIT 1'
+        );
+        $diasporaStmt->execute([$county]);
+        if (!$diasporaStmt->fetchColumn()) {
+            $errors['county'] = 'Select a valid county.';
+        }
+    } catch (PDOException $e) {
+        error_log('DMC register.php Diaspora validation failed: ' . $e->getMessage());
+        json_out(500, ['ok' => false, 'error' => 'Could not validate your location. Please try again later.']);
+    }
+}
+if (
+    !$isDiaspora &&
+    !isset($errors['county']) &&
+    !isset($errors['constituency']) &&
+    !isset($errors['ward'])
+) {
+    try {
+        $locationStmt = db()->prepare(
+            'SELECT 1
+             FROM location_wards w
+             JOIN location_constituencies c ON c.id = w.constituency_id
+             JOIN location_counties co ON co.id = c.county_id
+             WHERE co.name = ? AND c.name = ? AND w.name = ?
+             LIMIT 1'
+        );
+        $locationStmt->execute([$county, $constituency, $ward]);
+        if (!$locationStmt->fetchColumn()) {
+            $errors['ward'] = 'Select a valid county, constituency, and ward combination.';
+        }
+    } catch (PDOException $e) {
+        error_log('DMC register.php location validation failed: ' . $e->getMessage());
+        json_out(500, ['ok' => false, 'error' => 'Could not validate your location. Please try again later.']);
+    }
 }
 
 if ($errors) {
@@ -160,8 +212,9 @@ $membershipNumber = 'DMC-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4
 $sql = 'INSERT INTO members
     (membership_number, surname, other_names, email, phone, id_number,
      birth_date, sex, religion, registered_voter, postal_address,
-     county, constituency, ward, disability, interest_group, ethnicity)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+     county, constituency, ward, polling_station, disability, ncpwd_number,
+     interest_group, ethnicity)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
 try {
     db()->prepare($sql)->execute([
@@ -179,7 +232,9 @@ try {
         $county,
         $constituency,
         $ward,
+        $pollingStation,
         $disability === null ? null : ($disability === 'Yes' ? 1 : 0),
+        $ncpwdNumber,
         $interest,
         $ethnicity,
     ]);

@@ -44,17 +44,17 @@ if (($_GET['export'] ?? '') === 'csv') {
     fputcsv($out, [
         'Membership No', 'Surname', 'Other Names', 'Email', 'Phone',
         'ID/Passport', 'DOB', 'Sex', 'Religion', 'Registered Voter',
-        'Postal Address', 'County', 'Constituency', 'Ward',
-        'Disability', 'Interest Group', 'Ethnicity', 'Status', 'Created At'
+        'Postal Address', 'County', 'Constituency', 'Ward', 'Polling Station',
+        'Disability', 'NCPWD Number', 'Interest Group', 'Ethnicity', 'Status', 'Created At'
     ]);
     while ($r = $stmt->fetch()) {
         fputcsv($out, [
             $r['membership_number'], $r['surname'], $r['other_names'],
             $r['email'], $r['phone'], $r['id_number'], $r['birth_date'],
             $r['sex'], $r['religion'], $r['registered_voter'] ? 'Yes' : 'No',
-            $r['postal_address'], $r['county'], $r['constituency'], $r['ward'],
+            $r['postal_address'], $r['county'], $r['constituency'], $r['ward'], $r['polling_station'] ?? '',
             $r['disability'] === null ? '' : ($r['disability'] ? 'Yes' : 'No'),
-            $r['interest_group'], $r['ethnicity'], $r['status'], $r['created_at']
+            $r['ncpwd_number'] ?? '', $r['interest_group'], $r['ethnicity'], $r['status'], $r['created_at']
         ]);
     }
     fclose($out);

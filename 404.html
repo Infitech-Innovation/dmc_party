@@ -1,50 +1,358 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/dmc/" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page Not Found | DMC Party</title>
+    <meta name="description" content="The requested page could not be found. Return to the Democratic Movement for Change website." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Democratic Movement for Change" />
+    <meta property="og:title" content="Page Not Found | DMC Party" />
+    <meta property="og:description" content="The requested page could not be found. Return to the Democratic Movement for Change website." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="robots" content="noindex, follow" />
+
+    <link href="img/DMC%20LOGO.jpg" rel="icon" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@700;800&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.4/font/bootstrap-icons.css"
+    />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
     <link href="css/style.css" rel="stylesheet" />
+
     <style>
-      body {
+      .not-found-main {
+        position: relative;
+        min-height: 610px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 82% 18%,
+            rgba(0, 50, 151, 0.08) 0 130px,
+            transparent 131px
+          ),
+          linear-gradient(135deg, #f8fafc 0%, #eef3fb 100%);
+      }
+
+      .not-found-main::before,
+      .not-found-main::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .not-found-main::before {
+        width: 220px;
+        height: 220px;
+        left: -115px;
+        bottom: -115px;
+        border: 36px solid rgba(101, 52, 50, 0.07);
+      }
+
+      .not-found-main::after {
+        width: 90px;
+        height: 90px;
+        right: 7%;
+        bottom: 8%;
+        border: 18px solid rgba(0, 50, 151, 0.06);
+      }
+
+      .not-found-card {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
         align-items: center;
-        background: #f5f7fa;
-        color: #172033;
-        display: flex;
-        justify-content: center;
-        margin: 0;
-        min-height: 100vh;
-        text-align: center;
+        max-width: 1060px;
+        min-height: 420px;
+        margin: 70px auto;
+        overflow: hidden;
+        border: 1px solid rgba(0, 50, 151, 0.08);
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 22px 55px rgba(30, 46, 78, 0.12);
       }
 
-      main {
-        max-width: 36rem;
-        padding: 2rem;
+      .not-found-copy {
+        padding: 64px;
       }
 
-      h1 {
-        color: #033298;
-        margin: 0 0 1rem;
-      }
-
-      a {
-        color: #033298;
+      .not-found-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        color: var(--dmc-maroon);
+        font-size: 13px;
         font-weight: 600;
-        margin: 0 0.5rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .not-found-label::before {
+        content: "";
+        width: 28px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--dmc-maroon);
+      }
+
+      .not-found-copy h1 {
+        margin-bottom: 16px;
+        color: var(--dmc-blue);
+        font-size: clamp(2.25rem, 5vw, 3.75rem);
+      }
+
+      .not-found-copy p {
+        max-width: 520px;
+        margin-bottom: 30px;
+        color: #64748b;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .not-found-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .not-found-actions .btn {
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        text-transform: none;
+      }
+
+      .not-found-actions .btn-primary {
+        border-color: var(--dmc-blue);
+        background: var(--dmc-blue);
+      }
+
+      .not-found-actions .btn-outline-primary {
+        border-color: var(--dmc-maroon);
+        color: var(--dmc-maroon);
+      }
+
+      .not-found-actions .btn-outline-primary:hover {
+        background: var(--dmc-maroon);
+        color: #fff;
+      }
+
+      .not-found-art {
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          145deg,
+          rgba(0, 50, 151, 0.96),
+          rgba(0, 38, 112, 0.98)
+        );
+      }
+
+      .not-found-number {
+        position: relative;
+        color: #fff;
+        font-family: "Roboto", sans-serif;
+        font-size: clamp(7rem, 16vw, 10rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.08em;
+        text-shadow: 12px 12px 0 rgba(101, 52, 50, 0.72);
+      }
+
+      .not-found-number::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        right: -18px;
+        top: 18%;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: -18px 125px 0 rgba(255, 255, 255, 0.38);
+      }
+
+      .not-found-footer {
+        color: #cbd5e1;
+        background: #111827;
+      }
+
+      .not-found-footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+
+      @media (max-width: 991.98px) {
+        .not-found-card {
+          margin: 48px auto;
+        }
+
+        .not-found-copy {
+          padding: 48px 40px;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .not-found-main {
+          min-height: auto;
+        }
+
+        .not-found-card {
+          grid-template-columns: 1fr;
+          margin: 28px auto;
+        }
+
+        .not-found-copy {
+          padding: 42px 24px;
+          text-align: center;
+        }
+
+        .not-found-label {
+          justify-content: center;
+        }
+
+        .not-found-copy p {
+          margin-right: auto;
+          margin-left: auto;
+        }
+
+        .not-found-actions {
+          justify-content: center;
+        }
+
+        .not-found-art {
+          min-height: 220px;
+          order: -1;
+        }
+
+        .not-found-number {
+          font-size: 7rem;
+        }
       }
     </style>
   </head>
+
   <body>
-    <main>
-      <h1>404</h1>
-      <p>Sorry, we couldn't find the page you're looking for.</p>
-      <p>
-        <a href="index.html">Return home</a>
-        <a href="contact.html">Contact us</a>
-      </p>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div
+      class="container-fluid d-none d-lg-flex"
+      style="background-color: var(--dmc-blue); color: var(--dmc-white)"
+    >
+      <div class="container py-2">
+        <div class="d-flex align-items-center justify-content-end">
+          <small class="ms-4"
+            ><i class="fa fa-map-marker-alt me-2"></i>Oleander Road, Nyali,
+            Mombasa, Kenya</small
+          >
+          <small class="ms-4"
+            ><i class="fa fa-envelope me-2"></i>dmcparty@gmail.com</small
+          >
+          <small class="ms-4"
+            ><i class="fa fa-phone-alt me-2"></i>+254 712 345 678</small
+          >
+        </div>
+      </div>
+    </div>
+
+    <header class="container-fluid bg-white sticky-top shadow-sm">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg bg-white navbar-light p-lg-0">
+          <a
+            href="index.html"
+            class="navbar-brand me-4"
+            style="display: flex; align-items: center; padding: 0"
+          >
+            <img
+              src="img/DMC LOGO.jpg"
+              alt="DMC Logo"
+              style="height: 85px; object-fit: contain"
+            />
+          </a>
+
+          <button
+            type="button"
+            class="navbar-toggler me-0"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarCollapse"
+            aria-controls="navbarCollapse"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav">
+              <a href="index.html" class="nav-item nav-link">Home</a>
+              <a href="about.html" class="nav-item nav-link">About</a>
+              <a href="team.html" class="nav-item nav-link">Leadership</a>
+              <a href="service.html" class="nav-item nav-link">Membership</a>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="not-found-main">
+      <div class="container px-3">
+        <section class="not-found-card" aria-labelledby="not-found-title">
+          <div class="not-found-copy">
+            <span class="not-found-label">404 Error</span>
+            <h1 id="not-found-title">This page is missing</h1>
+            <p>
+              The link may be outdated or the page may have moved. You can head
+              back to the website or get in touch with the DMC team.
+            </p>
+            <div class="not-found-actions">
+              <a class="btn btn-primary" href="index.html">
+                <i class="fa fa-home me-2" aria-hidden="true"></i>Return home
+              </a>
+              <a class="btn btn-outline-primary" href="contact.html">
+                <i class="fa fa-envelope me-2" aria-hidden="true"></i>Contact us
+              </a>
+            </div>
+          </div>
+          <div class="not-found-art" aria-hidden="true">
+            <span class="not-found-number">404</span>
+          </div>
+        </section>
+      </div>
     </main>
+
+    <footer class="not-found-footer py-4">
+      <div class="container">
+        <div class="row align-items-center gy-2">
+          <div class="col-md-6 text-center text-md-start">
+            &copy; <a href="index.html" class="fw-semibold">DMC Party</a>, All
+            Rights Reserved.
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            By
+            <a href="https://infitech-innovation.com" class="fw-semibold"
+              >Infitech Innovation</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

@@ -90,6 +90,23 @@ function dmc_load_env(): void
 /**
  * Read a value from the loaded environment.
  */
+// dev less strict
+// function env(string $key, ?string $default = null): ?string
+// {
+//     $value = getenv($key);
+
+//     if ($value !== false) {
+//         return $value;
+//     }
+
+//     if (array_key_exists($key, $_ENV)) {
+//         return (string) $_ENV[$key];
+//     }
+
+//     return $default;
+// }
+
+// prod strict
 function env(string $key, ?string $default = null): ?string
 {
     $value = getenv($key);
