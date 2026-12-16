@@ -353,6 +353,7 @@
               <div class="detail-item"><span>County</span><strong id="detail-county">--</strong></div>
               <div class="detail-item"><span>Constituency</span><strong id="detail-constituency">--</strong></div>
               <div class="detail-item"><span>Ward</span><strong id="detail-ward">--</strong></div>
+              <div class="detail-item"><span>Polling station</span><strong id="detail-polling-station">--</strong></div>
               <div class="detail-item"><span>Registered voter</span><strong id="detail-voter">--</strong></div>
             </div>
           </div>
@@ -361,6 +362,7 @@
             <h5>Additional information</h5>
             <div class="detail-grid">
               <div class="detail-item"><span>Disability</span><strong id="detail-disability">--</strong></div>
+              <div class="detail-item"><span>NCPWD number</span><strong id="detail-ncpwd">--</strong></div>
               <div class="detail-item"><span>Interest group</span><strong id="detail-interest">--</strong></div>
             </div>
           </div>
@@ -513,8 +515,10 @@
         setText("#detail-county", app.county || "--");
         setText("#detail-constituency", app.constituency || "--");
         setText("#detail-ward", app.ward || "--");
+        setText("#detail-polling-station", app.polling_station || "Not provided");
         setText("#detail-voter", app.registered_voter ? "Yes" : "No");
         setText("#detail-disability", app.disability === null || app.disability === undefined ? "Not provided" : (app.disability ? "Yes" : "No"));
+        setText("#detail-ncpwd", app.ncpwd_number || "Not applicable");
         setText("#detail-interest", app.interest_group || "Not provided");
 
         // Verification section

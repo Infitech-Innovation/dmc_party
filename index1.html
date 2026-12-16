@@ -548,93 +548,69 @@
                     <label class="form-label" for="memberCounty"
                       >County <span aria-hidden="true">*</span></label
                     >
-                    <input
-                      class="form-control"
+                    <select
+                      class="form-select"
                       id="memberCounty"
                       name="county"
-                      list="kenyanCounties"
                       autocomplete="address-level1"
-                      placeholder="Type to search county..."
-                      aria-describedby="memberCountyHelp"
                       required
-                    />
-                    <datalist id="kenyanCounties">
-                      <option value="Mombasa"></option>
-                      <option value="Kwale"></option>
-                      <option value="Kilifi"></option>
-                      <option value="Tana River"></option>
-                      <option value="Lamu"></option>
-                      <option value="Taita Taveta"></option>
-                      <option value="Garissa"></option>
-                      <option value="Wajir"></option>
-                      <option value="Mandera"></option>
-                      <option value="Marsabit"></option>
-                      <option value="Isiolo"></option>
-                      <option value="Meru"></option>
-                      <option value="Tharaka-Nithi"></option>
-                      <option value="Embu"></option>
-                      <option value="Kitui"></option>
-                      <option value="Machakos"></option>
-                      <option value="Makueni"></option>
-                      <option value="Nyandarua"></option>
-                      <option value="Nyeri"></option>
-                      <option value="Kirinyaga"></option>
-                      <option value="Murang'a"></option>
-                      <option value="Kiambu"></option>
-                      <option value="Turkana"></option>
-                      <option value="West Pokot"></option>
-                      <option value="Samburu"></option>
-                      <option value="Trans Nzoia"></option>
-                      <option value="Uasin Gishu"></option>
-                      <option value="Elgeyo-Marakwet"></option>
-                      <option value="Nandi"></option>
-                      <option value="Baringo"></option>
-                      <option value="Laikipia"></option>
-                      <option value="Nakuru"></option>
-                      <option value="Narok"></option>
-                      <option value="Kajiado"></option>
-                      <option value="Kericho"></option>
-                      <option value="Bomet"></option>
-                      <option value="Kakamega"></option>
-                      <option value="Vihiga"></option>
-                      <option value="Bungoma"></option>
-                      <option value="Busia"></option>
-                      <option value="Siaya"></option>
-                      <option value="Kisumu"></option>
-                      <option value="Homa Bay"></option>
-                      <option value="Migori"></option>
-                      <option value="Kisii"></option>
-                      <option value="Nyamira"></option>
-                      <option value="Nairobi City"></option>
-                      <option value="Diaspora"></option>
-                    </datalist>
+                      disabled
+                    >
+                      <option value="">Loading counties...</option>
+                    </select>
                     <small class="form-text text-warning" id="memberCountyHelp">
                       If you live outside Kenya, select "Diaspora".
                     </small>
                   </div>
-                  <div class="col-md-6">
+                  <div class="col-md-6" id="memberConstituencyField">
                     <label class="form-label" for="memberConstituency"
                       >Constituency <span aria-hidden="true">*</span></label
                     >
-                    <input
-                      class="form-control"
+                    <select
+                      class="form-select"
                       id="memberConstituency"
                       name="constituency"
-                      placeholder="Enter constituency"
                       required
-                    />
+                      disabled
+                    >
+                      <option value="">Select constituency</option>
+                    </select>
                   </div>
-                  <div class="col-md-6">
+                  <div class="col-md-6" id="memberWardField">
                     <label class="form-label" for="memberWard"
                       >Ward <span aria-hidden="true">*</span></label
                     >
-                    <input
-                      class="form-control"
+                    <select
+                      class="form-select"
                       id="memberWard"
                       name="ward"
-                      placeholder="Enter ward"
                       required
+                      disabled
+                    >
+                      <option value="">Select ward</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="memberPollingStation">
+                      Polling station
+                      <span class="text-muted">(optional)</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="memberPollingStation"
+                      name="pollingStation"
+                      maxlength="150"
+                      autocomplete="off"
+                      placeholder="Enter your polling station"
                     />
+                  </div>
+                  <div class="col-12">
+                    <small
+                      class="form-text text-danger"
+                      id="memberLocationStatus"
+                      role="status"
+                      aria-live="polite"
+                    ></small>
                   </div>
                 </div>
               </section>
@@ -701,12 +677,52 @@
                     <label class="form-label" for="memberEthnicity"
                       >Ethnicity</label
                     >
-                    <input
-                      class="form-control"
+                    <select
+                      class="form-select"
                       id="memberEthnicity"
                       name="ethnicity"
-                      placeholder="Enter ethnicity"
-                    />
+                    >
+                      <option value="">Select ethnicity (optional)</option>
+                      <option value="Kikuyu (Agikuyu)">Kikuyu (Agikuyu)</option>
+                      <option value="Luhya (Abaluhya)">Luhya (Abaluhya)</option>
+                      <option value="Kalenjin">Kalenjin</option>
+                      <option value="Luo (Joluo)">Luo (Joluo)</option>
+                      <option value="Kamba (Akamba)">Kamba (Akamba)</option>
+                      <option value="Somali">Somali</option>
+                      <option value="Kisii (Abagusii)">Kisii (Abagusii)</option>
+                      <option value="Mijikenda">Mijikenda</option>
+                      <option value="Meru (Ameru)">Meru (Ameru)</option>
+                      <option value="Maasai">Maasai</option>
+                      <option value="Turkana">Turkana</option>
+                      <option value="Embu">Embu</option>
+                      <option value="Taita">Taita</option>
+                      <option value="Taveta">Taveta</option>
+                      <option value="Pokomo">Pokomo</option>
+                      <option value="Orma">Orma</option>
+                      <option value="Borana">Borana</option>
+                      <option value="Rendille">Rendille</option>
+                      <option value="Samburu">Samburu</option>
+                      <option value="Gabra">Gabra</option>
+                      <option value="Burji">Burji</option>
+                      <option value="Kuria">Kuria</option>
+                      <option value="Suba">Suba</option>
+                      <option value="Tharaka">Tharaka</option>
+                      <option value="Njemps (Ilchamus)">
+                        Njemps (Ilchamus)
+                      </option>
+                      <option value="Sakuye">Sakuye</option>
+                      <option value="Dasenach">Dasenach</option>
+                      <option value="Gosha">Gosha</option>
+                      <option value="Bajuni">Bajuni</option>
+                      <option value="Swahili">Swahili</option>
+                      <option value="Kenyan Arabs">Kenyan Arabs</option>
+                      <option value="Kenyan Asians">Kenyan Asians</option>
+                      <option value="Aweer (Boni)">Aweer (Boni)</option>
+                      <option value="El Molo">El Molo</option>
+                      <option value="Konso">Konso</option>
+                      <option value="Galla">Galla</option>
+                      <option value="Other">Other</option>
+                    </select>
                   </div>
                 </div>
               </section>
@@ -1068,6 +1084,7 @@
     <script src="lib/counterup/counterup.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/locations.js"></script>
     <script>
       /* ============================================================
          Membership wizard — navigation, review builder, submit
@@ -1082,7 +1099,9 @@
         const nextButton = document.getElementById("membershipNext");
         const finishButton = document.getElementById("membershipFinish");
         const review = document.getElementById("membershipReview");
-        const submitNotice = document.getElementById("registrationPreviewResult");
+        const submitNotice = document.getElementById(
+          "registrationPreviewResult",
+        );
         let currentStage = 0;
         let submitted = false;
 
@@ -1109,7 +1128,10 @@
             } else {
               indicator.removeAttribute("aria-current");
             }
-            indicator.classList.toggle("is-complete", stageIndex < currentStage);
+            indicator.classList.toggle(
+              "is-complete",
+              stageIndex < currentStage,
+            );
           });
           previousButton.hidden = currentStage === 0;
           nextButton.hidden = currentStage === stages.length - 1;
@@ -1119,6 +1141,16 @@
         function validateCurrentStage() {
           const fields = stages[currentStage].querySelectorAll("input, select");
           for (const field of fields) {
+            if (field.required && field.disabled) {
+              const locationStatus = document.getElementById(
+                "memberLocationStatus",
+              );
+              if (locationStatus && !locationStatus.textContent) {
+                locationStatus.textContent =
+                  "Please wait for location options to load before continuing.";
+              }
+              return false;
+            }
             if (!field.checkValidity()) {
               field.reportValidity();
               return false;
@@ -1133,7 +1165,9 @@
         }
 
         function radioValue(name) {
-          const field = form.querySelector('input[name="' + name + '"]:checked');
+          const field = form.querySelector(
+            'input[name="' + name + '"]:checked',
+          );
           return field ? field.value : "Not provided";
         }
 
@@ -1172,6 +1206,7 @@
                 ["Ward", fieldValue("memberWard")],
                 ["Registered Voter", radioValue("registeredVoter")],
                 ["Postal Address", fieldValue("memberPostalAddress")],
+                ["Polling Station", fieldValue("memberPollingStation")],
               ],
             },
             {
@@ -1234,22 +1269,23 @@
             return el ? el.value.trim() : "";
           };
           return {
-            surname:         val("memberSurname"),
-            otherNames:      val("memberOtherNames"),
-            email:           val("memberEmail"),
-            phone:           val("memberPhone"),
-            idNumber:        val("memberId"),
-            birthDate:       val("memberBirthDate"),
-            sex:             val("memberSex"),
-            religion:        val("memberReligion"),
+            surname: val("memberSurname"),
+            otherNames: val("memberOtherNames"),
+            email: val("memberEmail"),
+            phone: val("memberPhone"),
+            idNumber: val("memberId"),
+            birthDate: val("memberBirthDate"),
+            sex: val("memberSex"),
+            religion: val("memberReligion"),
             registeredVoter: radioValue("registeredVoter"),
-            postalAddress:   val("memberPostalAddress"),
-            county:          val("memberCounty"),
-            constituency:    val("memberConstituency"),
-            ward:            val("memberWard"),
-            disability:      radioValue("disability"),
-            interestGroup:   val("memberInterestGroup"),
-            ethnicity:       val("memberEthnicity"),
+            postalAddress: val("memberPostalAddress"),
+            pollingStation: val("memberPollingStation"),
+            county: val("memberCounty"),
+            constituency: val("memberConstituency"),
+            ward: val("memberWard"),
+            disability: radioValue("disability"),
+            interestGroup: val("memberInterestGroup"),
+            ethnicity: val("memberEthnicity"),
           };
         }
 
@@ -1291,7 +1327,10 @@
                   escapeHtml(data.status || "pending") +
                   "</strong>. DMC will contact you after review. " +
                   'If you need to correct anything, email <a href="mailto:dmcparty@gmail.com">dmcparty@gmail.com</a>.';
-                submitNotice.scrollIntoView({ behavior: "smooth", block: "center" });
+                submitNotice.scrollIntoView({
+                  behavior: "smooth",
+                  block: "center",
+                });
               } else if (data.errors) {
                 const list = Object.values(data.errors)
                   .map(function (msg) {
