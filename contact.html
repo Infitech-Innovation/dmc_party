@@ -327,7 +327,8 @@
                 <h3 class="text-uppercase mb-4" style="color: #033298">
                   Send Us a Message
                 </h3>
-                <form method="POST" action="contact.php" class="row g-3">
+                <div id="contactResult" class="alert mb-4" role="status" aria-live="polite" hidden></div>
+                <form id="contactForm" method="POST" action="contact.php" class="row g-3">
                   <div class="col-sm-6">
                     <div class="form-floating">
                       <input
@@ -608,23 +609,53 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
     <script>
-      const formStatus = new URLSearchParams(window.location.search).get(
-        "status",
-      );
-      const formMessages = {
-        success: "Your message has been sent successfully.",
-        invalid: "Please check your details and enter a valid email address.",
-        error: "We could not send your message. Please try again later.",
-      };
+      (function () {
+        const form = document.getElementById("contactForm");
+        const result = document.getElementById("contactResult");
+        const button = form.querySelector('button[type="submit"]');
+        const formStatus = new URLSearchParams(window.location.search).get("status");
+        const formMessages = {
+          success: "Your message has been sent successfully.",
+          invalid: "Please check your details and enter a valid email address.",
+          error: "We could not send your message. Please try again later.",
+          saved: "Your message was saved, but the email notification could not be sent. Please contact DMC if you need assistance.",
+        };
 
-      if (formStatus && formMessages[formStatus]) {
-        window.alert(formMessages[formStatus]);
-        window.history.replaceState(
-          {},
-          document.title,
-          window.location.pathname,
-        );
-      }
+        function showResult(status, message) {
+          result.hidden = false;
+          result.className = "alert mb-4 " + (status === "success" ? "alert-success" : status === "saved" ? "alert-warning" : "alert-danger");
+          result.textContent = message;
+        }
+
+        if (formStatus && formMessages[formStatus]) {
+          showResult(formStatus, formMessages[formStatus]);
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+        }
+
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          button.disabled = true;
+          result.hidden = false;
+          result.className = "alert alert-info mb-4";
+          result.textContent = "Sending your message…";
+
+          try {
+            const response = await fetch(form.action, {
+              method: "POST",
+              headers: { "Accept": "application/json" },
+              body: new FormData(form),
+            });
+            const data = await response.json();
+            const status = response.ok && data.ok ? "success" : (data.status === "saved" ? "saved" : "error");
+            showResult(status, data.message || formMessages[status]);
+            if (status === "success" || status === "saved") form.reset();
+          } catch (error) {
+            showResult("error", "Could not confirm delivery. Please contact DMC before sending the message again.");
+          } finally {
+            button.disabled = false;
+          }
+        });
+      })();
     </script>
   </body>
 </html>

@@ -1,87 +1,162 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 0);
+declare(strict_types=1);
 
-// Load our environment and database configuration
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception as PHPMailerException;
+
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/lib/email_template.php';
 
 // Include PHPMailer
 require_once __DIR__ . '/PHPMailer/src/Exception.php';
 require_once __DIR__ . '/PHPMailer/src/PHPMailer.php';
 require_once __DIR__ . '/PHPMailer/src/SMTP.php';
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception as PHPMailerException;
-
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: contact.html');
-    exit;
+// Only accept POST requests
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    json_out(405, [
+        'ok' => false,
+        'error' => 'Method not allowed.'
+    ]);
 }
 
-$name = htmlspecialchars(trim($_POST['name'] ?? ''), ENT_QUOTES, 'UTF-8');
-$email = htmlspecialchars(trim($_POST['email'] ?? ''), ENT_QUOTES, 'UTF-8');
-$phone = htmlspecialchars(trim($_POST['phone'] ?? ''), ENT_QUOTES, 'UTF-8');
-$subject = htmlspecialchars(trim($_POST['subject'] ?? ''), ENT_QUOTES, 'UTF-8') ?: 'New Website Message';
-$message = htmlspecialchars(trim($_POST['message'] ?? ''), ENT_QUOTES, 'UTF-8');
+// Safely collect form values
+function contact_field(string $key): string
+{
+    $value = $_POST[$key] ?? '';
 
-if ($name === '' || $email === '' || $subject === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header('Location: contact.html?status=invalid');
-    exit;
+    return is_scalar($value)
+        ? trim((string) $value)
+        : '';
 }
 
-// Pull SMTP variables from .env
+$name = contact_field('name');
+$email = contact_field('email');
+$phone = contact_field('phone');
+$subject = contact_field('subject') ?: 'New Website Message';
+$message = contact_field('message');
+
+// Validate form data
+$errors = [];
+
+if ($name === '') {
+    $errors['name'] = 'Please enter your name.';
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors['email'] = 'Please enter a valid email address.';
+}
+
+if ($subject === '') {
+    $errors['subject'] = 'Please enter a subject.';
+}
+
+if ($message === '') {
+    $errors['message'] = 'Please enter your message.';
+}
+
+if ($errors) {
+    json_out(422, [
+        'ok' => false,
+        'error' => 'Please correct the errors and try again.',
+        'errors' => $errors
+    ]);
+}
+
+// SMTP configuration
 $smtpHost = env('SMTP_HOST');
 $smtpUsername = env('SMTP_USER');
 $smtpPassword = env('SMTP_PASS');
 $smtpPort = (int) env('SMTP_PORT', '465');
+$smtpAddress = env('SMTP_ADDRESS', 'dmcparty@gmail.com');
 
+// Check SMTP configuration
 if (!$smtpHost || !$smtpUsername || !$smtpPassword) {
-    error_log('Contact form is missing SMTP environment variables.');
-    header('Location: contact.html?status=error');
-    exit;
+    json_out(500, [
+        'ok' => false,
+        'error' => 'Email service is temporarily unavailable. Please try again later.'
+    ]);
 }
 
-$error = '';
-
+// Save message to database
 try {
-    // Use the db() function from config.php instead of creating a new PDO
-    $pdo = db(); 
+    $pdo = db();
+
     $stmt = $pdo->prepare(
-        'INSERT INTO messages (name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?)'
+        'INSERT INTO messages (name, email, phone, subject, message)
+         VALUES (?, ?, ?, ?, ?)'
     );
-    $stmt->execute([$name, $email, $phone, $subject, $message]);
+
+    $stmt->execute([
+        $name,
+        $email,
+        $phone !== '' ? $phone : null,
+        $subject,
+        $message
+    ]);
+
 } catch (PDOException $e) {
-    error_log('Database error in contact form: ' . $e->getMessage());
-    $error = 'Database error';
+    error_log('Contact database error: ' . $e->getMessage());
+
+    json_out(500, [
+        'ok' => false,
+        'error' => 'We could not save your message. Please try again later.'
+    ]);
 }
 
-if ($error === '') {
+// Send email notification
+try {
     $mail = new PHPMailer(true);
-    try {
-        $mail->isSMTP();
-        $mail->Host = $smtpHost;
-        $mail->SMTPAuth = true;
-        $mail->Username = $smtpUsername;
-        $mail->Password = $smtpPassword;
-        
-        // Use SMTPS (SSL) for port 465, or STARTTLS (TLS) for port 587
-        $mail->SMTPSecure = ($smtpPort == 587) ? PHPMailer::ENCRYPTION_STARTTLS : PHPMailer::ENCRYPTION_SMTPS;
-        $mail->Port = $smtpPort;
 
-        $mail->setFrom('info@dmcparty.co.ke', 'DMC Website');
-        $mail->addReplyTo(htmlspecialchars_decode($email), $name);
-        $mail->addAddress('dmcparty@gmail.com', 'DMC Party');
+    $mail->isSMTP();
+    $mail->SMTPDebug = 0;
 
-        $mail->isHTML(false);
-        $mail->Subject = htmlspecialchars_decode($subject);
-        $mail->Body = "Name: $name\nEmail: $email\nPhone: $phone\n\nMessage:\n$message";
-        
-        $mail->send();
-    } catch (PHPMailerException $e) {
-        error_log('PHPMailer Error: ' . $mail->ErrorInfo);
-        $error = 'Mailer error';
-    }
+    $mail->Host = $smtpHost;
+    $mail->SMTPAuth = true;
+    $mail->Username = $smtpUsername;
+    $mail->Password = $smtpPassword;
+
+    $mail->SMTPSecure = ($smtpPort === 587)
+        ? PHPMailer::ENCRYPTION_STARTTLS
+        : PHPMailer::ENCRYPTION_SMTPS;
+
+    $mail->Port = $smtpPort;
+    $mail->Timeout = 30;
+    $mail->CharSet = 'UTF-8';
+
+    $mail->setFrom($smtpUsername, 'DMC Website');
+    $mail->addReplyTo($email, $name);
+    $mail->addAddress($smtpAddress, 'DMC Party');
+
+    $mail->isHTML(true);
+    $mail->Subject = $subject;
+
+    $mail->AltBody =
+        "Name: {$name}\n" .
+        "Email: {$email}\n" .
+        "Phone: {$phone}\n\n" .
+        "Message:\n{$message}";
+
+    $content = '<p style="margin:0 0 20px;line-height:1.7;">'
+        . '<strong>Name:</strong> ' . dmc_email_escape($name)
+        . '<br><strong>Email:</strong> ' . dmc_email_escape($email)
+        . '<br><strong>Phone:</strong> ' . dmc_email_escape($phone !== '' ? $phone : 'Not provided')
+        . '</p><p style="margin:0 0 8px;line-height:1.6;"><strong>Message:</strong></p>'
+        . '<p style="margin:0;line-height:1.6;">' . nl2br(dmc_email_escape($message), false) . '</p>';
+    $mail->Body = dmc_email_template($mail, 'Contact form', $subject, $content);
+
+    $mail->send();
+
+    json_out(200, [
+        'ok' => true,
+        'message' => 'Thank you! Your message has been sent successfully.'
+    ]);
+
+} catch (PHPMailerException $e) {
+    error_log('Contact email error: ' . $e->getMessage());
+
+    json_out(502, [
+        'ok' => false,
+        'error' => 'Your message was saved, but we could not send the email notification. Please try again later.'
+    ]);
 }
-
-header('Location: contact.html?status=' . ($error === '' ? 'success' : 'error'));
-exit;

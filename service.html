@@ -501,7 +501,7 @@
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="memberEmail">
-                    Email address <span class="text-muted">(optional)</span>
+                    Email address <span aria-hidden="true">*</span>
                   </label>
                   <input
                     class="form-control"
@@ -511,6 +511,7 @@
                     autocomplete="email"
                     placeholder="name@example.com"
                     aria-describedby="memberEmailError"
+                    required
                   />
                   <small
                     id="memberEmailError"
@@ -1002,7 +1003,7 @@
                 </div>
               </fieldset>
 
-              <div class="membership-phone-verification mb-4">
+              <!-- <div class="membership-phone-verification mb-4">
                 <h4 class="h6 fw-bold">
                   <i class="bi bi-telephone me-2" aria-hidden="true"></i>
                   Phone verification
@@ -1029,7 +1030,7 @@
                     Verify
                   </button>
                 </div>
-              </div>
+              </div> -->
 
               <div
                 id="registrationPreviewResult"
@@ -1732,6 +1733,9 @@
                   "Status: <strong>" +
                   escapeHtml(data.status || "pending") +
                   "</strong>. DMC will contact you after review. " +
+                  (data.confirmationEmailSent
+                    ? "A confirmation email was sent. "
+                    : "We could not send the confirmation email. Please keep your membership number and contact DMC for assistance. ") +
                   'If you need to correct anything, email <a href="mailto:info@dmcparty.co.ke">info@dmcparty.co.ke</a>.';
                 submitNotice.scrollIntoView({
                   behavior: "smooth",

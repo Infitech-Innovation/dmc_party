@@ -20,6 +20,7 @@ error_reporting(E_ALL);
 
 require __DIR__ . '/config.php';
 require __DIR__ . '/lib/verify_helpers.php';
+require __DIR__ . '/lib/registration_mail.php';
 require __DIR__ . '/logger.php';
 
 // ============================================================
@@ -205,7 +206,7 @@ function handle_register(array $in): void
     if ($otherNames === '' || mb_strlen($otherNames) > 150 || !is_string($in['otherNames'] ?? null) || !preg_match('/^[\p{L} ]+$/u', $in['otherNames'])) {
         $errors['otherNames'] = 'Enter letters and spaces only (max 150 characters).';
     }
-    if ($email !== null && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if ($email === null || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Enter a valid email address.';
     }
     if ($phone === '') {
@@ -367,6 +368,8 @@ function handle_register(array $in): void
         ]);
     }
 
+    $emailSent = dmc_send_registration_email($email, trim($surname . ' ' . $otherNames), $membershipNumber, $idNumber);
+
     // Success
     $channels = [];
     if ($email !== null) $channels[] = 'email';
@@ -381,6 +384,7 @@ function handle_register(array $in): void
         'ok'               => true,
         'membershipNumber' => $membershipNumber,
         'status'           => 'pending',
+        'confirmationEmailSent' => $emailSent,
         'message'          => 'Application received. DMC will contact you after review.',
         'verification'     => [
             'channels'   => $channels,
