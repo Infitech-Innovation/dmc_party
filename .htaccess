@@ -1,1 +1,105 @@
+# ============================================================
+# DMC Party — Apache configuration
+# Place at public_html/.htaccess  (replace the old file)
+# ============================================================
+
+# ---- Default document priority ----
+DirectoryIndex index.html index.php
+
+# ---- No directory listings ----
+Options -Indexes
+
+# ============================================================
+# URL rewriting: HTTPS + clean URLs + admin shortcut
+# ============================================================
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 1. Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2. Admin root -> login page (browser URL stays /admin/)
+  RewriteRule ^admin/?$ admin/login.html [L]
+
+  # 3. Let existing files and directories pass through
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 4. Extensionless -> .html (preferred for display pages)
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # 5. Extensionless -> .php (fallback for endpoints)
+  RewriteCond %{REQUEST_FILENAME}.php -f
+  RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+# ============================================================
+# Security headers
+# ============================================================
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ============================================================
+# Block sensitive files from URL access
+# ============================================================
+
+# Dotfiles (.env, .git, .htaccess, etc.)
+<FilesMatch "^\.(env|git|htaccess|htpasswd|DS_Store)(\..*)?$">
+  Require all denied
+</FilesMatch>
+
+# Backup/source archives
+<FilesMatch "\.(env|sql|bak|log|ini|sh|sql\.gz|tar\.gz|zip)$">
+  Require all denied
+</FilesMatch>
+
+# Internal PHP scripts — never fetched over HTTP, only require()'d
+<FilesMatch "^(config|env|bootstrap|seed-admin|check|diag|make-hash)\.php$">
+  Require all denied
+</FilesMatch>
+
+# ============================================================
+# Optional: semantic URLs (uncomment if you want them)
+# ============================================================
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteRule ^membership/?$  service.html               [L]
+#   RewriteRule ^join/?$        service.html#membership-form       [R=301,L,NE]
+#   RewriteRule ^status/?$      service.html#membershipStatusModal [R=301,L,NE]
+# </IfModule>
+
+# ============================================================
+# 404 handling
+# ============================================================
 ErrorDocument 404 /dmc/404.html
+
+# ============================================================
+# Caching (optional)
+# ============================================================
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css               "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript        "access plus 7 days"
+  ExpiresByType image/jpeg             "access plus 30 days"
+  ExpiresByType image/png              "access plus 30 days"
+  ExpiresByType image/webp             "access plus 30 days"
+  ExpiresByType image/svg+xml          "access plus 30 days"
+  ExpiresByType font/woff2             "access plus 30 days"
+</IfModule>
+
+# ============================================================
+# Compression (optional)
+# ============================================================
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
