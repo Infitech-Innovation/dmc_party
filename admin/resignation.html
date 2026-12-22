@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resignations | DMC Party</title>
+    <link rel="icon" type="image/jpeg" href="../img/DMC%20LOGO.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Roboto:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="resignation.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="../img/DMC%20LOGO.jpg" alt="DMC Party logo" />
+        <div><strong>DMC PARTY</strong><span>Admin Portal</span></div>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+        <a class="nav-link" href="users.html"><i class="fa-solid fa-users"></i> Members</a>
+        <a class="nav-link" href="applications.html"><i class="fa-solid fa-file-circle-check"></i> Applications</a>
+        <a class="nav-link active" href="resignation.html" aria-current="page"><i class="fa-solid fa-user-minus"></i> Resignations</a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="nav-link" href="api/logout.php?redirect=1"><i class="fa-solid fa-right-from-bracket"></i> Sign out</a>
+        <div class="admin-profile"><strong id="admin-display-name">Administrator</strong><span id="admin-role"></span></div>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <h1>Resignations</h1>
+      </header>
+      <div class="content">
+        <section class="panel table-panel" aria-labelledby="resignation-queue-title">
+          <header class="panel-header">
+            <div class="panel-title">
+              <h2 id="resignation-queue-title">Resignation requests</h2>
+              <span id="resignation-count">Loading…</span>
+            </div>
+            <div class="table-toolbar">
+              <select class="filter-select" id="resignation-filter" aria-label="Filter resignation requests">
+                <option value="">All requests</option>
+                <option value="pending">Pending requests</option>
+                <option value="processed">Resigned members</option>
+              </select>
+              <button class="filter-button" type="button" id="resignation-refresh">Refresh</button>
+            </div>
+          </header>
+          <p id="resignation-queue-message" role="status" aria-live="polite"></p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Member</th><th>Membership no.</th><th>Requested</th><th>Request status</th><th>Actions</th></tr></thead>
+              <tbody id="resignation-queue"></tbody>
+            </table>
+          </div>
+          <footer class="table-footer">
+            <span id="resignation-pagination"></span>
+            <div class="pagination" aria-label="Pagination">
+              <button class="filter-button" id="resignation-previous" type="button">Previous</button>
+              <button class="filter-button" id="resignation-next" type="button">Next</button>
+            </div>
+          </footer>
+        </section>
+      </div>
+    </main>
+    <dialog class="confirm-dialog" id="resignation-confirm-dialog" aria-labelledby="resignation-confirm-title" aria-describedby="resignation-confirm-description">
+      <h2 id="resignation-confirm-title">Confirm resignation</h2>
+      <p id="resignation-confirm-description">Process this resignation and withdraw the membership?</p>
+      <p class="confirm-member" id="resignation-confirm-member"></p>
+      <div class="confirm-actions">
+        <button class="filter-button" id="resignation-confirm-cancel" type="button" autofocus>Cancel</button>
+        <button class="confirm-primary" id="resignation-confirm-submit" type="button">Confirm withdrawal</button>
+      </div>
+    </dialog>
+    <script>
+      const menu = document.getElementById("menu-button");
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      function setMenu(open) {
+        sidebar.classList.toggle("open", open);
+        backdrop.hidden = !open;
+        menu.setAttribute("aria-expanded", String(open));
+      }
+      menu.addEventListener("click", () => setMenu(!sidebar.classList.contains("open")));
+      backdrop.addEventListener("click", () => setMenu(false));
+      fetch("api/session.php", { credentials: "same-origin" })
+        .then(response => response.json())
+        .then(data => {
+          if (!data.authenticated) { window.location.replace("login.html"); return; }
+          document.getElementById("admin-display-name").textContent = data.name || data.user;
+          document.getElementById("admin-role").textContent = data.role.replace(/_/g, " ");
+        })
+        .catch(() => { document.getElementById("resignation-queue-message").textContent = "Could not check your session."; });
+    </script>
+    <script src="resignations.js"></script>
+  </body>
+</html>

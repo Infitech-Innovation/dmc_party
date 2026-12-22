@@ -7,7 +7,7 @@ $pdo = db();
 
 // Stats
 $total     = (int) $pdo->query('SELECT COUNT(*) FROM members')->fetchColumn();
-$approved  = (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status = 'active'")->fetchColumn();
+$approved  = (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status IN ('active','approved')")->fetchColumn();
 $pending   = (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status IN ('pending','in_review')")->fetchColumn();
 $monthStmt = $pdo->prepare("SELECT COUNT(*) FROM members WHERE created_at >= ?");
 $monthStmt->execute([date('Y-m-01 00:00:00')]);

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Applications | DMC Party</title>
     <link rel="icon" type="image/jpeg" href="../img/DMC%20LOGO.jpg" />
+    <link rel="stylesheet" href="member-confirmation.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -132,32 +133,12 @@
       .detail-item span { display:block; margin-bottom:4px; color:#98a2b3; font-size:10px; }
       .detail-item strong { font-size:12px; }
 
-      .drawer-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:4px; }
+      .drawer-actions { display:grid; grid-template-columns:1fr; gap:10px; padding-top:4px; }
       .drawer-actions button { height:42px; border-radius:8px; font-weight:800; cursor:pointer; }
       .drawer-actions button:disabled { opacity:.6; cursor:not-allowed; }
       .review-button { border:1px solid var(--line); background:#fff; color:var(--ink); }
       .approve-button { border:1px solid var(--blue); background:var(--blue); color:#fff; }
       .reject-button { border:1px solid #f0c4c4; background:#fff6f6; color:#8a1a1a; grid-column:1 / -1; }
-
-      .verify-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); }
-      .verify-row:last-of-type { border-bottom:none; }
-      .verify-info { min-width:0; }
-      .verify-info span.lbl { display:block; font-size:10px; color:#98a2b3; text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
-      .verify-info strong { display:block; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:250px; }
-      .verify-badge { display:inline-block; margin-top:4px; padding:3px 8px; border-radius:20px; font-size:10px; font-weight:800; }
-      .verify-badge.verified { color:#198754; background:#eaf8f1; }
-      .verify-badge.unverified { color:#9a6a13; background:#fff7df; }
-      .verify-send-btn { height:32px; padding:0 10px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--blue); font-size:11px; font-weight:800; cursor:pointer; }
-      .verify-send-btn:disabled { opacity:.55; cursor:not-allowed; }
-
-      .verify-code-box { display:flex; gap:8px; margin-top:12px; }
-      .verify-code-box input { flex:1; height:38px; border:1px solid var(--line); border-radius:8px; padding:0 10px; outline:none; }
-      .verify-code-box select { height:38px; border:1px solid var(--line); border-radius:8px; padding:0 8px; background:#fff; }
-      .verify-code-box button { height:38px; padding:0 14px; border:0; border-radius:8px; background:var(--blue); color:#fff; font-weight:800; cursor:pointer; }
-      .verify-code-box button:disabled { opacity:.6; cursor:not-allowed; }
-      .verify-note { margin:10px 0 0; font-size:12px; color:#475467; }
-      .verify-note.ok { color:#0f6b2a; }
-      .verify-note.err { color:#a33a3a; }
 
       .sidebar-backdrop { display:none; }
       @media (max-width:1120px) { .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -199,6 +180,9 @@
         <a class="nav-link" href="./dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
         <a class="nav-link" href="./users.html"><i class="fa-solid fa-users"></i> Members</a>
         <a class="nav-link active" href="./applications.html"><i class="fa-solid fa-file-circle-check"></i> Applications</a>
+        <a class="nav-link" href="./resignation.html">
+            <i class="fa-solid fa-user-minus"></i> Resignations
+          </a>
       </nav>
       <div class="sidebar-footer">
         <a class="nav-link" id="logout-link" href="api/logout.php?redirect=1">
@@ -236,13 +220,14 @@
         <div class="page-heading">
           <div>
             <h2>Membership applications</h2>
-            <p>Review new applications, verify email/phone, and update their registration status.</p>
+            <p>Review new applications and update their registration status.</p>
           </div>
           <button class="primary-button" type="button" id="export-button">
             <i class="fa-solid fa-download"></i>Export applications
           </button>
         </div>
 
+        <p id="member-status-notice" role="status" aria-live="polite" hidden></p>
         <section class="stats-grid" aria-label="Application statistics">
           <article class="stat-card">
             <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div></div>
@@ -367,38 +352,7 @@
             </div>
           </div>
 
-          <div class="detail-group">
-            <h5>Verification (Email / SMS)</h5>
-            <div class="verify-row">
-              <div class="verify-info">
-                <span class="lbl">Email</span>
-                <strong id="verify-email-addr">--</strong>
-                <span class="verify-badge unverified" id="badge-email">Unverified</span>
-              </div>
-              <button class="verify-send-btn" type="button" data-send-channel="email">Send code</button>
-            </div>
-            <div class="verify-row">
-              <div class="verify-info">
-                <span class="lbl">Phone (SMS)</span>
-                <strong id="verify-phone-addr">--</strong>
-                <span class="verify-badge unverified" id="badge-sms">Unverified</span>
-              </div>
-              <button class="verify-send-btn" type="button" data-send-channel="sms">Send code</button>
-            </div>
-
-            <div class="verify-code-box">
-              <input id="verify-code-input" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" />
-              <select id="verify-channel-select">
-                <option value="email">Email</option>
-                <option value="sms">SMS</option>
-              </select>
-              <button id="verify-code-submit" type="button">Verify</button>
-            </div>
-            <p class="verify-note" id="verify-note" hidden></p>
-          </div>
-
           <div class="drawer-actions">
-            <button class="review-button" id="drawer-review-btn" type="button">Move to review</button>
             <button class="approve-button" id="drawer-approve-btn" type="button">Approve member</button>
             <button class="reject-button" id="drawer-reject-btn" type="button">Reject application</button>
           </div>
@@ -406,6 +360,7 @@
       </aside>
     </div>
 
+    <script src="member-status-notice.js"></script>
     <script>
       const sidebar = document.querySelector("#sidebar");
       const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
@@ -473,28 +428,9 @@
         sidebarBackdrop.classList.remove("open");
       });
 
-      function showVerifyNote(msg, kind) {
-        const el = document.querySelector("#verify-note");
-        el.hidden = false;
-        el.textContent = msg;
-        el.className = "verify-note" + (kind ? " " + kind : "");
-      }
-
-      function clearVerifyNote() {
-        const el = document.querySelector("#verify-note");
-        el.hidden = true;
-        el.textContent = "";
-        el.className = "verify-note";
-      }
-
-      function setBadge(id, verified) {
-        const el = document.querySelector(id);
-        el.textContent = verified ? "Verified" : "Unverified";
-        el.className = "verify-badge " + (verified ? "verified" : "unverified");
-      }
-
       function openDrawer(app) {
         current = app;
+        updateMemberActionButtons(app);
         const setText = (id, value) => {
           const el = document.querySelector(id);
           if (el) el.textContent = value;
@@ -520,19 +456,6 @@
         setText("#detail-disability", app.disability === null || app.disability === undefined ? "Not provided" : (app.disability ? "Yes" : "No"));
         setText("#detail-ncpwd", app.ncpwd_number || "Not applicable");
         setText("#detail-interest", app.interest_group || "Not provided");
-
-        // Verification section
-        setText("#verify-email-addr", app.email || "No email on file");
-        setText("#verify-phone-addr", app.phone || "No phone on file");
-        setBadge("#badge-email", !!app.email_verified);
-        setBadge("#badge-sms", !!app.phone_verified);
-
-        document.querySelector('#verify-code-input').value = "";
-        clearVerifyNote();
-
-        // Disable send button if no corresponding contact
-        document.querySelector('[data-send-channel="email"]').disabled = !app.email;
-        document.querySelector('[data-send-channel="sms"]').disabled = !app.phone;
 
         const mapped = mapStatus(app.status);
         const statusEl = document.querySelector("#detail-status");
@@ -624,7 +547,7 @@
         if (status) params.set("status", status);
 
         try {
-          const res = await fetch("api/applications.php?" + params.toString(), { credentials: "same-origin" });
+          const res = await fetch("api/application.php?" + params.toString(), { credentials: "same-origin" });
           if (res.status === 401) {
             window.location.replace("./login.html");
             return;
@@ -665,18 +588,13 @@
         const status = statusFilter.value;
         if (q) params.set("q", q);
         if (status) params.set("status", status);
-        window.location.href = "api/applications.php?" + params.toString();
+        window.location.href = "api/application.php?" + params.toString();
       });
 
       // ---------- Status change ----------
       async function updateStatus(newStatus) {
         if (!current) return;
-        if (newStatus === "active" && !current.email_verified && !current.phone_verified) {
-          if (!window.confirm("This applicant has not verified their email or phone yet. Approve anyway?")) {
-            return;
-          }
-        }
-        const btnIds = ["#drawer-review-btn", "#drawer-approve-btn", "#drawer-reject-btn"];
+        const btnIds = ["#drawer-approve-btn", "#drawer-reject-btn"];
         btnIds.forEach(id => { const b = document.querySelector(id); if (b) b.disabled = true; });
 
         try {
@@ -693,6 +611,10 @@
             const statusEl = document.querySelector("#detail-status");
             statusEl.textContent = mapped.label;
             statusEl.className = "status " + mapped.cls;
+            if (["active", "rejected", "withdrawn"].includes(newStatus)) {
+              closeDrawerBtn.click();
+              showMemberStatusNotice(data);
+            }
             await loadApplications(currentPage);
           } else {
             alert(data.error || "Could not update status.");
@@ -704,97 +626,12 @@
         }
       }
 
-      document.querySelector("#drawer-review-btn").addEventListener("click", () => updateStatus("in_review"));
-      document.querySelector("#drawer-approve-btn").addEventListener("click", () => updateStatus("active"));
-      document.querySelector("#drawer-reject-btn").addEventListener("click", () => updateStatus("rejected"));
-
-      // ---------- Verification: send OTP ----------
-      document.querySelectorAll("[data-send-channel]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          if (!current) return;
-          const channel = btn.getAttribute("data-send-channel");
-          const select = document.querySelector("#verify-channel-select");
-          select.value = channel;
-
-          btn.disabled = true;
-          const orig = btn.textContent;
-          btn.textContent = "Sending…";
-          clearVerifyNote();
-
-          try {
-            const res = await fetch("api/verification.php", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              credentials: "same-origin",
-              body: JSON.stringify({ member_id: current.record_id, channel, action: "send" }),
-            });
-            const data = await res.json();
-            if (data.ok) {
-              let msg = data.message || "Code sent.";
-              if (data.debug_code) {
-                msg += " [TEST MODE] Code: " + data.debug_code;
-                document.querySelector("#verify-code-input").value = data.debug_code;
-              }
-              showVerifyNote(msg, "ok");
-            } else {
-              showVerifyNote(data.error || "Could not send code.", "err");
-            }
-          } catch (err) {
-            showVerifyNote("Network error while sending code.", "err");
-          } finally {
-            btn.textContent = orig;
-            btn.disabled = (channel === "email" ? !current.email : !current.phone);
-          }
-        });
+      document.querySelector("#drawer-approve-btn").addEventListener("click", function () {
+        const status = this.dataset.nextStatus;
+        confirmMemberStatusChange(status, current, () => updateStatus(status));
       });
-
-      // ---------- Verification: verify OTP ----------
-      document.querySelector("#verify-code-submit").addEventListener("click", async () => {
-        if (!current) return;
-        const code = document.querySelector("#verify-code-input").value.trim();
-        const channel = document.querySelector("#verify-channel-select").value;
-
-        if (!/^[0-9]{6}$/.test(code)) {
-          showVerifyNote("Enter the 6-digit code.", "err");
-          return;
-        }
-
-        const btn = document.querySelector("#verify-code-submit");
-        btn.disabled = true;
-        const orig = btn.textContent;
-        btn.textContent = "Verifying…";
-        clearVerifyNote();
-
-        try {
-          const res = await fetch("api/verification.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "same-origin",
-            body: JSON.stringify({ member_id: current.record_id, channel, action: "verify", code }),
-          });
-          const data = await res.json();
-          if (data.ok) {
-            showVerifyNote(data.message || "Verified.", "ok");
-            if (channel === "email") {
-              current.email_verified = true;
-              current.email_verified_at = new Date().toISOString();
-              setBadge("#badge-email", true);
-            } else {
-              current.phone_verified = true;
-              current.phone_verified_at = new Date().toISOString();
-              setBadge("#badge-sms", true);
-            }
-            document.querySelector("#verify-code-input").value = "";
-          } else {
-            showVerifyNote(data.error || "Incorrect code.", "err");
-          }
-        } catch (err) {
-          showVerifyNote("Network error while verifying code.", "err");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = orig;
-        }
-      });
+      document.querySelector("#drawer-reject-btn").addEventListener("click", () =>
+        confirmMemberStatusChange("rejected", current, () => updateStatus("rejected")));
 
       (async function init() {
         const ok = await checkSession();

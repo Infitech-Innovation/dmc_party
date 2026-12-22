@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Members | DMC Party</title>
     <link rel="icon" type="image/jpeg" href="../img/DMC%20LOGO.jpg" />
+    <link rel="stylesheet" href="member-confirmation.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -379,7 +380,7 @@
       .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
       .detail-item span { display: block; margin-bottom: 4px; color: #98a2b3; font-size: 10px; }
       .detail-item strong { font-size: 12px; }
-      .drawer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 6px; }
+      .drawer-actions { display: grid; grid-template-columns: 1fr; gap: 10px; padding-top: 6px; }
       .drawer-actions button { height: 42px; border-radius: 8px; font-weight: 800; cursor: pointer; }
       .review-button { border: 1px solid var(--line); background: #fff; color: var(--ink); }
       .approve-button { border: 1px solid var(--blue); background: var(--blue); color: #fff; }
@@ -441,6 +442,9 @@
         <a class="nav-link" href="./applications.html">
           <i class="fa-solid fa-file-circle-check"></i> Applications
         </a>
+        <a class="nav-link" href="./resignation.html">
+            <i class="fa-solid fa-user-minus"></i> Resignations
+          </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -486,6 +490,7 @@
           </button>
         </div>
 
+        <p id="member-status-notice" role="status" aria-live="polite" hidden></p>
         <section class="stats-grid" aria-label="Member statistics">
           <article class="stat-card">
             <div class="stat-top"><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div>
@@ -609,7 +614,6 @@
           </div>
 
           <div class="drawer-actions">
-            <button class="review-button" id="drawer-review-btn" type="button">Move to review</button>
             <button class="approve-button" id="drawer-approve-btn" type="button">Approve member</button>
             <button class="reject-button" id="drawer-reject-btn" type="button">Reject application</button>
           </div>
@@ -617,6 +621,7 @@
       </aside>
     </div>
 
+    <script src="member-status-notice.js"></script>
     <script>
       const sidebar = document.querySelector("#sidebar");
       const sidebarBackdrop = document.querySelector("#sidebar-backdrop");
@@ -687,6 +692,7 @@
 
       function openDrawer(member) {
         currentMember = member;
+        updateMemberActionButtons(member);
         const setText = (id, value) => {
           const el = document.querySelector(id);
           if (el) el.textContent = value;
@@ -723,7 +729,7 @@
 
       async function updateMemberStatus(newStatus) {
         if (!currentMember) return;
-        const btnIds = ["#drawer-review-btn", "#drawer-approve-btn", "#drawer-reject-btn"];
+        const btnIds = ["#drawer-approve-btn", "#drawer-reject-btn"];
         btnIds.forEach(id => { const b = document.querySelector(id); if (b) b.disabled = true; });
         try {
           const res = await fetch("api/member-action.php", {
@@ -739,6 +745,10 @@
             const statusEl = document.querySelector("#detail-status");
             statusEl.textContent = mapped.label;
             statusEl.className = "status " + mapped.cls;
+            if (["active", "rejected", "withdrawn"].includes(newStatus)) {
+              closeDrawer.click();
+              showMemberStatusNotice(data);
+            }
             await loadMembers(currentPage);
           } else {
             alert(data.error || "Could not update status.");
@@ -750,9 +760,12 @@
         }
       }
 
-      document.querySelector("#drawer-review-btn").addEventListener("click", () => updateMemberStatus("in_review"));
-      document.querySelector("#drawer-approve-btn").addEventListener("click", () => updateMemberStatus("active"));
-      document.querySelector("#drawer-reject-btn").addEventListener("click", () => updateMemberStatus("rejected"));
+      document.querySelector("#drawer-approve-btn").addEventListener("click", function () {
+        const status = this.dataset.nextStatus;
+        confirmMemberStatusChange(status, currentMember, () => updateMemberStatus(status));
+      });
+      document.querySelector("#drawer-reject-btn").addEventListener("click", () =>
+        confirmMemberStatusChange("rejected", currentMember, () => updateMemberStatus("rejected")));
 
       closeDrawer.addEventListener("click", () => {
         detailOverlay.classList.remove("open");

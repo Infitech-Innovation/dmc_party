@@ -1,0 +1,10 @@
+.member-confirmation { width: 440px; max-width: calc(100% - 32px); margin: auto; padding: 24px; border: 0; border-radius: 12px; color: #172033; box-shadow: 0 20px 50px rgba(23, 32, 51, .25); font: inherit; }
+.member-confirmation::backdrop { background: rgba(23, 32, 51, .55); }
+.member-confirmation h2 { margin: 0 0 12px; font-size: 20px; }
+.member-confirmation p { color: #667085; line-height: 1.5; }
+.member-confirmation .member-confirmation-name { color: #172033; font-weight: 700; }
+.member-confirmation-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.member-confirmation-actions button { padding: 9px 14px; border-radius: 7px; font: inherit; font-weight: 700; cursor: pointer; }
+.member-confirmation-cancel { border: 1px solid #e6e9f0; background: #fff; color: #172033; }
+.member-confirmation-submit { border: 1px solid #003297; background: #003297; color: #fff; }
+.member-confirmation-actions button:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 2px; }

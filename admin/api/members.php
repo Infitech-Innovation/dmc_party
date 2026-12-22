@@ -26,8 +26,12 @@ if ($q !== '') {
     }
 }
 if ($status !== '') {
-    $where[] = 'status = ?';
-    $params[] = $status;
+    if ($status === 'active') {
+        $where[] = "status IN ('active', 'approved')";
+    } else {
+        $where[] = 'status = ?';
+        $params[] = $status;
+    }
 }
 
 $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
@@ -77,7 +81,7 @@ $members = array_map('dmc_format_member', $stmt->fetchAll());
 // Overall stats (unfiltered)
 $stats = [
     'total'    => (int) $pdo->query('SELECT COUNT(*) FROM members')->fetchColumn(),
-    'approved' => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status = 'active'")->fetchColumn(),
+    'approved' => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status IN ('active','approved')")->fetchColumn(),
     'pending'  => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status IN ('pending','in_review')")->fetchColumn(),
     'counties' => (int) $pdo->query('SELECT COUNT(DISTINCT county) FROM members')->fetchColumn(),
 ];

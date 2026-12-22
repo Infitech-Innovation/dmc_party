@@ -66,7 +66,7 @@ function dmc_format_member(array $m): array
         'ncpwd_number'      => $m['ncpwd_number'] ?? null,
         'interest_group'    => $m['interest_group'],
         'ethnicity'         => $m['ethnicity'],
-        'status'            => $m['status'],
+        'status'            => $m['status'] === 'approved' ? 'active' : $m['status'],
         'created_at'        => $m['created_at'],
         'email_verified_at' => $m['email_verified_at'] ?? null,
         'phone_verified_at' => $m['phone_verified_at'] ?? null,

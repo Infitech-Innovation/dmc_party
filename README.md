@@ -44,3 +44,24 @@ which has no constituency or ward. For an existing members table, apply
 For an existing database, apply `database/add-polling-station.sql` once before
 deploying the registration form. The column is nullable because the field is
 optional.
+
+## Resignation requests
+
+Apply `database/resignation-requests.sql`, then `database/resignation-processing.sql`
+before enabling the resignation page and dashboard queue. The second migration
+extends the existing `members.status` enum with `withdrawn` if necessary and
+creates the audit log and notification queue if absent. Back up the database
+before applying schema changes. The workflow requires configured SMTP and the
+existing admin accounts. Only active members with a registered email address can
+request resignation. Codes and verified sessions expire after ten minutes.
+Administrators can process requests from the resignation page; reviewers can
+only view them. Notification attempts are recorded, but the page does not offer
+retry controls. A notification marked sent was accepted by the SMTP server,
+which does not guarantee delivery. A retry after a server interruption may send
+a duplicate email.
+
+For member approval and rejection, apply `database/membership-audit-log.sql` if
+the audit table does not already exist. Status updates and their audit entries
+are saved together. Apply `database/allow-withdrawn-status.sql` if the member
+status column is an enum that does not yet include `withdrawn`; the resignation
+processing migration also adds this value.

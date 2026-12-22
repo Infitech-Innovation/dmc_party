@@ -26,8 +26,12 @@ if ($q !== '') {
     }
 }
 if ($status !== '') {
-    $where[] = 'status = ?';
-    $params[] = $status;
+    if ($status === 'active') {
+        $where[] = "status IN ('active', 'approved')";
+    } else {
+        $where[] = 'status = ?';
+        $params[] = $status;
+    }
 }
 
 $whereSql = $where ? ('WHERE ' . implode(' AND ', $where)) : '';
@@ -79,7 +83,7 @@ $applications = array_map('dmc_format_member', $stmt->fetchAll());
 $stats = [
     'total'     => (int) $pdo->query('SELECT COUNT(*) FROM members')->fetchColumn(),
     'pending'   => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status IN ('pending','in_review')")->fetchColumn(),
-    'approved'  => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status = 'active'")->fetchColumn(),
+    'approved'  => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE status IN ('active','approved')")->fetchColumn(),
     'thisMonth' => (int) $pdo->query("SELECT COUNT(*) FROM members WHERE created_at >= DATE_FORMAT(NOW(),'%Y-%m-01')")->fetchColumn(),
 ];
 
