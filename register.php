@@ -161,7 +161,7 @@ function handle_register(array $in): void
     $otherNames     = str_field($in, 'otherNames');
     $email          = nullable_field($in, 'email');
     $phoneRaw       = str_field($in, 'phone');
-    $idNumber       = preg_replace('/\s+/', '', str_field($in, 'idNumber')) ?? '';
+    $idNumber       = isset($in['idNumber']) && is_string($in['idNumber']) ? $in['idNumber'] : '';
     $birthDate      = str_field($in, 'birthDate');
     $sex            = str_field($in, 'sex');
     $religion       = str_field($in, 'religion');
@@ -199,11 +199,11 @@ function handle_register(array $in): void
     if (!$ackPrivacy)  $errors['acceptPrivacy']        = 'This acknowledgement is required.';
     if (!$ackDataProt) $errors['acceptDataProtection'] = 'This acknowledgement is required.';
 
-    if ($surname === '' || mb_strlen($surname) > 100) {
-        $errors['surname'] = 'Surname is required (max 100 characters).';
+    if ($surname === '' || mb_strlen($surname) > 100 || !is_string($in['surname'] ?? null) || !preg_match('/^[\p{L} ]+$/u', $in['surname'])) {
+        $errors['surname'] = 'Enter letters and spaces only (max 100 characters).';
     }
-    if ($otherNames === '' || mb_strlen($otherNames) > 150) {
-        $errors['otherNames'] = 'Other names are required (max 150 characters).';
+    if ($otherNames === '' || mb_strlen($otherNames) > 150 || !is_string($in['otherNames'] ?? null) || !preg_match('/^[\p{L} ]+$/u', $in['otherNames'])) {
+        $errors['otherNames'] = 'Enter letters and spaces only (max 150 characters).';
     }
     if ($email !== null && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors['email'] = 'Enter a valid email address.';
@@ -211,15 +211,29 @@ function handle_register(array $in): void
     if ($phone === '') {
         $errors['phone'] = 'Use 07…, 01…, or +254… format.';
     }
-    if (!preg_match('/^[0-9]{8,9}$/', $idNumber) && !preg_match('/^[A-Za-z0-9]{6,12}$/', $idNumber)) {
-        $errors['idNumber'] = 'Enter a valid ID (8–9 digits) or passport number.';
+    if (!preg_match('/^[A-Za-z0-9]{6,12}$/D', $idNumber)) {
+        $errors['idNumber'] = 'Enter 6 to 12 letters or numbers, without spaces or symbols.';
     }
-    $bd = DateTime::createFromFormat('Y-m-d', $birthDate);
-    if (!$bd || $bd->format('Y-m-d') !== $birthDate || $bd > new DateTime('today')) {
+    $timezone = new DateTimeZone('Africa/Nairobi');
+    $bd = DateTimeImmutable::createFromFormat('!Y-m-d', $birthDate, $timezone);
+    $today = new DateTimeImmutable('today', $timezone);
+    $age = null;
+    if (!$bd || $bd->format('Y-m-d') !== $birthDate || $bd > $today) {
         $errors['birthDate'] = 'Enter a valid date of birth.';
+    } else {
+        $age = $bd->diff($today)->y;
+        if ($age < 18) $errors['birthDate'] = 'You must be at least 18 years old.';
     }
     if (!in_array($sex, ['Female', 'Male', 'Prefer not to say'], true)) {
         $errors['sex'] = 'Select a sex.';
+    }
+    $groups = $interest === null ? [] : array_map('trim', explode(',', $interest));
+    if (array_diff($groups, ['Youth', 'Women', 'Minority Groups/Communities', 'Persons with Disabilities', 'Persons with disabilities', 'Ethnic and other minorities', 'Marginalized communities'])) {
+        $errors['interestGroup'] = 'Select valid interest groups.';
+    } elseif (in_array('Youth', $groups, true) && ($age === null || $age < 18 || $age > 34)) {
+        $errors['interestGroup'] = 'Youth SIG is available to applicants aged 18 to 34.';
+    } elseif (in_array('Women', $groups, true) && $sex === 'Male') {
+        $errors['interestGroup'] = 'Women SIG is not available when Male is selected.';
     }
     if (!in_array($religion, ['Christian', 'Muslim', 'Hindu', 'Traditional', 'Other'], true)) {
         $errors['religion'] = 'Select a religion.';

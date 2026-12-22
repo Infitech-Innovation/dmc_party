@@ -107,14 +107,34 @@ function dmc_load_env(): void
 // }
 
 // prod strict
+
 function env(string $key, ?string $default = null): ?string
 {
     $value = getenv($key);
-    if ($value !== false && $value !== '') {
+
+    if ($value !== false) {
         return $value;
     }
-    if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+
+    if (array_key_exists($key, $_ENV)) {
         return (string) $_ENV[$key];
     }
+
+    if (array_key_exists($key, $_SERVER)) {
+        return (string) $_SERVER[$key];
+    }
+
     return $default;
 }
+
+// function env(string $key, ?string $default = null): ?string
+// {
+//     $value = getenv($key);
+//     if ($value !== false && $value !== '') {
+//         return $value;
+//     }
+//     if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+//         return (string) $_ENV[$key];
+//     }
+//     return $default;
+// }

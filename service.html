@@ -439,8 +439,11 @@
                     id="memberSurname"
                     name="surname"
                     autocomplete="family-name"
+                    maxlength="100"
+                    aria-describedby="memberSurnameError"
                     required
                   />
+                  <small id="memberSurnameError" class="form-text text-danger" role="alert"></small>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="memberOtherNames"
@@ -451,8 +454,11 @@
                     id="memberOtherNames"
                     name="otherNames"
                     autocomplete="given-name"
+                    maxlength="150"
+                    aria-describedby="memberOtherNamesError"
                     required
                   />
+                  <small id="memberOtherNamesError" class="form-text text-danger" role="alert"></small>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="memberEmail">
@@ -465,7 +471,9 @@
                     type="email"
                     autocomplete="email"
                     placeholder="name@example.com"
+                    aria-describedby="memberEmailError"
                   />
+                  <small id="memberEmailError" class="form-text text-danger" role="alert"></small>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="memberPhone">
@@ -480,11 +488,13 @@
                     placeholder="0712345678 or +254712345678"
                     pattern="(?:07|01)[0-9]{8}|\+254(?:7|1)[0-9]{8}"
                     title="Use 07..., 01..., or +254... format."
+                    aria-describedby="memberPhoneHelp memberPhoneError"
                     required
                   />
-                  <small class="form-text text-muted">
+                  <small id="memberPhoneHelp" class="form-text text-muted">
                     Format: 07..., 01..., or +254...
                   </small>
+                  <small id="memberPhoneError" class="form-text text-danger d-block" role="alert"></small>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="memberId"
@@ -497,8 +507,11 @@
                     name="idNumber"
                     autocomplete="off"
                     placeholder="ID (8–9 digits) or Passport"
+                    pattern="[A-Za-z0-9]{6,12}"
+                    aria-describedby="memberIdError"
                     required
                   />
+                  <small id="memberIdError" class="form-text text-danger" role="alert"></small>
                 </div>
                 <div class="col-md-6">
                   <label class="form-label" for="memberBirthDate"
@@ -739,6 +752,7 @@
                 <div class="col-md-6">
                   <fieldset>
                     <legend class="form-label fs-6">Interest group</legend>
+                    <br/>
                     <div class="form-check">
                       <input
                         class="form-check-input"
@@ -746,6 +760,7 @@
                         id="interestWomen"
                         name="interestGroup"
                         value="Women"
+                        data-sig-gender="Female"
                       /><label class="form-check-label" for="interestWomen"
                         >Women</label
                       >
@@ -770,6 +785,7 @@
                         id="interestYouth"
                         name="interestGroup"
                         value="Youth"
+                        data-sig-youth
                       /><label class="form-check-label" for="interestYouth"
                         >Youth</label
                       >
@@ -875,7 +891,7 @@
                 <div id="acknowledgementWarning" class="alert alert-warning" role="alert" hidden>
                   Please check all three acknowledgements before submitting your application.
                 </div>
-                <div></div>
+                <br>
                 <div class="form-check mb-2 mt-3">
                   <input class="form-check-input" type="checkbox" id="acceptTerms" required />
                   <label class="form-check-label" for="acceptTerms">I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</label>
@@ -1130,6 +1146,7 @@
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
     <script src="js/locations.js"></script>
+    <script src="js/sig-eligibility.js"></script>
     <script>
       /* ============================================================
          Membership wizard — navigation, review builder, submit
@@ -1149,6 +1166,60 @@
         );
         let currentStage = 0;
         let submitted = false;
+        const memberId = document.getElementById("memberId");
+        const memberIdError = document.getElementById("memberIdError");
+
+        function updateIdError() {
+          const invalid = !/^[A-Za-z0-9]{6,12}$/.test(memberId.value);
+          const message = invalid ? "Enter a correct ID: use 6 to 12 letters or numbers only." : "";
+          memberId.setCustomValidity(message);
+          memberIdError.textContent = message;
+          memberId.setAttribute("aria-invalid", String(invalid));
+        }
+
+        memberId.addEventListener("input", updateIdError);
+        memberId.addEventListener("invalid", updateIdError);
+
+        ["memberEmail", "memberPhone"].forEach(function (id) {
+          const field = document.getElementById(id);
+          const error = document.getElementById(id + "Error");
+
+          function updateContactError() {
+            const invalid = !field.validity.valid;
+            error.textContent = invalid
+              ? (id === "memberEmail" ? "Enter a valid email address." : "Enter a valid phone number using 07..., 01..., or +254... format.")
+              : "";
+            field.setAttribute("aria-invalid", String(invalid));
+          }
+
+          field.addEventListener("input", updateContactError);
+          field.addEventListener("blur", updateContactError);
+          field.addEventListener("invalid", updateContactError);
+        });
+
+        ["memberSurname", "memberOtherNames"].forEach(function (id) {
+          const field = document.getElementById(id);
+          const error = document.getElementById(id + "Error");
+
+          function validateName() {
+            const invalid = !field.value.trim() || !/^[\p{L} ]+$/u.test(field.value);
+            const message = invalid ? "Enter a name using letters and spaces only." : "";
+            field.setCustomValidity(message);
+            error.textContent = message;
+            field.setAttribute("aria-invalid", String(invalid));
+            return !invalid;
+          }
+
+          field.addEventListener("input", validateName);
+          field.addEventListener("invalid", validateName);
+          field.addEventListener("focusout", function (event) {
+            const valid = validateName();
+            const next = event.relatedTarget;
+            if (!valid && next && form.contains(next) && (field.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+              setTimeout(function () { field.focus(); }, 0);
+            }
+          });
+        });
 
         function escapeHtml(value) {
           return String(value).replace(/[&<>"']/g, function (ch) {
@@ -1383,7 +1454,7 @@
             otherNames: val("memberOtherNames"),
             email: val("memberEmail"),
             phone: val("memberPhone"),
-            idNumber: val("memberId"),
+            idNumber: memberId.value,
             birthDate: val("memberBirthDate"),
             sex: val("memberSex"),
             religion: val("memberReligion"),
